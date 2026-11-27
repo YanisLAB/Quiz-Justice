@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz entre potes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE soirée quiz entre potes : joyeux, net, lisible de loin, sur le téléphone de chacun, sans compte
+   IDEA un tableau périodique de cartes à retourner : chacun choisit sa case, tout le monde répond en même temps
+   PICTURE la grille de 50 cases sur la bande jaune ; en jeu, la grande case de la question avec sa catégorie et ses étoiles
+   COLOUR bande jaune flamme de sodium, encre quasi noire, cinq couleurs franches pour les catégories
+   TYPE Archivo 800 pour titres et codes, Archivo pour le texte
+   LAYOUT laptop : bande titre + grille, puis deux colonnes ; téléphone : tout empilé, grille 5 colonnes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111217);--ink:light-dark(#15161c,#eceef4);--mute:light-dark(#5b6070,#a2a7b6);--line:light-dark(#dcdee6,#2e313d);--soft:light-dark(#f2f3f6,#1c1e27);--band:#ffcf33;--bink:#15161c;--ok:#0e8a43;--half:#b36a00;--ko:#d1263b;--acc:#2457f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.band{padding-block:clamp(22px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{background:var(--band);color:var(--bink)}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
+.sub{margin:6px 0 0;font-size:16px;font-weight:600}
+.board{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px}
+.chip b{font-weight:800}
+.chip .ok{color:var(--ok)}
+.chip.code{background:var(--bink);color:#fff;letter-spacing:.04em}
+.chip.me{box-shadow:inset 0 0 0 2px var(--bink)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--p);flex:none}
+.table{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:20px}
+.el{--c:#555;position:relative;aspect-ratio:6/5;border:2px solid var(--c);border-radius:6px;background:rgba(255,255,255,.62);color:var(--c);display:grid;place-items:center;font:inherit;font-weight:800;line-height:1;padding:0;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.el .n{position:absolute;top:5px;left:7px;font-size:13px;font-weight:700}
+.el .s{font-size:clamp(15px,2.4vw,28px);white-space:nowrap}
+.el.done{background:var(--c);color:#fff}
+.el.hid{border-color:rgba(21,22,28,.38);color:rgba(21,22,28,.75)}
+button.el{cursor:pointer}
+button.el:hover{transform:translateY(-3px);box-shadow:0 4px 0 rgba(21,22,28,.28)}
+.table.mini .el{aspect-ratio:3/1}
+.table.mini .el .n{top:3px}
+.table.mini .el .s{font-size:clamp(14px,1.8vw,20px)}
+.pickbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:22px}
+.prompt{margin:0;display:flex;align-items:center;gap:10px;font-size:clamp(20px,2.6vw,26px);font-weight:800;line-height:1.15}
+.prompt .dot{width:16px;height:16px}
+.hint2{margin:8px 0 0;font-size:14px;font-weight:600}
+.top .acts{margin-top:0}
+.top .btn{background:var(--bink);border-color:var(--bink);color:#fff}
+.strip{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:3px;margin-top:18px}
+.strip i{height:16px;border-radius:3px;border:1.5px solid var(--c);background:rgba(255,255,255,.55)}
+.strip i.hid{border-color:rgba(21,22,28,.3)}
+.strip i.done{background:var(--c)}
+.strip i.cur{background:var(--bink);border-color:var(--bink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i,.sq{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.h{font-size:clamp(26px,3.4vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.bigcode{display:inline-block;background:var(--band);color:var(--bink);padding:0 10px;border-radius:8px;letter-spacing:.06em}
+h3{font-size:19px;margin:18px 0 8px}
+.lead{margin:0 0 16px;max-width:56ch}
+.hint{color:var(--mute);font-size:14px;margin:8px 0}
+.msg{margin:10px 0 0;color:var(--ko);font-weight:600;min-height:1.55em}
+.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(16px,3vw,28px)}
+.wide{grid-column:1/-1}
+.panel{border:2px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px)}
+.panel.wide{max-width:420px;border:0;padding:0}
+.lobby{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,56px)}
+.lobby>div>h3:first-child{margin-top:0}
+.plist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pl{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--soft);font-weight:700}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:10px}
+.tcard{display:grid;gap:6px;align-content:start;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.tcard:hover{border-color:var(--mute)}
+.tcard b{font-size:18px}
+.tcard span{font-size:14px;color:var(--mute)}
+.tcard .cats{display:flex;gap:4px}
+.tcard .cats i{width:14px;height:14px;border-radius:3px}
+.tcard em{font-style:normal;font-size:14px;font-weight:700;color:var(--ink)}
+.tcard.on{border-color:var(--ink);background:var(--soft)}
+.tcard.static{cursor:default}
+.tcard .legend{margin-top:4px;font-size:13px}
+.opts2{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:6px}
+.opts2 label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding-block:10px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--bink);flex:none}
+.chk small{display:block;color:var(--mute);font-size:14px}
+.rules{margin:0 0 8px;padding-left:20px}
+.rules li{margin-bottom:5px}
+.lab{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.field{display:flex;border:2px solid var(--line);border-radius:12px;background:var(--bg);max-width:560px}
+.field:focus-within{border-color:var(--ink)}
+.field input{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:19px;font-weight:600;padding:12px 14px;outline:0}
+.field.code input{font-size:28px;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
+.unit{display:grid;place-items:center;padding:0 14px;border-left:2px solid var(--line);color:var(--mute);font-weight:700;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.2)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.big{min-height:56px;font-size:19px;padding:0 30px}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.x{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start}
+.side{display:grid;gap:10px}
+.el.big{aspect-ratio:1/1.12;border-width:3px;border-radius:10px;background:var(--c);color:#fff}
+.big .n{font-size:15px;top:9px;left:11px}
+.big .s.st{font-size:26px;letter-spacing:2px}
+.big .nm{position:absolute;left:6px;right:6px;bottom:10px;text-align:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{margin:0;color:var(--mute);font-size:14px;font-weight:600}
+h2.q{font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.015em;font-weight:800;margin:6px 0 22px;text-wrap:balance}
+h2.q.sm{font-size:18px;font-weight:600;color:var(--mute);margin:0 0 10px;letter-spacing:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:17px;font-weight:600;text-align:left;cursor:pointer}
+.opt:hover{border-color:var(--mute)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.opt[aria-pressed=true] .k{background:var(--ink);color:var(--bg)}
+.tim{display:flex;align-items:center;gap:12px;margin:2px 0 8px;max-width:560px}
+.tim .tb{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.tim i{display:block;height:100%;width:100%;background:var(--ink);border-radius:4px}
+.tim span{font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right;white-space:nowrap}
+.tim.low i{background:var(--ko)}
+.sentbox{padding:18px 20px;border-radius:12px;background:var(--soft);max-width:560px}
+.sentbox .big{font-size:22px;font-weight:800;margin:0}
+.sentbox .hint{margin-bottom:0}
+.hostp{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.hostp p{margin:0;font-weight:600}
+.answer{font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+.ex{margin:0 0 8px;max-width:62ch;font-size:17px}
+.tol{margin:0;color:var(--mute);font-size:14px;max-width:62ch}
+.res{margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:8px;font-weight:700;overflow-wrap:anywhere}
+.said{overflow-wrap:anywhere}
+.said em{color:var(--mute)}
+.vd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{display:inline-block;font:inherit;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;color:#fff;border:0}
+button.pill{cursor:pointer;min-height:32px}
+.pill.ok{background:var(--ok)}.pill.half{background:var(--half)}.pill.ko{background:var(--ko)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:13px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft)}
+.ptsbox{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ptsbox b{min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}
+.pm{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;font-weight:800;cursor:pointer}
+.pm:hover{border-color:var(--ink)}
+.narrow{max-width:760px}
+.adjrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.pod{margin:10px 0 6px}
+.rk{display:grid;grid-template-columns:3.2em minmax(0,11em) minmax(0,1fr) auto;grid-template-areas:"pos who psts sc";gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rk .pos{grid-area:pos;font-size:24px;font-weight:800}
+.rk .who{grid-area:who;font-size:18px}
+.rk .psts{grid-area:psts;display:flex;flex-wrap:wrap;gap:5px}
+.rk .sc{grid-area:sc;font-weight:800;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk.shut{color:var(--mute)}
+.rk.shut .pos{opacity:.5}
+.rk .qm{display:inline-block;width:7em;max-width:100%;height:14px;border-radius:7px;background:var(--soft)}
+.rk.win{background:color-mix(in srgb,var(--band) 30%,transparent);border-radius:12px;padding-inline:12px}
+.rk.pop{animation:pop .7s cubic-bezier(.2,.8,.3,1.25) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.pst{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:7px;background:var(--c);color:#fff;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.ov{position:fixed;inset:0;background:rgba(10,10,15,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.dlg{position:relative;background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(20px,4vw,30px);max-width:540px;width:100%;max-height:calc(100svh - 32px);overflow:auto}
+.dlg h2{font-size:clamp(22px,3vw,28px);line-height:1.15;margin:0 44px 10px 0;text-wrap:balance}
+.dlg .close{position:absolute;top:12px;right:12px}
+.gl{list-style:none;padding:0;margin:14px 0}
+.gl li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.gl li span:first-child{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.gl .ok{color:var(--ok)}.gl .ko{color:var(--ko)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chip.off{opacity:.5}
+.net{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--bink);color:#fff;font-weight:700}
+.reveal{margin:20px 0 0;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.15}
+.reveal b{background:var(--bink);color:var(--band);padding:0 10px;border-radius:8px}
+.link{margin:0;max-width:100%}
+.link code{display:block;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.acts.tight{margin-top:10px}
+.acts.col{flex-direction:column;align-items:stretch}
+.tcard .cats i.q{width:auto;height:auto;padding:0 6px;background:var(--bink);color:#fff;font-style:normal;font-weight:800;font-size:12px;border-radius:3px}
+.dlg.wide{max-width:640px}
+.dlg h3{margin-top:16px}
+.steps{margin:0 0 6px;padding-left:22px}
+textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;margin:6px 0 0}
+textarea:focus{border-color:var(--ink);outline:0}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▸'}
+details[open]>summary::before{content:'▾'}
+@media(max-width:760px){.lobby,.home{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) auto}.row .who,.row .said,.row .vd{grid-column:1}.row .ptsbox{grid-column:2;grid-row:1/span 3}}
+@media(max-width:600px){
+.table{gap:3px;margin-top:16px}
+.table.mini .el{aspect-ratio:1;border-width:1.5px;border-radius:4px}
+.table.mini .el .s{font-size:13px}
+.table.mini .el .n{display:none}
+.table.pick{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.table.pick .el{aspect-ratio:5/4}
+.table.pick .el .s{font-size:20px}
+.table.pick .el .n{display:none}
+.top .btn{padding:0 14px;font-size:16px}
+.strip{grid-template-columns:repeat(25,minmax(0,1fr));gap:2px}
+.strip i{height:12px}
+.card{grid-template-columns:1fr;gap:14px}
+.side{display:flex;align-items:center;gap:14px}
+.side .big{width:84px;flex:none}
+.big .s.st{font-size:17px;letter-spacing:1px}
+.big .nm,.big .n{display:none}
+.opts{grid-template-columns:1fr}
+.rk{grid-template-columns:2.6em minmax(0,1fr) auto;grid-template-areas:"pos who sc" "pos psts psts"}
+}
+@media(prefers-reduced-motion:reduce){.el{transition:none}button.el:hover{transform:none}.rk.pop{animation:none}.spin{animation:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div><h1>Quiz entre potes</h1><p class="sub" id="sub">Chargement…</p></div>
+      <div class="board" id="board"></div>
+    </div>
+    <p class="net" id="net" role="status" hidden>Connexion perdue avec l'organisateur, reconnexion…</p>
+    <div id="deck"></div>
+  </div>
+</header>
+<main class="band" id="main"><div class="wrap" id="view"></div></main>
+<div id="modal"></div>
+<script>
+{
+const THEMES=[
+{id:'pop',name:'Pop culture',desc:'Cinéma, séries, musique, jeux vidéo, manga et BD.',cats:['Cinéma','Séries','Musique','Jeux vidéo','Manga et BD']},
+{id:'cg',name:'Culture G',desc:'Histoire, géographie, arts, langue française et sport.',cats:['Histoire','Géographie','Arts et lettres','Langue française','Sport']},
+{id:'math',name:'Maths',desc:'Calcul mental, géométrie, probabilités, nombres et culture maths.',cats:['Calcul mental','Géométrie','Probabilités','Nombres','Culture maths']},
+{id:'logic',name:'Logique',desc:'Suites, énigmes, pièges, déduction et casse-têtes.',cats:['Suites','Énigmes','Pièges','Déduction','Casse-têtes']},
+{id:'sci',name:'Sciences',desc:'Physique, chimie, vivant, espace, Terre et climat.',cats:['Physique','Chimie','Vivant','Espace','Terre et climat']}
+];
+/* Qm : QCM, la bonne réponse en premier (l'ordre est mélangé à l'affichage). Nm : réponse en chiffres. Tx : réponse en mots. */
+const Qm=(c,l,q,o,x)=>({c,l,t:'qcm',q,o,a:0,x});
+const Nm=(c,l,q,ans,f,h,u,x,e)=>{const F=Array.isArray(f)?f:[f,f];return Object.assign({c,l,t:'num',q,ans,f:F,h:h||F,u:u||'',x},e||{})};
+const Tx=(c,l,q,acc,rej,show,x)=>({c,l,t:'txt',q,acc,rej:rej||[],show,x});
+const Y={yr:1};
+const BASE={
+pop:[
+Qm(0,1,"Quel film a remporté l'Oscar du meilleur film en 2020, une première pour un film non anglophone ?",['Parasite','1917','Joker','Once Upon a Time… in Hollywood'],"Le film de Bong Joon-ho avait aussi décroché la Palme d'or à Cannes en 2019."),
+Tx(0,1,"Quel réalisateur a signé « Inception », « Interstellar » et « Oppenheimer » ?",['christopher nolan','nolan'],['denis villeneuve','villeneuve','steven spielberg','spielberg','ridley scott'],'Christopher Nolan',"« Oppenheimer » lui a valu en 2024 ses premiers Oscars, dont celui du meilleur réalisateur."),
+Nm(0,2,"En quelle année est sorti au cinéma le premier film « Harry Potter » ?",2001,2001,[1999,2003],'',"« Harry Potter à l'école des sorciers » sort en novembre 2001.",Y),
+Qm(0,2,"Quel est le premier long métrage entièrement réalisé en images de synthèse ?",['Toy Story','Shrek','Fourmiz','Le Monde de Nemo'],"Pixar le sort en 1995 ; Fourmiz arrive en 1998 et Shrek en 2001."),
+Tx(0,2,"Dans « Le Parrain » (1972), quel acteur joue Vito Corleone ?",['marlon brando','brando'],['al pacino','pacino','robert de niro','de niro','james caan'],'Marlon Brando',"Il a refusé l'Oscar reçu pour ce rôle. Robert De Niro joue Vito jeune dans la suite, en 1974."),
+Nm(0,3,"Combien d'Oscars a remporté « Le Seigneur des anneaux : le Retour du roi » ?",11,11,[9,13],'Oscars',"Un record, à égalité avec « Ben-Hur » et « Titanic »."),
+Qm(0,2,"Quelle actrice française a reçu l'Oscar de la meilleure actrice pour « La Môme » ?",['Marion Cotillard','Juliette Binoche','Audrey Tautou','Léa Seydoux'],"En 2008, pour son rôle d'Édith Piaf. Juliette Binoche, elle, a eu l'Oscar du second rôle."),
+Tx(0,1,"Dans « Retour vers le futur », quel est le prénom du héros joué par Michael J. Fox ?",['marty','marty mcfly','mcfly'],['doc','emmett','biff','george'],'Marty McFly',"Il voyage dans le temps à bord d'une DeLorean qui doit atteindre 88 miles à l'heure."),
+Qm(0,2,"Quel film reste le plus gros succès du box-office mondial, hors inflation ?",['Avatar (2009)','Avengers : Endgame','Titanic','Star Wars : le Réveil de la Force'],"Avec ses ressorties, le film de James Cameron dépasse 2,9 milliards de dollars de recettes."),
+Nm(0,3,"Combien de minutes dure environ « Titanic » (1997) ?",194,[185,200],[165,220],'min',"3 h 14, soit 194 minutes.",{hm:1,show:'Environ 194 min (3 h 14)'}),
+Qm(1,1,"Dans « Friends », comment s'appelle le café où se retrouve la bande ?",['Central Perk',"MacLaren's","Monk's Café","Luke's"],"MacLaren's est le bar de « How I Met Your Mother », Monk's le café de « Seinfeld »."),
+Tx(1,1,"Dans « Breaking Bad », quel pseudonyme prend Walter White ?",['heisenberg'],['jesse','pinkman','saul','gus'],'Heisenberg',"Un clin d'œil au physicien allemand et à son principe d'incertitude."),
+Nm(1,1,"Combien de saisons compte « Game of Thrones » ?",8,8,[7,9],'saisons',"Huit saisons, de 2011 à 2019, pour 73 épisodes."),
+Qm(1,1,"Quelle série espagnole met en scène des braqueurs aux noms de villes (Tokyo, Berlin, Rio…) ?",['La casa de papel','Élite','Narcos','Vis a vis'],"Diffusée sur Netflix à partir de 2017, elle est devenue l'une des séries non anglophones les plus vues."),
+Tx(1,2,"Dans « The Office » (version américaine), pour quelle entreprise de papier travaille Michael Scott ?",['dunder mifflin'],['staples','sabre','michael scott paper company'],'Dunder Mifflin',"La filiale de Scranton, en Pennsylvanie. La série adapte la version britannique de Ricky Gervais."),
+Qm(1,1,"De quel pays vient la série « Squid Game » ?",['La Corée du Sud','Le Japon','La Chine','La Thaïlande'],"Sortie en 2021, elle est l'un des plus gros succès de l'histoire de Netflix."),
+Nm(1,3,"En quelle année a été diffusé le premier épisode de la série « Les Simpson » ?",1989,1989,[1986,1992],'',"Le 17 décembre 1989 aux États-Unis. Les personnages existaient depuis 1987 sous forme de courtes séquences.",Y),
+Qm(1,2,"Dans « Stranger Things », comment s'appelle la dimension parallèle ?",["Le Monde à l'envers",'La Zone fantôme','Le Néant',"L'Autre Côté"],"« Upside Down » en version originale. La série se déroule dans la petite ville d'Hawkins, dans l'Indiana."),
+Tx(1,2,"Quel acteur britannique incarne le docteur Gregory House ?",['hugh laurie','laurie'],['hugh grant','benedict cumberbatch'],'Hugh Laurie',"Il cachait si bien son accent que beaucoup de spectateurs le croyaient américain."),
+Qm(1,2,"Quelle série française de Canal+ suit des agents de la DGSE ?",['Le Bureau des légendes','Engrenages','Baron noir','Hippocrate'],"Créée par Éric Rochant, avec Mathieu Kassovitz dans le rôle de Malotru."),
+Qm(2,1,"Quel duo français a sorti l'album « Random Access Memories » en 2013 ?",['Daft Punk','Justice','Air','Cassius'],"Avec le tube « Get Lucky ». L'album a remporté le Grammy de l'album de l'année."),
+Tx(2,2,"Quel est le vrai prénom de Stromae ?",['paul','paul van haver'],['stromae','maestro'],'Paul (Paul Van Haver)',"Son nom de scène est le verlan de « maestro »."),
+Nm(2,2,"En quelle année est sorti l'album « Thriller » de Michael Jackson ?",1982,1982,[1979,1985],'',"Il est encore cité comme l'album le plus vendu de l'histoire.",Y),
+Qm(2,1,"Quelle chanteuse a sorti l'album « 21 », avec « Rolling in the Deep » ?",['Adele','Amy Winehouse','Duffy','Florence Welch'],"Sorti en 2011, il doit son titre à l'âge qu'avait Adele pendant son écriture."),
+Tx(2,2,"Quel groupe britannique réunit Chris Martin, Jonny Buckland, Guy Berryman et Will Champion ?",['coldplay'],['muse','radiohead','keane','oasis'],'Coldplay',"Le groupe s'est formé à Londres entre étudiants de l'University College."),
+Qm(2,1,"De quel pays vient le groupe ABBA ?",['La Suède','La Norvège','Le Danemark','La Finlande'],"Révélé par sa victoire à l'Eurovision 1974 avec « Waterloo »."),
+Nm(2,2,"Combien de touches compte un piano standard ?",88,88,[80,96],'touches',"52 blanches et 36 noires, sur un peu plus de sept octaves."),
+Qm(2,2,"Quel rappeur a sorti l'album « Civilisation » en 2021 ?",['Orelsan','Nekfeu','Damso','PNL'],"Le Caennais y retrouve son complice Skread à la production."),
+Tx(2,2,"Quel compositeur a écrit les musiques de « Star Wars », « Jurassic Park » et « Harry Potter » ?",['john williams','williams'],['hans zimmer','zimmer','howard shore','danny elfman','ennio morricone'],'John Williams',"Il compte plus de cinquante nominations aux Oscars, un record pour une personne vivante."),
+Qm(2,3,"Quelle artiste détient le record du plus grand nombre de Grammy Awards ?",['Beyoncé','Taylor Swift','Adele','Alicia Keys'],"Elle a dépassé en 2023 le record du chef d'orchestre Georg Solti, et l'a encore augmenté depuis."),
+Qm(3,1,"Dans « The Legend of Zelda », comment s'appelle le héros que l'on dirige ?",['Link','Zelda','Ganon','Navi'],"Zelda est la princesse. Le héros, lui, s'appelle Link."),
+Tx(3,1,"Quel jeu de construction en blocs, créé par Markus « Notch » Persson, est le jeu vidéo le plus vendu de l'histoire ?",['minecraft'],['roblox','terraria','fortnite'],'Minecraft',"Plus de 300 millions d'exemplaires vendus. Microsoft a racheté son studio, Mojang, en 2014."),
+Nm(3,2,"En quelle année est sortie la première PlayStation au Japon ?",1994,1994,[1992,1996],'',"Le 3 décembre 1994 ; elle arrive en Europe en septembre 1995.",Y),
+Qm(3,1,"Quel éditeur français a créé les séries « Assassin's Creed » et « Rayman » ?",['Ubisoft','Quantic Dream','Arkane','Dontnod'],"Fondé en 1986 par les cinq frères Guillemot, en Bretagne."),
+Tx(3,2,"Quel Pokémon porte le numéro 1 du Pokédex national ?",['bulbizarre','bulbasaur'],['pikachu','salameche','carapuce','mew','arceus','herbizarre'],'Bulbizarre',"Pikachu, la mascotte, ne porte que le numéro 25."),
+Qm(3,1,"Dans « Tetris », de combien de carrés est formée chaque pièce ?",['4','3','5','6'],"Ce sont des tétrominos. Le jeu a été créé en 1984 par le Soviétique Alexeï Pajitnov."),
+Nm(3,3,"En quelle année est sorti « Pong » d'Atari ?",1972,1972,[1969,1975],'',"Il a lancé le succès commercial des jeux d'arcade.",Y),
+Qm(3,2,"Quel studio a développé « The Witcher 3 » ?",['CD Projekt Red','BioWare','Bethesda','FromSoftware'],"Studio polonais, également à l'origine de « Cyberpunk 2077 »."),
+Tx(3,3,"Dans « Pac-Man », comment s'appelle le fantôme rouge ?",['blinky'],['pinky','inky','clyde'],'Blinky',"Les quatre fantômes sont Blinky (rouge), Pinky (rose), Inky (cyan) et Clyde (orange)."),
+Qm(3,2,"Quel jeu, sorti en accès anticipé en mars 2017, a lancé la vague des battle royale juste avant Fortnite ?",['PUBG','Apex Legends','Warzone','Fall Guys'],"PlayerUnknown's Battlegrounds, du pseudo de son créateur, Brendan Greene."),
+Qm(4,1,"Comment s'appelle le chien de Tintin ?",['Milou','Idéfix','Rantanplan','Bill'],"Idéfix est le chien d'Obélix, Rantanplan celui de Lucky Luke, Bill celui de Boule."),
+Qm(4,1,"Quel est le grand rêve de Luffy dans « One Piece » ?",['Devenir le roi des pirates','Devenir Hokage','Devenir le plus grand sabreur du monde','Retrouver son père'],"Devenir le plus grand sabreur, c'est le rêve de Zoro ; devenir Hokage, celui de Naruto."),
+Nm(4,3,"En quelle année est paru le premier album d'Astérix, « Astérix le Gaulois » ?",1961,1961,[1957,1965],'',"La série paraissait depuis 1959 dans le journal Pilote, avant ce premier album.",Y),
+Tx(4,2,"Quel mangaka a créé « Dragon Ball » ?",['akira toriyama','toriyama'],['eiichiro oda','oda','masashi kishimoto','kishimoto','tezuka'],'Akira Toriyama',"Il a aussi créé « Dr Slump » et dessiné les personnages de « Dragon Quest ». Il est mort en 2024."),
+Qm(4,2,"Dans « Naruto », quel démon renard est scellé dans le corps du héros ?",['Kyûbi (Kurama)','Shukaku','Matatabi','Son Gokû'],"Le démon à neuf queues. Shukaku, celui à une queue, est scellé en Gaara."),
+Qm(4,3,"Dans « L'Attaque des Titans », comment s'appellent les trois murs qui protègent l'humanité ?",['Maria, Rose et Sina','Shiganshina, Trost et Stohess','Alpha, Bêta et Gamma','Eren, Mikasa et Armin'],"Shiganshina, Trost et Stohess sont des districts accolés aux murs."),
+Tx(4,3,"Quel dessinateur a créé Gaston Lagaffe ?",['franquin','andre franquin'],['herge','goscinny','uderzo','peyo','morris'],'André Franquin',"Gaston apparaît en 1957 dans le journal Spirou. Franquin a aussi créé le Marsupilami."),
+Qm(4,1,"Quel manga suit Light Yagami, qui trouve un carnet permettant de tuer quiconque y est inscrit ?",['Death Note','Bleach','Tokyo Ghoul','Monster'],"Écrit par Tsugumi Ōba et dessiné par Takeshi Obata."),
+Nm(4,1,"Combien de Dragon Balls faut-il réunir pour invoquer le dragon Shenron ?",7,7,[6,8],'',"Sept boules, chacune marquée de une à sept étoiles."),
+Qm(4,2,"Dans quelle ville se tient habituellement, en janvier, le grand festival international de la bande dessinée ?",['Angoulême','Lyon','Saint-Malo','Blois'],"Créé en 1974, il décerne le Grand Prix et les Fauves d'Angoulême.")
+],
+cg:[
+Nm(0,1,"En quelle année a eu lieu la prise de la Bastille ?",1789,1789,[1785,1793],'',"Le 14 juillet 1789, devenu fête nationale en 1880.",Y),
+Qm(0,1,"Qui a été le premier président de la Ve République ?",['Charles de Gaulle','René Coty','Georges Pompidou','Vincent Auriol'],"Élu en décembre 1958. René Coty était le dernier président de la IVe République."),
+Nm(0,1,"En quelle année est tombé le mur de Berlin ?",1989,1989,[1987,1991],'',"Le 9 novembre 1989. L'Allemagne est réunifiée moins d'un an plus tard.",Y),
+Tx(0,1,"Quel empereur a fini sa vie en exil sur l'île de Sainte-Hélène ?",['napoleon','napoleon bonaparte','napoleon ier','napoleon 1er','bonaparte'],['napoleon iii','louis xviii','charles x'],'Napoléon Ier',"Il y meurt en 1821, six ans après Waterloo."),
+Qm(0,2,"Quelle reine de France était surnommée « l'Autrichienne » ?",['Marie-Antoinette','Catherine de Médicis',"Anne d'Autriche",'Marie de Médicis'],"Fille de l'impératrice Marie-Thérèse, elle est guillotinée en 1793."),
+Nm(0,1,"En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",1492,1492,[1488,1496],'',"Le 12 octobre 1492, aux Bahamas, en pensant arriver en Asie.",Y),
+Qm(0,2,"Quel traité signé en 1919 a mis fin à la Première Guerre mondiale avec l'Allemagne ?",['Le traité de Versailles','Le traité de Trianon','Le traité de Saint-Germain','Le traité de Brest-Litovsk'],"Signé dans la galerie des Glaces le 28 juin 1919, cinq ans jour pour jour après l'attentat de Sarajevo."),
+Tx(0,2,"Quel pharaon a été retrouvé en 1922 par Howard Carter dans une tombe presque intacte ?",['toutankhamon','toutankamon','tutankhamun','toutankhamoun'],['ramses','ramses ii','kheops','akhenaton','cleopatre'],'Toutânkhamon',"Un pharaon mort jeune et plutôt mineur : sa tombe est célèbre parce qu'elle avait échappé aux pillards."),
+Nm(0,3,"Combien d'années a réellement duré la guerre de Cent Ans ?",116,116,[100,130],'ans',"De 1337 à 1453, avec de longues trêves."),
+Qm(0,2,"Qui fut le dernier tsar de Russie ?",['Nicolas II','Alexandre III','Pierre le Grand','Ivan le Terrible'],"Il abdique en 1917 et il est exécuté avec sa famille en 1918."),
+Qm(1,1,"Quelle est la capitale de l'Australie ?",['Canberra','Sydney','Melbourne','Perth'],"Une ville bâtie pour départager Sydney et Melbourne, qui se disputaient le titre."),
+Tx(1,1,"Quel est le plus long fleuve de France ?",['loire'],['seine','rhone','garonne','rhin','dordogne'],'La Loire',"Environ 1 000 km, de l'Ardèche jusqu'à l'Atlantique."),
+Nm(1,1,"Combien de pays compte l'Union européenne ?",27,27,[25,29],'pays',"Depuis la sortie du Royaume-Uni, le 31 janvier 2020."),
+Qm(1,3,"Quel pays compte le plus de fuseaux horaires, territoires d'outre-mer compris ?",['La France','La Russie','Les États-Unis','Le Royaume-Uni'],"Douze fuseaux grâce à ses territoires répartis sur tous les océans, contre onze pour la Russie."),
+Tx(1,1,"Quel est le plus grand désert chaud du monde ?",['sahara'],['gobi','kalahari','antarctique','desert d arabie','atacama'],'Le Sahara',"Environ 9 millions de km². Le plus grand désert tout court est l'Antarctique."),
+Qm(1,2,"Quel pays est le plus peuplé du monde depuis 2023 ?",["L'Inde",'La Chine','Les États-Unis',"L'Indonésie"],"Selon l'ONU, l'Inde a dépassé la Chine en 2023, avec plus de 1,4 milliard d'habitants."),
+Nm(1,2,"Quelle est l'altitude du mont Blanc, en mètres ?",4806,[4790,4820],[4700,4900],'m',"Environ 4 806 m : la calotte de glace du sommet fait varier la mesure de quelques mètres.",{show:'Environ 4 806 m'}),
+Qm(1,1,"Quel détroit sépare l'Espagne du Maroc ?",['Le détroit de Gibraltar','Le Bosphore',"Le détroit d'Ormuz",'Le détroit de Magellan'],"Il ne mesure qu'environ 14 km de large à son point le plus étroit."),
+Tx(1,2,"Quelle est la plus grande île du monde, hors continents ?",['groenland','greenland'],['australie','nouvelle guinee','borneo','madagascar','islande'],'Le Groenland',"Environ 2,1 millions de km², près de quatre fois la France. Il dépend du Danemark."),
+Nm(1,3,"Avec combien de pays la France métropolitaine a-t-elle une frontière terrestre ?",8,8,[6,10],'pays',"Belgique, Luxembourg, Allemagne, Suisse, Italie, Monaco, Andorre et Espagne."),
+Qm(2,1,"Qui a peint « La Joconde » ?",['Léonard de Vinci','Michel-Ange','Raphaël','Botticelli'],"Peinte au début du XVIe siècle, elle est au Louvre depuis la Révolution."),
+Tx(2,1,"Qui a écrit « Les Misérables » ?",['victor hugo','hugo'],['emile zola','zola','balzac','alexandre dumas','dumas','flaubert'],'Victor Hugo',"Publié en 1862, pendant son exil à Guernesey."),
+Qm(2,1,"Quel peintre s'est tranché une partie de l'oreille en 1888 ?",['Vincent van Gogh','Paul Gauguin','Claude Monet','Paul Cézanne'],"À Arles, après une dispute avec Gauguin."),
+Nm(2,2,"En quelle année la tour Eiffel a-t-elle été inaugurée ?",1889,1889,[1885,1893],'',"Pour l'Exposition universelle de 1889, centenaire de la Révolution.",Y),
+Tx(2,2,"Quel écrivain a créé le gentleman cambrioleur Arsène Lupin ?",['maurice leblanc','leblanc'],['gaston leroux','leroux','arthur conan doyle','conan doyle','jules verne'],'Maurice Leblanc',"Le personnage apparaît en 1905. La série « Lupin » avec Omar Sy l'a remis à la mode."),
+Qm(2,3,"Dans quel musée est exposée « La Nuit étoilée » de Van Gogh ?",['Le MoMA, à New York',"Le musée d'Orsay, à Paris",'Le musée Van Gogh, à Amsterdam','Le Rijksmuseum, à Amsterdam'],"Le MoMA la possède depuis 1941. Orsay expose une autre toile, « La Nuit étoilée sur le Rhône »."),
+Qm(2,1,"À quel mouvement artistique appartient Salvador Dalí ?",['Le surréalisme','Le cubisme',"L'impressionnisme",'Le fauvisme'],"Ses montres molles de « La Persistance de la mémoire » en sont une icône."),
+Tx(2,2,"Qui a écrit « L'Étranger » (1942) ?",['albert camus','camus'],['jean paul sartre','sartre','andre gide','gide','boris vian'],'Albert Camus',"Camus a reçu le prix Nobel de littérature en 1957, à 44 ans."),
+Nm(2,2,"Combien de vers compte un sonnet ?",14,14,[12,16],'vers',"Deux quatrains puis deux tercets."),
+Qm(2,1,"Quel compositeur, devenu sourd, a écrit la Neuvième Symphonie et son « Hymne à la joie » ?",['Ludwig van Beethoven','Wolfgang Amadeus Mozart','Johannes Brahms','Joseph Haydn'],"Créée en 1824 à Vienne. L'« Ode à la joie » est aujourd'hui l'hymne de l'Union européenne."),
+Qm(3,1,"Quel est le pluriel correct de « un festival » ?",['Des festivals','Des festivaux','Des festivales','Des festivaus'],"Comme bal, carnaval, chacal ou récital, il échappe à la règle des noms en -al."),
+Tx(3,1,"Comment appelle-t-on un mot qui se lit dans les deux sens, comme « radar » ?",['palindrome'],['anagramme','homonyme','oxymore','acronyme'],'Un palindrome',"Ça marche aussi avec des phrases : « Ésope reste ici et se repose »."),
+Qm(3,1,"Que signifie « procrastiner » ?",['Remettre à plus tard','Parler en dormant','Exagérer ses mérites','Se plaindre sans cesse'],"Du latin pro (pour) et crastinus (du lendemain)."),
+Qm(3,2,"Lequel de ces mots est correctement orthographié ?",['Développement','Dévelopement','Dévellopement','Développemment'],"Un l, deux p : développer, développement."),
+Tx(3,2,"Quelle figure de style associe deux mots contradictoires, comme « une obscure clarté » ?",['oxymore','oxymoron'],['antithese','paradoxe','metaphore','litote','pleonasme'],"L'oxymore","L'exemple vient du « Cid » de Corneille : « Cette obscure clarté qui tombe des étoiles »."),
+Tx(3,2,"Quel mot de 25 lettres est souvent cité comme le plus long du français courant ?",['anticonstitutionnellement'],['intergouvernementalisation','anticonstitutionnel'],'Anticonstitutionnellement',"Certains dictionnaires admettent des mots encore plus longs, comme « intergouvernementalisations » (27 lettres)."),
+Qm(3,2,"Quelle phrase est correctement accordée ?",["Les pommes que j'ai mangées","Les pommes que j'ai mangé","Les pommes que j'ai mangés","Les pommes que j'ai manger"],"Avec avoir, le participe s'accorde avec le complément d'objet placé avant : « que », mis pour les pommes."),
+Qm(3,3,"D'où vient le mot « algorithme » ?",['Du nom du savant persan Al-Khwârizmî','Du grec algos, « douleur »','Du latin algor, « froid »',"D'un acronyme anglais"],"Ce mathématicien du IXe siècle a aussi donné le mot « algèbre », tiré du titre de l'un de ses livres."),
+Tx(3,3,"Comment appelle-t-on le petit du lièvre ?",['levraut','levreau','levrault'],['lapereau','marcassin','faon','lievreteau'],'Le levraut',"Le petit du lapin, lui, est le lapereau."),
+Qm(3,3,"Avec un verbe pronominal, quelle phrase est correctement accordée ?",['Elles se sont lavé les mains','Elles se sont lavées les mains','Elles se sont lavés les mains','Elles se sont laver les mains'],"Le complément d'objet « les mains » est placé après le verbe : le participe reste invariable."),
+Qm(4,1,"Quel pays a remporté la Coupe du monde de football 2022 ?",["L'Argentine",'La France','La Croatie','Le Maroc'],"Victoire aux tirs au but contre la France après un 3-3 en finale, au Qatar."),
+Nm(4,1,"Quelle est la distance d'un marathon, en kilomètres ?",42.195,[42,42.3],[40,45],'km',"Une distance héritée des Jeux de Londres de 1908, du château de Windsor jusqu'au stade.",{pk:.001,show:'42,195 km'}),
+Tx(4,1,"Quel joueur détient le record de victoires à Roland-Garros ?",['rafael nadal','nadal','rafa nadal','rafa'],['novak djokovic','djokovic','roger federer','federer','bjorn borg','borg'],'Rafael Nadal',"Quatorze titres entre 2005 et 2022. Il a pris sa retraite en 2024."),
+Qm(4,1,"Quel nageur français a remporté quatre médailles d'or individuelles aux JO de Paris 2024 ?",['Léon Marchand','Florent Manaudou','Maxime Grousset','Yohann Ndoye-Brouard'],"Sur 200 m papillon, 200 m brasse, 200 m quatre nages et 400 m quatre nages."),
+Nm(4,2,"À quelle hauteur se trouve un panier de basket, en mètres ?",3.05,[3,3.1],[2.8,3.3],'m',"Soit 10 pieds, la hauteur choisie par l'inventeur du jeu, James Naismith, en 1891.",{pk:.001}),
+Qm(4,2,"Combien de Tours de France Bernard Hinault a-t-il remportés ?",['5','3','4','7'],"Comme Anquetil, Merckx et Indurain, il partage le record de cinq victoires."),
+Tx(4,1,"Dans quel sport parle-t-on de « birdie » et d'« eagle » ?",['golf'],['badminton','tennis','cricket'],'Le golf',"Un birdie, c'est un coup de moins que le par ; un eagle, deux coups de moins."),
+Qm(4,2,"Combien de points rapporte un essai transformé au rugby à XV ?",['7','5','6','8'],"5 points pour l'essai et 2 pour la transformation."),
+Nm(4,2,"En quelle année ont eu lieu les premiers Jeux olympiques modernes ?",1896,1896,[1890,1900],'',"À Athènes, à l'initiative de Pierre de Coubertin.",Y),
+Nm(4,3,"En quelle année Usain Bolt a-t-il couru le 100 m en 9 s 58, record du monde toujours en vigueur ?",2009,2009,[2007,2011],'',"Aux championnats du monde de Berlin, en août 2009.",Y)
+],
+math:[
+Nm(0,1,"Combien font 15 × 15 ?",225,225,null,'',"Astuce : 1 × 2 = 2, puis on colle 25. Ça marche pour tous les nombres finissant par 5."),
+Nm(0,1,"Combien font 25 % de 480 ?",120,120,null,'',"Un quart de 480."),
+Nm(0,2,"Combien font 17 × 23 ?",391,391,null,'',"(20 − 3)(20 + 3) = 400 − 9 = 391."),
+Nm(0,2,"Quelle est la racine carrée de 1 764 ?",42,42,null,'',"42 × 42 = 1 764."),
+Nm(0,1,"Combien vaut 2 puissance 10 ?",1024,1024,null,'',"C'est pour ça qu'un kilo-octet a longtemps valu 1 024 octets."),
+Nm(0,3,"Combien font 999 × 999 ?",998001,998001,null,'',"(1 000 − 1)² = 1 000 000 − 2 000 + 1."),
+Nm(0,2,"Combien vaut la somme de tous les entiers de 1 à 100 ?",5050,5050,null,'',"50 paires qui valent 101 chacune : l'astuce attribuée au jeune Gauss."),
+Nm(0,2,"Combien font 13² + 14² ?",365,365,null,'',"169 + 196 = 365, le nombre de jours d'une année."),
+Nm(0,2,"Combien vaut 7! (factorielle 7) ?",5040,5040,null,'',"7 × 6 × 5 × 4 × 3 × 2 × 1."),
+Nm(0,2,"Combien vaut 1/8 en pourcentage ?",12.5,12.5,null,'%',"1/8 = 0,125."),
+Nm(1,2,"Quelle est la somme des angles intérieurs d'un hexagone, en degrés ?",720,720,null,'°',"(6 − 2) × 180 = 720."),
+Nm(1,2,"Combien de diagonales possède un hexagone ?",9,9,null,'',"n(n − 3)/2 = 6 × 3 / 2 = 9."),
+Qm(1,1,"Quelle formule donne l'aire d'un disque de rayon r ?",['πr²','2πr','πr³','4πr²'],"2πr est le périmètre, 4πr² l'aire d'une sphère."),
+Nm(1,1,"Un triangle rectangle a des côtés de 6 et 8 autour de l'angle droit. Combien mesure l'hypoténuse ?",10,10,null,'',"6² + 8² = 36 + 64 = 100, et √100 = 10."),
+Nm(1,1,"Combien d'arêtes possède un cube ?",12,12,null,'',"Avec 8 sommets et 6 faces : 8 − 12 + 6 = 2, la formule d'Euler."),
+Qm(1,2,"Combien existe-t-il de solides de Platon (polyèdres réguliers convexes) ?",['5','4','6','8'],"Tétraèdre, cube, octaèdre, dodécaèdre et icosaèdre."),
+Nm(1,1,"Quel est le volume d'un cube de 3 cm d'arête ?",27,27,null,'cm³',"3 × 3 × 3 = 27."),
+Nm(1,3,"Combien de faces possède un icosaèdre régulier ?",20,20,null,'',"Vingt triangles équilatéraux : la forme des dés à 20 faces."),
+Qm(1,3,"Quelle courbe obtient-on en coupant un cône par un plan oblique qui ne touche pas sa base ?",['Une ellipse','Une parabole','Une hyperbole','Un cercle'],"Parallèle à une génératrice, on obtient une parabole ; plus incliné encore, une hyperbole."),
+Nm(1,2,"Combien de degrés vaut un angle de π/3 radians ?",60,60,null,'°',"π radians valent 180°, donc π/3 = 60°."),
+Qm(2,1,"Quelle est la probabilité d'obtenir deux fois pile en lançant deux fois une pièce ?",['1/4','1/2','1/3','1/8'],"1/2 × 1/2 = 1/4."),
+Nm(2,2,"Avec deux dés à six faces, de combien de façons peut-on obtenir une somme de 7 ?",6,6,null,'',"1+6, 2+5, 3+4, 4+3, 5+2, 6+1 : c'est la somme la plus probable."),
+Nm(2,1,"Quelle est la moyenne de 4, 8 et 15 ?",9,9,null,'',"27 / 3 = 9."),
+Nm(2,2,"Quelle est la médiane de la série 3, 7, 1, 9, 5 ?",5,5,null,'',"Rangée dans l'ordre (1, 3, 5, 7, 9), la valeur du milieu est 5."),
+Nm(2,3,"À partir de combien de personnes la probabilité que deux d'entre elles aient le même anniversaire dépasse-t-elle 50 % ?",23,23,[20,30],'personnes',"Le paradoxe des anniversaires : avec 23 personnes, on est déjà à environ 50,7 %."),
+Nm(2,3,"Combien de mains différentes de 5 cartes peut-on tirer d'un jeu de 52 cartes ?",2598960,2598960,[2500000,2700000],'mains',"C(52, 5) = 2 598 960."),
+Qm(2,1,"Quelle est la probabilité de tirer un as dans un jeu de 52 cartes ?",['1/13','1/4','1/52','4/13'],"4 as sur 52 cartes, soit 1/13."),
+Nm(2,2,"De combien de façons différentes peut-on ranger 5 livres sur une étagère ?",120,120,null,'',"5! = 120."),
+Qm(2,3,"Jeu de Monty Hall : vous choisissez une porte sur trois, l'animateur ouvre une porte perdante parmi les deux autres. Que faire ?",['Changer : 2 chances sur 3 de gagner','Garder : 2 chances sur 3 de gagner',"Peu importe : c'est 50/50",'Changer : 3 chances sur 4 de gagner'],"Le premier choix n'a qu'une chance sur 3 d'être bon ; les 2 chances sur 3 restantes se reportent sur l'autre porte."),
+Nm(2,3,"Combien de façons existe-t-il de choisir 5 numéros parmi 49, sans tenir compte de l'ordre ?",1906884,1906884,[1800000,2000000],'',"C(49, 5) = 1 906 884."),
+Nm(3,1,"Quel est le plus petit nombre premier ?",2,2,null,'',"C'est aussi le seul nombre premier pair. 1 n'est pas premier."),
+Qm(3,2,"Lequel de ces nombres est premier ?",['89','51','57','87'],"51 = 3 × 17, 57 = 3 × 19 et 87 = 3 × 29."),
+Nm(3,1,"Combien de chiffres faut-il pour écrire un milliard ?",10,10,null,'chiffres',"Un 1 suivi de neuf zéros."),
+Nm(3,2,"Quel est le PGCD de 84 et 126 ?",42,42,null,'',"84 = 2² × 3 × 7 et 126 = 2 × 3² × 7, donc PGCD = 2 × 3 × 7 = 42."),
+Nm(3,2,"Quel est le PPCM de 12 et 18 ?",36,36,null,'',"Le plus petit multiple commun : 36 = 3 × 12 = 2 × 18."),
+Nm(3,3,"Combien de diviseurs possède 36 ?",9,9,null,'',"1, 2, 3, 4, 6, 9, 12, 18 et 36. Un carré parfait a toujours un nombre impair de diviseurs."),
+Nm(3,2,"Par combien de zéros se termine 10! (factorielle 10) ?",2,2,null,'zéros',"10! = 3 628 800 : deux facteurs 5 (dans 5 et 10), donc deux zéros."),
+Qm(3,3,"Que vaut 0,999… (le 9 se répète à l'infini) ?",['Exactement 1','Un tout petit peu moins que 1','0,999',"Ce n'est pas un vrai nombre"],"Si x = 0,999…, alors 10x − x = 9, donc x = 1."),
+Nm(3,1,"Combien vaut 2⁰ + 2¹ + 2² + 2³ ?",15,15,null,'',"1 + 2 + 4 + 8 = 15, soit 2⁴ − 1."),
+Nm(3,2,"Comment s'écrit 13 en binaire ?",1101,1101,null,'',"8 + 4 + 1 = 13, donc 1101."),
+Qm(4,1,"Quelle est la bonne valeur approchée de π ?",['3,14159','3,15926','3,41592','3,12159'],"π ≈ 3,14159 26535…"),
+Tx(4,1,"Quel mathématicien grec a donné son nom au théorème a² + b² = c² ?",['pythagore','pythagoras'],['thales','euclide','archimede'],'Pythagore',"Le résultat était connu des Babyloniens plus de mille ans avant lui."),
+Qm(4,2,"Quel mathématicien a popularisé la notation e et la célèbre identité e^(iπ) + 1 = 0 ?",['Leonhard Euler','Carl Friedrich Gauss','Isaac Newton','Gottfried Leibniz'],"Le Suisse Euler est l'un des mathématiciens les plus prolifiques de l'histoire."),
+Tx(4,2,"Comment appelle-t-on le nombre (1 + √5) / 2 ≈ 1,618 ?",['nombre d or','phi','golden ratio','section doree','proportion doree','divine proportion'],['pi','nombre e'],"Le nombre d'or","On le note φ. Le rapport de deux termes consécutifs de la suite de Fibonacci s'en approche."),
+Qm(4,2,"Quelle distinction est souvent appelée le « Nobel des mathématiques » ?",['La médaille Fields','Le prix Abel','Le prix Wolf','Le prix Turing'],"Remise tous les quatre ans à des mathématiciens de moins de 40 ans."),
+Nm(4,2,"Combien vaut la somme infinie 1 + 1/2 + 1/4 + 1/8 + … ?",2,2,null,'',"Chaque terme comble la moitié de ce qui reste pour atteindre 2."),
+Qm(4,3,"Quel problème du millénaire Grigori Perelman a-t-il résolu ?",['La conjecture de Poincaré',"L'hypothèse de Riemann",'P = NP ?','Les équations de Navier-Stokes'],"Il a refusé la médaille Fields en 2006 et le prix d'un million de dollars en 2010."),
+Tx(4,3,"Comment appelle-t-on un nombre égal à la somme de ses diviseurs autres que lui-même, comme 6 ou 28 ?",['nombre parfait','parfait'],['nombre premier','premier','nombre amical','amical','nombre abondant','abondant'],'Un nombre parfait',"6 = 1 + 2 + 3 et 28 = 1 + 2 + 4 + 7 + 14."),
+Qm(4,2,"Que vaut i², où i est l'unité imaginaire ?",['−1','1','i','0'],"C'est la définition même de i."),
+Nm(4,3,"Combien y a-t-il de nombres premiers entre 1 et 50 ?",15,15,[13,17],'',"2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 et 47.")
+],
+logic:[
+Nm(0,1,"Quel nombre vient ensuite : 2, 4, 8, 16, … ?",32,32,null,'',"Chaque terme double."),
+Nm(0,1,"Quel nombre vient ensuite : 1, 1, 2, 3, 5, 8, … ?",13,13,null,'',"La suite de Fibonacci : chaque terme est la somme des deux précédents."),
+Nm(0,1,"Quel nombre vient ensuite : 1, 4, 9, 16, 25, … ?",36,36,null,'',"Les carrés : 6² = 36."),
+Nm(0,2,"Quel nombre vient ensuite : 2, 3, 5, 7, 11, … ?",13,13,null,'',"Les nombres premiers."),
+Nm(0,3,"Quel nombre vient ensuite : 1, 11, 21, 1211, 111221, … ?",312211,312211,null,'',"Chaque terme décrit le précédent : « trois 1, deux 2, un 1 » donne 312211."),
+Tx(0,2,"Quelle lettre vient ensuite : L, M, M, J, V, … ?",['s','samedi'],['d','dimanche'],'S',"Lundi, mardi, mercredi, jeudi, vendredi… samedi."),
+Tx(0,3,"Quelle lettre vient ensuite : O, T, T, F, F, S, S, … ?",['e','eight','huit'],['n','nine'],'E',"Les initiales des nombres en anglais : one, two, three… seven, eight."),
+Nm(0,2,"Quel nombre vient ensuite : 3, 6, 11, 18, 27, … ?",38,38,null,'',"Les écarts augmentent de 2 : +3, +5, +7, +9, puis +11."),
+Nm(0,2,"Quel nombre vient ensuite : 1, 2, 6, 24, 120, … ?",720,720,null,'',"Les factorielles : on multiplie par 2, 3, 4, 5, puis 6."),
+Nm(0,2,"Quel nombre vient ensuite : 2, 6, 12, 20, 30, … ?",42,42,null,'',"n × (n + 1) : 1 × 2, 2 × 3… jusqu'à 6 × 7 = 42."),
+Tx(1,2,"Plus j'ai de gardiens, moins je suis gardé. Qui suis-je ?",['secret','un secret'],[],'Un secret',"Plus on est nombreux à le connaître, moins il est bien gardé."),
+Tx(1,1,"Le père de Marie a cinq filles : Nana, Néné, Nini, Nono… Comment s'appelle la cinquième ?",['marie'],['nunu','nunu nunu'],'Marie',"Tout est dans la question."),
+Nm(1,2,"Si 5 machines fabriquent 5 objets en 5 minutes, combien de minutes faut-il à 100 machines pour fabriquer 100 objets ?",5,5,null,'min',"Chaque machine fait un objet en 5 minutes, quel que soit leur nombre."),
+Nm(1,2,"Une batte et une balle coûtent 1,10 € en tout. La batte coûte 1 € de plus que la balle. Combien coûte la balle, en centimes ?",5,5,null,'centimes',"Balle à 0,05 €, batte à 1,05 € : la réponse intuitive, 10 centimes, est fausse."),
+Nm(1,2,"Un nénuphar double de surface chaque jour et couvre tout le lac en 48 jours. En combien de jours couvre-t-il la moitié du lac ?",47,47,null,'jours',"La veille du dernier jour, puisqu'il double en une journée."),
+Nm(1,2,"Combien de mois de l'année comptent 28 jours ?",12,12,null,'mois',"Tous les mois ont au moins 28 jours."),
+Tx(1,3,"Je commence la nuit et je termine le matin. Qui suis-je ?",['n','la lettre n','lettre n'],['m','la lettre m','minuit','aube'],'La lettre N',"Nuit commence par N, matin finit par N."),
+Nm(1,3,"Un escargot grimpe un mur de 10 m : il monte de 3 m le jour et redescend de 2 m la nuit. Au bout de combien de jours atteint-il le sommet ?",8,8,null,'jours',"Il gagne 1 m par jour complet : au matin du 8e jour il est à 7 m, et il monte ses 3 derniers mètres."),
+Qm(1,3,"Un homme montre un portrait : « Je n'ai ni frère ni sœur, mais le père de cet homme est le fils de mon père. » Qui est sur le portrait ?",['Son fils','Lui-même','Son père','Son neveu'],"« Le fils de mon père », sans frère, c'est lui-même : il est le père de l'homme du portrait."),
+Nm(1,3,"Combien de fois les deux aiguilles d'une horloge se superposent-elles en 24 heures ?",22,22,[21,24],'fois',"Une fois toutes les 12/11 heures environ, soit 11 fois par tour de 12 heures."),
+Nm(2,1,"Combien font 2 + 2 × 2 ?",6,6,null,'',"La multiplication passe avant l'addition."),
+Nm(2,2,"Divisez 30 par un demi, puis ajoutez 10. Quel résultat obtenez-vous ?",70,70,null,'',"Diviser par 1/2 revient à multiplier par 2 : 60 + 10 = 70."),
+Nm(2,2,"Un pull à 100 € augmente de 10 %, puis baisse de 10 %. Quel est son prix final ?",99,99,null,'€',"110 €, puis 110 − 11 = 99 €."),
+Nm(2,3,"En numérotant les pages d'un livre de 1 à 100, combien de fois écrit-on le chiffre 9 ?",20,20,null,'fois',"Dix fois en chiffre des unités (9, 19… 99) et dix fois en chiffre des dizaines (90 à 99)."),
+Nm(2,2,"Un train part à 14 h 50 et arrive à 17 h 15. Combien de minutes dure le trajet ?",145,145,null,'min',"2 h 25, soit 145 minutes.",{hm:1}),
+Nm(2,2,"Dans une course, vous doublez le deuxième. À quelle place êtes-vous ?",2,2,null,'e',"Vous prenez sa place : deuxième, pas premier."),
+Qm(2,2,"Combien d'animaux de chaque espèce Moïse a-t-il fait monter dans l'arche ?",["Aucun, c'était Noé",'2','1','7'],"Dans la Bible, c'est Noé qui construit l'arche, pas Moïse."),
+Nm(2,3,"Calculez de tête : 1 000 + 40 + 1 000 + 30 + 1 000 + 20 + 1 000 + 10.",4100,4100,null,'',"On répond souvent 5 000 ; le bon total est 4 100."),
+Nm(2,3,"En écrivant tous les nombres de 1 à 1 000, combien de fois écrit-on le chiffre 0 ?",192,192,null,'fois',"9 fois de 1 à 99, 180 fois de 100 à 999, et 3 fois dans 1 000."),
+Nm(2,3,"Une brique pèse 1 kg plus la moitié de son propre poids. Combien pèse-t-elle ?",2,2,null,'kg',"Si sa moitié pèse 1 kg, la brique entière pèse 2 kg."),
+Qm(3,1,"Tous les chats sont des mammifères. Félix est un chat. Que peut-on conclure ?",['Félix est un mammifère','Tous les mammifères sont des chats',"Félix n'est pas un mammifère",'Rien du tout'],"C'est un syllogisme classique."),
+Qm(3,2,"Certains A sont des B, et tous les B sont des C. Que peut-on conclure ?",['Certains A sont des C','Tous les A sont des C',"Aucun A n'est un C",'On ne peut rien conclure'],"Les A qui sont des B sont forcément des C."),
+Qm(3,1,"Paul est plus grand que Léa, et Léa est plus grande que Tom. Qui est le plus petit ?",['Tom','Léa','Paul','Impossible à dire'],"Paul > Léa > Tom."),
+Qm(3,3,"Trois boîtes sont étiquetées « Pommes », « Oranges » et « Mélange », mais toutes les étiquettes sont fausses. Dans quelle boîte faut-il piocher un seul fruit pour tout réétiqueter ?",['Celle marquée « Mélange »','Celle marquée « Pommes »','Celle marquée « Oranges »','Un seul fruit ne suffit pas'],"Elle ne contient qu'une sorte de fruit : le fruit tiré donne son vrai contenu, et le reste s'en déduit."),
+Nm(3,2,"Dix personnes se serrent toutes la main une fois. Combien de poignées de main en tout ?",45,45,null,'',"10 × 9 / 2 = 45."),
+Qm(3,3,"Ana dit la vérité le lundi, le mardi et le mercredi, et ment les autres jours. Elle dit : « Hier, je mentais. » Quel jour peut-on être ?",['Lundi ou jeudi','Mardi','Dimanche','Mercredi ou samedi'],"Lundi elle dit vrai (dimanche elle mentait) ; jeudi elle ment (mercredi elle disait vrai)."),
+Nm(3,2,"Dans le noir, combien de chaussettes faut-il tirer au minimum d'un tiroir de chaussettes noires et blanches pour être sûr d'avoir une paire de la même couleur ?",3,3,null,'',"Avec trois chaussettes et deux couleurs, deux sont forcément pareilles."),
+Qm(3,2,"Deux pères et deux fils pêchent chacun un poisson, mais il n'y a que trois poissons. Comment est-ce possible ?",['Ils ne sont que trois : grand-père, père et fils',"Un poisson s'est échappé","L'un d'eux a triché",'Deux pêcheurs ont partagé un poisson'],"Le père est à la fois père et fils."),
+Nm(3,3,"Combien de carrés de toutes tailles compte un échiquier de 8 × 8 cases ?",204,204,[150,250],'carrés',"64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204."),
+Nm(3,3,"On a 8 billes identiques, sauf une un peu plus lourde, et une balance à deux plateaux. Combien de pesées faut-il au minimum pour la trouver à coup sûr ?",2,2,null,'pesées',"On pèse 3 contre 3 : la bille est dans l'un des groupes de 3 ou parmi les 2 restantes, et une seconde pesée suffit."),
+Nm(4,3,"Combien d'allumettes faut-il au minimum pour former 4 triangles équilatéraux identiques, sans les casser ?",6,6,null,'allumettes',"En passant en 3D : un tétraèdre a 6 arêtes et 4 faces triangulaires."),
+Nm(4,1,"Avec des pièces de 1, 2 et 5 €, combien de pièces faut-il au minimum pour payer exactement 13 € ?",4,4,null,'pièces',"5 + 5 + 2 + 1."),
+Nm(4,3,"Une horloge met 5 secondes pour sonner 6 coups. Combien de secondes lui faut-il pour en sonner 12 ?",11,11,null,'s',"6 coups font 5 intervalles d'une seconde ; 12 coups font 11 intervalles."),
+Nm(4,1,"On plie une feuille en deux, trois fois de suite. Combien de couches de papier obtient-on ?",8,8,null,'couches',"2 × 2 × 2 = 8."),
+Nm(4,2,"Un passeur doit faire traverser un loup, une chèvre et un chou, un seul à la fois dans sa barque. Combien de traversées au minimum ?",7,7,null,'traversées',"Chèvre, retour, loup, retour avec la chèvre, chou, retour, chèvre."),
+Nm(4,2,"Combien de déplacements faut-il au minimum pour résoudre les tours de Hanoï avec 4 disques ?",15,15,null,'',"2⁴ − 1 = 15."),
+Nm(4,2,"Dans un carré magique 3 × 3 rempli avec les nombres de 1 à 9, quelle est la somme de chaque ligne ?",15,15,null,'',"La somme totale, 45, répartie sur 3 lignes."),
+Nm(4,3,"Combien de rectangles de toutes tailles compte une grille de 2 × 2 cases ?",9,9,null,'',"4 petits carrés, 4 rectangles de deux cases et le grand carré. Un carré est aussi un rectangle."),
+Nm(4,2,"Un cube de 3 × 3 × 3 est peint en rouge puis découpé en 27 petits cubes. Combien n'ont aucune face peinte ?",1,1,null,'',"Seul le cube du centre reste caché."),
+Nm(4,3,"Avec ce même cube peint et découpé en 27, combien de petits cubes ont exactement deux faces peintes ?",12,12,null,'',"Un au milieu de chacune des 12 arêtes.")
+],
+sci:[
+Qm(0,1,"Quelle unité mesure une fréquence ?",['Le hertz','Le newton','Le pascal','Le joule'],"Un hertz, c'est une oscillation par seconde, en hommage à Heinrich Hertz."),
+Nm(0,2,"À combien de km/h correspond une vitesse de 1 m/s ?",3.6,3.6,[3,4],'km/h',"3 600 secondes dans une heure, 1 000 mètres dans un kilomètre : on multiplie par 3,6."),
+Qm(0,2,"Quel physicien a énoncé le principe d'incertitude, en 1927 ?",['Werner Heisenberg','Erwin Schrödinger','Niels Bohr','Paul Dirac'],"On ne peut pas connaître à la fois exactement la position et la vitesse d'une particule."),
+Nm(0,3,"Quelle vitesse faut-il atteindre pour échapper à l'attraction de la Terre, en km/s ?",11.2,[11,11.4],[9,13],'km/s',"La vitesse de libération : environ 11,2 km/s, soit plus de 40 000 km/h.",{pk:.05}),
+Tx(0,1,"Comment s'appelle la particule élémentaire de la lumière ?",['photon'],['electron','proton','neutron','neutrino','boson de higgs'],'Le photon',"Sans masse, il voyage à la vitesse de la lumière."),
+Qm(0,1,"Dans le vide, qui tombe le plus vite : une plume ou une boule de bowling ?",['Elles tombent à la même vitesse','La boule de bowling','La plume','Ça dépend de la hauteur'],"Sans air pour freiner la plume, tout tombe de la même façon. L'astronaute David Scott l'a montré sur la Lune en 1971 avec un marteau et une plume."),
+Nm(0,3,"À quelle température les échelles Celsius et Fahrenheit affichent-elles la même valeur ?",-40,-40,[-45,-35],'°',"−40 °C = −40 °F."),
+Qm(0,2,"Quelle couleur de la lumière visible a la plus courte longueur d'onde ?",['Le violet','Le rouge','Le vert','Le jaune'],"Le violet est vers 400 nm, le rouge vers 700 nm."),
+Tx(0,2,"Comment s'appelle l'effet qui rend la sirène d'une ambulance plus aiguë quand elle s'approche ?",['effet doppler','doppler','effet doppler fizeau'],['effet tunnel','effet joule','effet de serre','effet papillon'],"L'effet Doppler","Les ondes se tassent devant la source qui avance. Le même effet sert à mesurer la vitesse des étoiles."),
+Nm(0,3,"Combien de secondes la lumière met-elle pour venir de la Lune jusqu'à la Terre ?",1.3,[1.2,1.4],[0.8,2],'s',"Environ 384 000 km à 300 000 km/s : à peine plus d'une seconde."),
+Qm(1,1,"Quelle est la formule chimique du sel de table ?",['NaCl','KCl','NaOH','CaCO₃'],"Le chlorure de sodium."),
+Tx(1,2,"Quel gaz rare donne leur lumière rouge-orangé aux enseignes lumineuses ?",['neon'],['argon','helium','xenon','krypton','sodium'],'Le néon',"Les autres couleurs viennent d'autres gaz ou de poudres fluorescentes."),
+Nm(1,1,"Combien d'atomes contient une molécule d'eau ?",3,3,null,'atomes',"Deux atomes d'hydrogène et un d'oxygène."),
+Qm(1,3,"Quel est le métal le plus abondant dans la croûte terrestre ?",["L'aluminium",'Le fer','Le cuivre','Le silicium'],"Environ 8 % de la masse de la croûte. Le silicium est plus abondant, mais ce n'est pas un métal."),
+Tx(1,2,"Quel est le symbole chimique du potassium ?",['k'],['p','po','pt','ka'],'K',"Du latin kalium. P est le phosphore, Po le polonium."),
+Qm(1,1,"Quel élément forme à la fois le diamant et le graphite ?",['Le carbone','Le silicium','Le bore',"L'azote"],"Seul l'agencement des atomes change."),
+Nm(1,2,"Combien d'électrons la première couche électronique d'un atome peut-elle contenir au maximum ?",2,2,null,'électrons',"La couche K est pleine avec 2 électrons, comme dans l'hélium."),
+Qm(1,2,"Comment appelle-t-on le passage direct de l'état solide à l'état gazeux ?",['La sublimation','La condensation','La fusion','La vaporisation'],"C'est ce que fait la glace carbonique : elle « fume » sans fondre."),
+Tx(1,2,"Quel gaz, de formule CH₄, compose l'essentiel du gaz naturel ?",['methane','ch4'],['ethane','propane','butane','hydrogene'],'Le méthane',"C'est aussi un puissant gaz à effet de serre."),
+Nm(1,2,"Quel est le numéro atomique de l'oxygène ?",8,8,[7,9],'',"Il a 8 protons. L'azote est le 7, le fluor le 9."),
+Qm(2,1,"Quel groupe sanguin peut donner ses globules rouges à tout le monde ?",['O négatif','AB positif','A positif','B négatif'],"C'est le donneur universel. AB positif, lui, est le receveur universel."),
+Nm(2,1,"Combien de cavités compte le cœur humain ?",4,4,null,'',"Deux oreillettes et deux ventricules."),
+Tx(2,2,"Comment s'appelle la protéine qui transporte l'oxygène dans le sang ?",['hemoglobine','hemoglobin'],['myoglobine','globule rouge','plaquettes','plasma','insuline'],"L'hémoglobine","Elle contient du fer, qui donne au sang sa couleur rouge."),
+Qm(2,2,"Quel animal est le plus rapide du monde, en piqué ?",['Le faucon pèlerin',"L'aigle royal",'Le guépard','Le martinet'],"Il dépasse les 300 km/h en piqué. Le guépard est le plus rapide sur terre."),
+Nm(2,2,"Combien de litres de sang le corps d'un adulte contient-il environ ?",5,[4.5,6],[3.5,7],'L',"Environ 5 litres, soit à peu près 7 % du poids du corps."),
+Qm(2,2,"Quel moine a découvert les lois de l'hérédité en croisant des petits pois ?",['Gregor Mendel','Charles Darwin','Louis Pasteur','Jean-Baptiste de Lamarck'],"Publiés en 1866, ses travaux sont restés presque ignorés jusqu'en 1900."),
+Tx(2,1,"Quel est le plus grand animal vivant sur Terre ?",['baleine bleue','rorqual bleu','blue whale'],['cachalot','requin baleine','elephant','calmar geant'],'La baleine bleue',"Jusqu'à 30 m de long et environ 150 tonnes."),
+Nm(2,2,"Combien de dents compte la dentition complète d'un adulte ?",32,32,[28,34],'dents',"Dents de sagesse comprises. Un enfant n'a que 20 dents de lait."),
+Qm(2,1,"Quelle partie de l'œil lui donne sa couleur ?",["L'iris",'La pupille','La cornée','La rétine'],"La pupille est le trou noir au centre de l'iris."),
+Nm(2,3,"Combien de vertèbres compte le cou d'une girafe ?",7,7,[6,8],'vertèbres',"Autant que le nôtre : presque tous les mammifères en ont sept, mais celles de la girafe mesurent chacune plus de 25 cm."),
+Qm(3,1,"Quelle est la planète la plus proche du Soleil ?",['Mercure','Vénus','Mars','La Terre'],"Elle en fait le tour en 88 jours."),
+Nm(3,1,"Combien de planètes compte le système solaire ?",8,8,[7,9],'planètes',"Depuis 2006, Pluton est classée planète naine."),
+Tx(3,1,"Quel astronaute a été le premier à marcher sur la Lune ?",['neil armstrong','armstrong'],['buzz aldrin','aldrin','youri gagarine','gagarine','michael collins','collins'],'Neil Armstrong',"Le 21 juillet 1969 (heure française), suivi de Buzz Aldrin."),
+Nm(3,3,"Quelle est la température à la surface du Soleil, en °C ?",5500,[5000,6000],[4000,8000],'°C',"Environ 5 500 °C. Le cœur, lui, dépasse 15 millions de degrés.",{show:'Environ 5 500 °C'}),
+Qm(3,2,"Sur quelle planète se trouve Olympus Mons, le plus haut volcan du système solaire ?",['Mars','Vénus','Jupiter','La Terre'],"Il culmine à environ 22 km, plus de deux fois et demie l'Everest."),
+Tx(3,2,"Comment s'appelle la grande galaxie spirale la plus proche de la nôtre ?",['andromede','andromeda','m31','galaxie d andromede'],['voie lactee','triangle','magellan','grand nuage de magellan'],'Andromède',"À environ 2,5 millions d'années-lumière, visible à l'œil nu par ciel très noir."),
+Nm(3,2,"En quelle année Youri Gagarine est-il devenu le premier humain dans l'espace ?",1961,1961,[1957,1965],'',"Le 12 avril 1961, à bord de Vostok 1, pour un vol de 108 minutes.",Y),
+Qm(3,2,"Quelle est la planète la plus chaude du système solaire ?",['Vénus','Mercure','Mars','Jupiter'],"Son épaisse atmosphère de CO₂ piège la chaleur : environ 460 °C en surface, plus que Mercure."),
+Nm(3,2,"Combien de jours met la Lune pour faire le tour de la Terre, environ ?",27.3,[27,30],[24,32],'jours',"27,3 jours pour un tour, et 29,5 jours entre deux pleines lunes : les deux réponses comptent.",{show:'Environ 27,3 jours (29,5 entre deux pleines lunes)'}),
+Qm(3,1,"Quel télescope spatial, lancé en 2021, observe surtout dans l'infrarouge ?",['James Webb','Hubble','Kepler','Chandra'],"Il est placé à 1,5 million de km de la Terre, au point de Lagrange L2."),
+Qm(4,1,"Quelle est la couche la plus externe de la Terre ?",['La croûte','Le manteau','Le noyau externe','Le noyau interne'],"Elle ne fait que 5 à 70 km d'épaisseur."),
+Tx(4,3,"Quel est le gaz à effet de serre le plus abondant dans l'atmosphère ?",['vapeur d eau','vapeur','eau','h2o'],['co2','dioxyde de carbone','methane','ozone'],"La vapeur d'eau","Devant le CO₂. Mais sa quantité suit surtout la température : c'est le CO₂ qui pilote le réchauffement."),
+Nm(4,2,"Quel pourcentage de la surface de la Terre est couvert par les océans ?",71,[69,73],[60,80],'%',"Environ 71 %, d'où le surnom de planète bleue."),
+Qm(4,3,"Quelle échelle classe les ouragans en catégories de 1 à 5 ?",["L'échelle de Saffir-Simpson","L'échelle de Richter","L'échelle de Beaufort","L'échelle de Fujita"],"Beaufort mesure la force du vent, Fujita les tornades, Richter les séismes."),
+Nm(4,2,"À combien de kilomètres de profondeur se trouve le centre de la Terre, environ ?",6371,[6300,6450],[5500,7200],'km',"Le rayon moyen de la Terre est de 6 371 km."),
+Qm(4,3,"Comment appelle-t-on la zone où deux plaques tectoniques s'écartent au fond de l'océan ?",['Une dorsale océanique','Une zone de subduction','Une faille transformante','Un point chaud'],"Le magma y remonte et fabrique du nouveau plancher océanique."),
+Tx(4,1,"Quel est le plus grand océan du monde ?",['pacifique','ocean pacifique','pacific'],['atlantique','indien','arctique','austral'],"L'océan Pacifique","Il couvre à lui seul près d'un tiers de la surface du globe."),
+Nm(4,2,"À quelle altitude commence l'espace selon la ligne de Kármán, en km ?",100,100,[80,120],'km',"Une limite conventionnelle ; l'armée américaine, elle, retient 80 km."),
+Qm(4,3,"Quel phénomène climatique correspond à un réchauffement anormal des eaux du Pacifique équatorial ?",['El Niño','La Niña','La mousson','Le Gulf Stream'],"La Niña, sa sœur, correspond au refroidissement de ces mêmes eaux."),
+Qm(4,2,"Où se trouve le point le plus bas des terres émergées ?",['Au bord de la mer Morte','Dans la vallée de la Mort','Dans la dépression du Danakil','Au bord de la mer Caspienne'],"Environ 430 m sous le niveau de la mer, et il continue de baisser.")
+]};
+
+/* ---------- outils ---------- */
+const CC=['#e03a24','#2457f5','#0e8a43','#6b3df0','#c4306a'];
+const PC=['#2457f5','#e03a24','#0e8a43','#6b3df0','#c4306a','#00809c','#b36a00','#5b6070','#8a3ffc','#d14900','#127a7a','#a3247a'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>{const r=Math.round((+x||0)*2)/2,a=Math.abs(r);return(r<0?'−':'')+(a===.5?'½':String(a).replace('.5',',5'))};
+const fnum=(x,q)=>q&&q.yr?String(x):Number(x).toLocaleString('fr-FR',{maximumFractionDigits:3}).replace('-','−');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const h32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rid=n=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const b=new Uint32Array(n);crypto.getRandomValues(b);for(const x of b)s+=A[x%A.length];return s};
+const stars=l=>'★'.repeat(l)+'☆'.repeat(3-l);
+const LV=['','Facile','Moyenne','Difficile'];
+
+/* ---------- correction tolérante ---------- */
+const SUB='₀₁₂₃₄₅₆₇₈₉';
+const norm=s=>{let t=String(s??'').toLowerCase().replace(/[₀-₉]/g,c=>SUB.indexOf(c)).replace(/œ/g,'oe').replace(/æ/g,'ae').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim(),p;
+ do{p=t;t=t.replace(/^(c est|le|la|les|l|un|une|du|des|de|d|the|a)\s+/,'')}while(t!==p);return t};
+const lev=(a,b)=>{if(a===b)return 0;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const thr=n=>n<=3?0:n<=6?1:n<=12?2:3;
+const near=(ans,arr)=>{let d=Infinity,al='';for(const r of arr||[]){const a=norm(r);if(!a)continue;const x=a.length>=3&&new RegExp('\\b'+a+'\\b').test(ans)?0:lev(ans,a);if(x<d){d=x;al=a}}return{d,al}};
+function gradeTxt(raw,q){const ans=norm(raw);if(!ans)return{p:0,why:'Pas de réponse'};const A=near(ans,q.acc),R2=near(ans,q.rej);
+ if(A.d<=thr(A.al.length)&&A.d<R2.d)return{p:1,why:A.d===0?'Bonne réponse':"Accepté malgré l'orthographe"};return{p:0,why:'Raté'}}
+function parseNum(raw,q){let s=String(raw).toLowerCase().replace(/[−–—]/g,'-').replace(/-\s+(?=\d)/,'-').trim();if(!s)return null;
+ if(q.hm){const m=s.match(/(\d+)\s*h\s*(\d{1,2})?/);if(m)return +m[1]*60+(m[2]?+m[2]:0)}
+ if(q.ms){const m=s.match(/(\d+(?:[.,]\d+)?)\s*(?:minutes?|mins?|mn|m|')\s*(\d{1,2})?/);if(m)return parseFloat(m[1].replace(',','.'))+(m[2]?+m[2]/60:0)}
+ s=s.replace(/(\d)[\s  ']+(?=\d{3}(?!\d))/g,'$1');
+ const tok=(s.match(/-?[\d.,]+/)||[''])[0];
+ if(Math.abs(q.ans)>=1000&&/^-?\d{1,3}([.,]\d{3})+$/.test(tok))s=s.replace(tok,tok.replace(/[.,]/g,''));
+ s=s.replace(',','.');const m=s.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/);if(!m)return null;
+ let v=parseFloat(m[0]);const rest=s.slice(m.index+m[0].length);
+ if(/^\s*k\b/.test(rest))v*=1e3;else if(/^\s*millions?/.test(rest))v*=1e6;else if(/^\s*milliards?/.test(rest))v*=1e9;
+ return v}
+function gradeNum(raw,q){const v=parseNum(raw,q);if(v===null||!isFinite(v))return{p:0,why:'Pas un nombre'};
+ const c=[[v,'']].concat((q.alt||[]).map(([f,l])=>[v*f,l]));
+ for(const[x,l]of c)if(x>=q.f[0]&&x<=q.f[1]){const pile=q.f[0]!==q.f[1]&&Math.abs(x-q.ans)<=(q.pk||1e-9);return{p:1,why:(pile?'Pile !':q.f[0]===q.f[1]?'Bonne réponse':'Dans la tolérance')+l,pile}}
+ for(const[x,l]of c)if(x>=q.h[0]&&x<=q.h[1])return{p:.5,why:'Pas loin'+l};
+ if(q.ans<0&&-v>=q.f[0]&&-v<=q.f[1])return{p:.5,why:'Bon chiffre, mauvais signe'};
+ return{p:0,why:'Raté'}}
+function grade(q,raw){if(raw==null)return{p:0,why:'Pas de réponse'};if(raw==='')return{p:0,why:'Passé'};
+ if(q.t==='qcm')return +raw===q.a?{p:1,why:'Bonne réponse'}:{p:0,why:'Raté'};
+ return q.t==='num'?gradeNum(raw,q):gradeTxt(raw,q)}
+const said=(q,raw)=>q.t==='qcm'?(q.o[+raw]??'?'):raw;
+const good=q=>q.t==='qcm'?q.o[q.a]:q.t==='num'?(q.show||fnum(q.ans,q)+(q.u?' '+q.u:'')):q.show;
+
+/* Question venue de Claude ou de la base : on la vérifie champ par champ. */
+function fromAny(o,c){if(!o||typeof o!=='object')return null;const s=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):'';
+ const q=s(o.q,320);if(!q)return null;const l=[1,2,3].includes(+o.l)?+o.l:2;const x=s(o.x,420);
+ const cc=Number.isInteger(+o.c)&&+o.c>=0&&+o.c<5?+o.c:c;if(!(cc>=0&&cc<5))return null;
+ const t={q:'qcm',qcm:'qcm',n:'num',num:'num',t:'txt',txt:'txt'}[o.t];
+ const sub=s(o.sub,40);const W=r=>(sub&&(r.sub=sub),r);
+ if(t==='qcm'){if(!Array.isArray(o.o)||o.o.length!==4)return null;const op=o.o.map(v=>s(String(v??''),140));if(op.some(v=>!v)||new Set(op).size<4)return null;const a=+o.a;if(!(Number.isInteger(a)&&a>=0&&a<4))return null;return W({c:cc,l,t,q,o:op,a,x})}
+ if(t==='num'){const ans=+o.ans;if(!isFinite(ans))return null;const pr=v=>Array.isArray(v)&&v.length===2&&v.every(z=>isFinite(+z))?v.map(Number):null;
+  let f=pr(o.f)||[ans,ans];if(f[0]>ans||f[1]<ans)f=[ans,ans];let h=pr(o.h)||f;if(h[0]>f[0]||h[1]<f[1])h=f;const u=s(o.u,24);
+  const r={c:cc,l,t,q,ans,f,h,u,x};if(o.yr||(Number.isInteger(ans)&&ans>=1000&&ans<=2100&&/ann[ée]e/i.test(q)))r.yr=1;
+  for(const k of['hm','ms'])if(o[k])r[k]=1;if(isFinite(+o.pk)&&+o.pk>0)r.pk=+o.pk;
+  if(Array.isArray(o.alt))r.alt=o.alt.filter(a=>Array.isArray(a)&&isFinite(+a[0])&&+a[0]>0).slice(0,3).map(a=>[+a[0],s(String(a[1]??''),40)?' '+s(String(a[1]??''),40):'']);
+  const sh=s(o.show,90);if(sh)r.show=sh;return W(r)}
+ if(t==='txt'){const L=v=>(Array.isArray(v)?v:[]).map(z=>s(String(z??''),60)).filter(z=>norm(z)).slice(0,12);const acc=L(o.acc);if(!acc.length)return null;return W({c:cc,l,t,q,acc,rej:L(o.rej),show:s(o.show,90)||acc[0],x})}
+ return null}
+
+/* ---------- stockage local (navigateur de l'organisateur) ---------- */
+const store={
+ sets:()=>{const s=LS.get('qz-sets');return s&&typeof s==='object'?s:{}},
+ saveSet(id,o){const s=store.sets();s[id]=o;LS.set('qz-sets',s)},
+ hist:()=>{const h=LS.get('qz-hist');return Array.isArray(h)?h:[]},
+ addHist(e){const h=store.hist();h.push(e);LS.set('qz-hist',h.slice(-300))},
+ pq:()=>new Set(LS.get('qz-pq')||[]),
+ addPq(k){const a=LS.get('qz-pq')||[];if(!a.includes(k)){a.push(k);LS.set('qz-pq',a.slice(-5000))}}};
+const qkey=q=>h32(norm(q.q)).toString(36);
+const MIX={id:'mix',name:'Mix de tous les thèmes',desc:'Des questions tirées au hasard dans tous les thèmes.',cats:THEMES.map(t=>t.name)};
+const dateFr=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+function setsFor(tid){const out=[{id:'base-'+tid,name:'le set de base',qs:BASE[tid]}];const s=store.sets();
+ for(const id in s){const v=s[id];if(v&&v.theme===tid&&Array.isArray(v.qs))out.push({id,name:String(v.name||'une série générée'),created:+v.created||0,qs:v.qs})}return out}
+const playedSet=id=>store.hist().some(h=>h.setId===id);
+function getSetQs(id){if(!id)return null;if(id.startsWith('base-'))return BASE[id.slice(5)]||null;const v=store.sets()[id];
+ const qs=v&&Array.isArray(v.qs)?v.qs.map(o=>fromAny(o,-1)).filter(Boolean):null;return qs&&qs.length?qs:null}
+function buildMix(n){const pq=store.pq();
+ const groups=THEMES.map((t,ti)=>{const all=[];for(const s of setsFor(t.id)){const qs=s.id.startsWith('base-')?s.qs:s.qs.map(o=>fromAny(o,-1)).filter(Boolean);qs.forEach(q=>all.push(Object.assign({},q,{c:ti,sub:t.cats[q.c]||''})))}
+  const seen=new Set(),uniq=all.filter(q=>{const k=qkey(q);if(seen.has(k))return false;seen.add(k);return true});
+  return shuf(uniq.filter(q=>!pq.has(qkey(q)))).concat(shuf(uniq.filter(q=>pq.has(qkey(q)))))});
+ const out=[];for(let i=0;out.length<n&&groups.some(g=>g.length);i++){const g=groups[i%groups.length];if(g.length)out.push(g.shift())}return shuf(out)}
+
+/* ---------- état ---------- */
+const PID=(()=>{let p=LS.get('qz-pid');if(typeof p!=='string'||!/^p[A-Z0-9]{10}$/.test(p)){p='p'+rid(10);LS.set('qz-pid',p)}return p})();
+let myName=String(LS.get('qz-name')||'').slice(0,16);
+let role=null,code=null,R=null,SET=null,setFor='',ANS={};
+let peer=null,HC=null,connecting=null,joinCode=null,everConn=false,retryTO=0,bTO=0,saveTO=0,advTO=0,qTO=0,nameTO=0,wake=null;
+const conns=new Map(),pending={},hostAns={};
+const ui={screen:'boot',bootMsg:'Chargement…',sel:null,draft:'',sent:'',roundSeen:'',tEnd:0,key:'',modal:null,lastShown:-1,pickSent:'',net:true,stopArm:0};
+const PREV=shuf([...Array(50).keys()].map(i=>i%5));
+const HID=c=>'quizpotes-v1-'+String(c).toLowerCase();
+
+const theme=()=>!R||!R.theme?null:R.theme==='mix'?MIX:THEMES.find(t=>t.id===R.theme)||null;
+const curQi=()=>R&&R.phase==='q'&&R.cur!=null&&R.layout?R.layout[R.cur]:-1;
+const inGame=pid=>!!(R&&Array.isArray(R.players)&&R.players.some(p=>p.pid===pid));
+const amPlayer=()=>inGame(PID);
+const pickerPid=()=>R&&R.players&&R.players.length?R.players[R.round%R.players.length].pid:null;
+const pname=pid=>{const p=R&&R.players&&R.players.find(x=>x.pid===pid);return p?p.n:'?'};
+const pcol=pid=>{const i=R&&R.players?R.players.findIndex(x=>x.pid===pid):-1;return PC[(i<0?0:i)%PC.length]};
+const isOn=pid=>!!(R&&(R.on||[]).includes(pid));
+const answers=qi=>role==='host'?(hostAns[qi]||{}):(ANS[qi]||{});
+const sentKey=()=>R?R.gid+':'+R.round:'';
+const perm=qi=>shuf([0,1,2,3],rng(h32((R&&R.gid||'')+':'+qi)));
+function msg(t){const m=$('msg');if(m)m.textContent=t}
+const netMsg=t=>['network','server-error','socket-error','socket-closed','disconnected'].includes(t)?"Le serveur de connexion ne répond pas. Vérifie ta connexion Internet et réessaie.":t==='browser-incompatible'?'Ton navigateur ne gère pas les connexions directes : essaie Chrome, Firefox ou Safari à jour.':'Erreur de connexion ('+(t||'inconnue')+').';
+function keepAwake(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(l=>{wake=l;l.addEventListener('release',()=>{wake=null})}).catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ui.screen==='game')keepAwake()});
+
+/* ---------- module de connexion (PeerJS) ---------- */
+function loadPeer(){return new Promise(res=>{if(window.Peer)return res(true);const src=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];let i=0;
+ const next=()=>{if(window.Peer)return res(true);if(i>=src.length)return res(false);const s=document.createElement('script');s.src=src[i++];s.onload=()=>{if(window.Peer)res(true);else next()};s.onerror=()=>{s.remove();next()};document.head.appendChild(s)};next()})}
+function hostOpen(c){return new Promise((res,rej)=>{let done=false;const p=new Peer(HID(c),{debug:1});
+ p.on('open',()=>{if(!done){done=true;res(p)}});
+ p.on('error',e=>{const t=e&&e.type;if(!done){done=true;try{p.destroy()}catch(_){}rej(t||'error')}});
+ p.on('connection',onConn);
+ p.on('disconnected',()=>{if(!p.destroyed&&peer===p)setTimeout(()=>{try{if(!p.destroyed)p.reconnect()}catch(_){}},1500)})})}
+
+/* ---------- l'organisateur ---------- */
+async function doCreate(){const nm=myName.trim();if(!nm){msg('Choisis un pseudo.');$('nm')?.focus();return}keepAwake();
+ msg('Création de la room…');if(!await loadPeer()){msg("Impossible de charger le module de connexion. Vérifie ta connexion Internet puis recharge la page.");return}
+ let c=null,p=null;for(let i=0;i<5&&!p;i++){c=rid(4);try{p=await hostOpen(c)}catch(t){if(t!=='unavailable-id'){msg(netMsg(t));return}}}
+ if(!p){msg('Impossible de créer la room, réessaie.');return}
+ peer=p;code=c;role='host';for(const k in hostAns)delete hostAns[k];SET=null;setFor='';
+ R={code:c,host:PID,hostName:nm,hostPlays:true,created:Date.now(),phase:'lobby',theme:null,setId:null,setName:'',mystery:false,nq:20,lim:45,hide:false,lobby:[],on:[PID],players:[],layout:[],picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0,gid:''};
+ enterGame()}
+async function resumeHost(st){ui.screen='boot';ui.bootMsg='Récupération de ta room '+st.code+'…';render();let p=null;
+ for(let i=0;i<10&&!p;i++){try{p=await hostOpen(st.code)}catch(t){if(t!=='unavailable-id')break;await sleep(2000)}}
+ if(!p)return false;peer=p;code=st.code;role='host';R=st.R;R.on=[PID];
+ for(const k in hostAns)delete hostAns[k];Object.assign(hostAns,st.ans||{});
+ SET=st.set&&Array.isArray(st.set.qs)?st.set.qs.map(o=>fromAny(o,-1)).filter(Boolean):getSetQs(R.setId);setFor=SET?R.setId:'';
+ enterGame();if(R.phase==='q')armQ();return true}
+function enterGame(){ui.screen='game';ui.key='';ui.lastShown=-1;LS.set('qz-last',{code,role});keepAwake();if(role==='host'){saveHost();onRoom()}else render()}
+function saveHost(){if(role==='host'&&R)LS.set('qz-host',{code,R,ans:hostAns,set:{id:setFor,qs:setFor&&!setFor.startsWith('base-')?SET:null}})}
+addEventListener('pagehide',saveHost);
+function onConn(c){c.on('open',()=>{if(!conns.has(c))conns.set(c,{pid:null})});
+ c.on('data',d=>{try{onPlayerMsg(c,d)}catch(e){console.error(e)}});
+ const gone=()=>{const x=conns.get(c);if(!x)return;conns.delete(c);if(x.pid&&role==='host'){updateOnline();commit()}};
+ c.on('close',gone);c.on('error',gone)}
+function onPlayerMsg(c,d){if(!d||typeof d!=='object'||role!=='host'||!R)return;let x=conns.get(c);if(!x){x={pid:null};conns.set(c,x)}
+ if(d.t==='hi'){const pid=String(d.pid||'');if(!/^p[A-Z0-9]{10}$/.test(pid)||pid===PID)return;const n=String(d.n||'').trim().slice(0,16)||'Joueur';x.pid=pid;
+  for(const[k,v]of conns)if(k!==c&&v.pid===pid){conns.delete(k);try{k.close()}catch(_){}}
+  if(R.phase==='lobby'){const e=R.lobby.find(p=>p.pid===pid);if(e)e.n=n;else R.lobby.push({pid,n})}
+  updateOnline();sendSet(c);commit();try{c.send(stMsg())}catch(_){}return}
+ const pid=x.pid;if(!pid)return;
+ if(d.t==='ans'&&R.phase==='q'&&d.g===R.gid&&d.r===R.round&&d.qi===curQi()&&typeof d.a==='string'&&inGame(pid))hostRecord(d.qi,pid,d.a.slice(0,80));
+ else if(d.t==='pick'&&R.phase==='pick'&&d.g===R.gid&&d.r===R.round&&pickerPid()===pid)applyPick(+d.pos);
+ else if(d.t==='bye'){conns.delete(c);if(R.phase==='lobby')R.lobby=R.lobby.filter(p=>p.pid!==pid);updateOnline();commit();try{c.close()}catch(_){}}}
+function updateOnline(){R.on=[PID].concat([...new Set([...conns.values()].map(v=>v.pid).filter(Boolean))])}
+function pubR(){const r=clone(R);if(r.mystery&&r.phase==='lobby'){r.theme=null;r.setId=null;r.setName='Thème mystère'}return r}
+function pubAns(){const a=clone(hostAns);const qi=curQi();if(qi>=0&&a[qi])for(const k in a[qi])a[qi][k]='\u0001';return a}
+const stMsg=()=>({t:'st',R:pubR(),A:pubAns()});
+function bcast(){clearTimeout(bTO);bTO=setTimeout(()=>{const m=stMsg();for(const[c,v]of conns)if(v.pid&&c.open)try{c.send(m)}catch(e){}},30)}
+function sendSet(c){if(!SET||!R.setId||(R.mystery&&R.phase==='lobby'))return;try{c.send(R.setId.startsWith('base-')?{t:'set',id:R.setId}:{t:'set',id:R.setId,qs:SET})}catch(e){}}
+function sendSetAll(){for(const[c,v]of conns)if(v.pid&&c.open)sendSet(c)}
+function commit(){if(role!=='host')return;saveHost();bcast();onRoom()}
+function lobbyPlayers(){const on=new Set(R.on||[]),out=[];if(R.hostPlays)out.push({pid:R.host,n:R.hostName||'Organisateur'});
+ for(const p of R.lobby||[])if(on.has(p.pid)&&p.pid!==R.host)out.push(p);return out}
+function hostRecord(qi,pid,raw){if(qi!==curQi())return;const a=hostAns[qi]||(hostAns[qi]={});if(a[pid]===raw)return;a[pid]=raw;commit();checkAll()}
+function chooseSet(tid,id,name){R.theme=tid;R.mystery=false;R.setId=id;R.setName=name;SET=getSetQs(id);setFor=SET?id:'';ui.modal=null;renderModal();sendSetAll();commit()}
+function chooseMystery(){const t=THEMES[Math.floor(Math.random()*THEMES.length)],all=setsFor(t.id),fresh=all.filter(s=>!playedSet(s.id)),pool=fresh.length?fresh:all,s=pool[Math.floor(Math.random()*pool.length)];
+ R.theme=t.id;R.setId=s.id;R.setName=s.name;R.mystery=true;SET=getSetQs(s.id);setFor=s.id;commit()}
+function chooseMix(){SET=buildMix(R.nq);R.theme='mix';R.mystery=false;R.setId='mix-'+rid(5).toLowerCase();R.setName=SET.length+' questions tirées de tous les thèmes';setFor=R.setId;sendSetAll();commit()}
+function startGame(){if(!R.theme||!SET){msg("Choisis d'abord un thème.");return}
+ if(R.theme==='mix'&&SET.length!==R.nq)chooseMix();const lp=lobbyPlayers();if(!lp.length){msg('Il faut au moins un joueur.');return}
+ Object.assign(R,{players:lp.map(p=>({pid:p.pid,n:p.n})),layout:shuf([...Array(SET.length).keys()]),picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0,nq:Math.min(R.nq,SET.length),phase:'pick',started:Date.now(),gid:rid(6).toLowerCase()});
+ for(const k in hostAns)delete hostAns[k];ui.lastShown=-1;
+ store.addHist({theme:R.theme,setId:R.setId,setName:R.setName,at:Date.now()});sendSetAll();commit()}
+function applyPick(pos){if(R.phase!=='pick'||!(pos>=0&&pos<R.layout.length)||R.picks.includes(pos))return;R.picks.push(pos);R.cur=pos;R.phase='q';
+ const q=SET[R.layout[pos]];if(q)store.addPq(qkey(q));commit();armQ()}
+function armQ(){clearTimeout(qTO);clearTimeout(advTO);if(R.lim)qTO=setTimeout(advance,R.lim*1000+2500);checkAll()}
+function checkAll(){if(role!=='host'||R.phase!=='q')return;const a=hostAns[curQi()]||{};if(R.players.every(p=>p.pid in a)){clearTimeout(advTO);advTO=setTimeout(advance,1600)}}
+function advance(){if(role!=='host'||R.phase!=='q')return;clearTimeout(qTO);clearTimeout(advTO);
+ if(R.round+1<R.nq&&R.picks.length<R.layout.length){R.round++;R.phase='pick';R.cur=null}else{R.phase='review';R.rv=0}commit()}
+const reviewQi=()=>R.layout[R.picks[R.rv]];
+function cycleV(pid){const qi=reviewQi(),r=(results().q[qi]||[]).find(x=>x.pid===pid);if(!r)return;const nv=r.v===0?.5:r.v===.5?1:0;
+ const k=qi+'|'+pid,o=Object.assign({},R.ov[k]);if(nv===r.g.p)delete o.v;else o.v=nv;setOv(k,o)}
+function delta(pid,s){const qi=reviewQi(),k=qi+'|'+pid,o=Object.assign({},R.ov[k]);o.d=(+o.d||0)+s;if(!o.d)delete o.d;setOv(k,o)}
+function setOv(k,o){R.ov=Object.assign({},R.ov);if(Object.keys(o).length)R.ov[k]=o;else delete R.ov[k];commit()}
+function rvGo(s){if(s<0&&R.rv>0)R.rv--;else if(s>0){if(R.rv<R.picks.length-1)R.rv++;else R.phase='adjust'}commit()}
+function fin(pid,s){R.fin=Object.assign({},R.fin);R.fin[pid]=(+R.fin[pid]||0)+s;if(!R.fin[pid])delete R.fin[pid];commit()}
+function reveal(){if(R.phase==='adjust'){R.phase='podium';R.shown=0}else if(R.shown<R.players.length)R.shown++;commit()}
+function again(){Object.assign(R,{phase:'lobby',theme:null,setId:null,setName:'',mystery:false,players:[],layout:[],picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0});
+ R.lobby=R.lobby.filter(p=>isOn(p.pid));SET=null;setFor='';commit()}
+function closeRoom(){R.phase='closed';clearTimeout(bTO);const m=stMsg();for(const c of conns.keys())try{c.send(m)}catch(e){}LS.set('qz-host',null);setTimeout(leave,600)}
+
+/* ---------- les joueurs ---------- */
+async function doJoin(){const c=String($('cd')?.value||'').toUpperCase().trim(),nm=myName.trim();
+ if(!/^[A-Z0-9]{4}$/.test(c)){msg('Le code fait 4 caractères.');$('cd')?.focus();return}
+ if(!nm){msg('Choisis un pseudo.');$('nm')?.focus();return}keepAwake();
+ msg('Connexion à la room '+c+'…');if(!await loadPeer()){msg("Impossible de charger le module de connexion. Vérifie ta connexion Internet puis recharge la page.");return}
+ joinCode=c;everConn=false;playerOpen()}
+function playerOpen(){if(peer&&!peer.destroyed){connectHost();return}const p=new Peer({debug:1});peer=p;
+ p.on('open',()=>connectHost());
+ p.on('error',e=>{const t=e&&e.type;if(t==='peer-unavailable'){if(!everConn)failJoin("Room introuvable : vérifie le code, et que l'organisateur a bien la page ouverte.");else scheduleRetry()}
+  else if(['network','server-error','socket-error','socket-closed','disconnected'].includes(t)){if(!everConn)failJoin(netMsg(t));else scheduleRetry()}else if(!everConn)failJoin(netMsg(t))});
+ p.on('disconnected',()=>{if(!p.destroyed&&peer===p)setTimeout(()=>{try{if(!p.destroyed)p.reconnect()}catch(_){}},1500)})}
+function connectHost(){if(!peer||peer.destroyed||!joinCode||(HC&&HC.open)||connecting)return;const c=peer.connect(HID(joinCode),{reliable:true});connecting=c;
+ const to=setTimeout(()=>{if(connecting===c)connecting=null;if(!c.open){try{c.close()}catch(_){}if(!everConn)failJoin("L'organisateur ne répond pas : vérifie le code et réessaie.");else scheduleRetry()}},15000);
+ c.on('open',()=>{clearTimeout(to);if(connecting===c)connecting=null;if(HC&&HC!==c&&HC.open){try{HC.close()}catch(_){}}HC=c;everConn=true;netState(true);c.send({t:'hi',pid:PID,n:myName.trim().slice(0,16)||'Joueur'});for(const k in pending)c.send(pending[k])});
+ c.on('data',d=>{try{onHostMsg(d)}catch(e){console.error(e)}});
+ c.on('close',()=>{clearTimeout(to);if(connecting===c)connecting=null;if(HC===c){HC=null;netState(false);scheduleRetry()}});c.on('error',()=>{if(connecting===c)connecting=null})}
+function scheduleRetry(){if(!joinCode)return;netState(false);clearTimeout(retryTO);retryTO=setTimeout(()=>{if(!joinCode)return;
+ if(peer&&!peer.destroyed&&peer.disconnected){try{peer.reconnect()}catch(_){}}if(!peer||peer.destroyed){playerOpen();return}connectHost();if(!(HC&&HC.open))scheduleRetry()},3000)}
+function netState(ok){if(ui.net===ok)return;ui.net=ok;render()}
+function failJoin(t){const keep=ui.screen==='game';joinCode=null;try{peer&&peer.destroy()}catch(_){}peer=null;HC=null;connecting=null;
+ if(keep){role=null;R=null;SET=null;setFor='';ANS={}}LS.set('qz-last',null);ui.screen='home';ui.key='';render();msg(t)}
+function sendHost(k,m){pending[k]=m;if(HC&&HC.open)try{HC.send(m)}catch(e){}}
+function onHostMsg(d){if(!d||typeof d!=='object')return;
+ if(d.t==='st'&&d.R&&typeof d.R==='object'&&Array.isArray(d.R.players)){const first=ui.screen!=='game';R=d.R;ANS=d.A&&typeof d.A==='object'?d.A:{};role='player';code=R.code||joinCode;
+  if(first){ui.screen='game';ui.key='';ui.lastShown=-1;LS.set('qz-last',{code,role})}
+  for(const k in pending){const m=pending[k];if(m.g!==R.gid||m.r!==R.round)delete pending[k]}
+  const pa=pending.ans,pp=pending.pick;
+  if(pa&&R.phase==='q'&&pa.qi===curQi()&&!(PID in(ANS[pa.qi]||{}))&&HC&&HC.open)try{HC.send(pa)}catch(e){}
+  if(pp&&R.phase==='pick'&&HC&&HC.open)try{HC.send(pp)}catch(e){}
+  onRoom();return}
+ if(d.t==='set'){const id=String(d.id||'');const qs=id.startsWith('base-')?BASE[id.slice(5)]||null:Array.isArray(d.qs)?d.qs.map(o=>fromAny(o,-1)).filter(Boolean):null;if(qs&&qs.length){SET=qs;setFor=id;render()}}}
+function leave(){if(role==='player'&&HC&&HC.open)try{HC.send({t:'bye'})}catch(e){}
+ joinCode=null;clearTimeout(retryTO);clearTimeout(advTO);clearTimeout(qTO);const op=peer;peer=null;setTimeout(()=>{try{op&&op.destroy()}catch(_){}},300);HC=null;connecting=null;conns.clear();
+ if(role==='host')LS.set('qz-host',null);role=null;code=null;R=null;SET=null;setFor='';ANS={};for(const k in hostAns)delete hostAns[k];for(const k in pending)delete pending[k];
+ LS.set('qz-last',null);ui.screen='home';ui.key='';ui.modal=null;ui.net=true;renderModal();render()}
+
+function onRoom(){if(!R)return;
+ if(role!=='host'&&R.setId&&R.setId!==setFor){if(R.setId.startsWith('base-')){SET=BASE[R.setId.slice(5)]||null;setFor=R.setId}else SET=null}
+ if(role!=='host'&&!R.setId&&R.phase==='lobby'){SET=null;setFor=''}
+ if(R.phase==='q'){const k=R.gid+':'+R.round;if(ui.roundSeen!==k){ui.roundSeen=k;ui.sel=null;ui.draft='';ui.tEnd=R.lim?Date.now()+R.lim*1000:0}}
+ if(R.phase!=='pick')ui.pickSent='';if(R.phase==='lobby')ui.lastShown=-1;render()}
+function doPick(pos){if(!R||R.phase!=='pick')return;if(role==='host'){applyPick(pos);return}if(pickerPid()!==PID||R.picks.includes(pos))return;
+ ui.pickSent=String(R.round);sendHost('pick',{t:'pick',g:R.gid,r:R.round,pos});render()}
+function doRand(){const free=R.layout.map((_,p)=>p).filter(p=>!R.picks.includes(p));if(free.length)doPick(free[Math.floor(Math.random()*free.length)])}
+function submit(skip,auto){if(!R||R.phase!=='q'||!amPlayer()||ui.sent===sentKey())return;const qi=curQi(),q=SET&&SET[qi];if(!q)return;
+ let raw='';if(!skip||auto)raw=q.t==='qcm'?(ui.sel==null?'':String(ui.sel)):String(ui.draft||'').trim().slice(0,80);
+ if(!skip&&!auto&&!raw){msg(q.t==='qcm'?'Choisis une réponse, ou passe.':'Écris une réponse, ou passe.');return}
+ ui.sent=sentKey();if(role==='host')hostRecord(qi,PID,raw);else sendHost('ans',{t:'ans',g:R.gid,r:R.round,qi,a:raw});render()}
+
+/* ---------- scores ---------- */
+function results(){const out={tot:{},cat:{},q:{}};if(!R||!SET)return out;const ps=R.players||[];
+ ps.forEach(p=>{out.tot[p.pid]=0;out.cat[p.pid]=[0,0,0,0,0]});
+ for(const pos of R.picks||[]){const qi=R.layout[pos],q=SET[qi];if(!q)continue;if(R.phase==='q'&&qi===curQi())continue;const an=answers(qi);
+  const rows=ps.map(p=>{const raw=Object.prototype.hasOwnProperty.call(an,p.pid)?an[p.pid]:null;const g=grade(q,raw);const o=(R.ov||{})[qi+'|'+p.pid]||{};
+   const v=[0,.5,1].includes(o.v)?o.v:g.p;return{pid:p.pid,n:p.n,raw,g,v,man:o.v!=null&&o.v!==g.p,d:+o.d||0}});
+  const ok=rows.filter(r=>r.v===1).length;
+  rows.forEach(r=>{r.solo=ps.length>1&&ok===1&&r.v===1?1:0;r.pile=r.v===1&&r.g.pile?1:0;r.hard=r.v===1&&q.l===3?1:0;r.total=r.v+r.solo+r.pile+r.hard+r.d;
+   out.tot[r.pid]+=r.total;if(r.v===1)out.cat[r.pid][q.c]++});
+  out.q[qi]=rows}
+ ps.forEach(p=>{out.tot[p.pid]+=+((R.fin||{})[p.pid])||0});return out}
+function ranking(res){const r=(R.players||[]).map(p=>({pid:p.pid,n:p.n,t:res.tot[p.pid]||0,cat:res.cat[p.pid]||[0,0,0,0,0]})).sort((a,b)=>b.t-a.t);
+ r.forEach((x,k)=>{x.pos=k&&x.t===r[k-1].t?r[k-1].pos:k+1});return r}
+const ord=n=>n===1?'1re':n+'e';
+
+/* ---------- affichage ---------- */
+const chip=p=>{let st='';if(R.phase==='q')st=p.pid in answers(curQi())?' <b class="ok" aria-label="a répondu">✓</b>':'';if(R.phase==='pick'&&pickerPid()===p.pid)st=' <b>choisit</b>';
+ return`<span class="chip${p.pid===PID?' me':''}${isOn(p.pid)?'':' off'}" title="${isOn(p.pid)?'':'Hors ligne'}"><i class="dot" style="--p:${pcol(p.pid)}"></i>${esc(p.n)}${st}</span>`};
+const legend=th=>th?`<div class="legend">${th.cats.map((c,i)=>`<span><i style="background:${CC[i]}"></i>${esc(c)}</span>`).join('')}</div>`:'';
+function grid(kind){const lay=R.layout&&R.layout.length?R.layout:SET.map((_,i)=>i);const can=kind==='pick'&&(pickerPid()===PID||role==='host');
+ return`<div class="table ${kind}">${lay.map((qi,p)=>{const q=SET[qi];if(!q)return'';const done=(R.picks||[]).includes(p);const hid=R.hide&&!done;
+  const cls=`el${done?' done':''}${hid?' hid':''}`,inner=`<span class="n">${p+1}</span><span class="s">${done?'✓':'?'}</span>`;
+  return can&&!done?`<button class="${cls}" data-act="pick" data-pos="${p}" style="--c:${CC[q.c]}" aria-label="Carte ${p+1}">${inner}</button>`:`<div class="${cls}" style="--c:${CC[q.c]}">${inner}</div>`}).join('')}</div>`}
+const blank=n=>`<div class="table mini" aria-hidden="true">${[...Array(n)].map((_,p)=>`<div class="el hid"><span class="n">${p+1}</span><span class="s">?</span></div>`).join('')}</div>`;
+const setH=(el,h)=>{if(el.__h!==h){el.__h=h;el.innerHTML=h}};
+function hdr(){const sub=$('sub'),board=$('board'),deck=$('deck'),net=$('net');
+ net.hidden=!(ui.screen==='game'&&role==='player'&&!ui.net);
+ if(ui.screen!=='game'||!R){sub.textContent=ui.screen==='boot'?ui.bootMsg:'Crée une room ou rejoins tes potes';setH(board,'');
+  setH(deck,ui.screen==='home'?`<div class="table mini" aria-hidden="true">${PREV.map((c,p)=>`<div class="el" style="--c:${CC[c]}"><span class="n">${p+1}</span><span class="s">?</span></div>`).join('')}</div>`:'');return}
+ const ph=R.phase,th=theme(),mys=R.mystery&&ph==='lobby';
+ sub.textContent=ph==='lobby'?(mys||(role!=='host'&&R.setName==='Thème mystère')?'Thème mystère, révélé au lancement':th?`${th.name}, ${R.setName}`:"Salle d'attente"):ph==='pick'||ph==='q'?`Question ${R.round+1} sur ${R.nq}${th?', '+th.name:''}`:ph==='review'?`Correction, question ${R.rv+1} sur ${R.picks.length}`:ph==='adjust'?'Bonus et malus':ph==='podium'?'Classement':'Room fermée';
+ setH(board,`<span class="chip code">Room <b>${esc(R.code)}</b></span>`+(ph==='lobby'||ph==='closed'?'':R.players.map(chip).join('')));
+ let h='';
+ if(ph==='lobby'){if(mys||(role!=='host'&&!R.setId&&R.setName==='Thème mystère'))h=blank(50)+'<p class="hint2">Le thème sera révélé au lancement de la partie, même pour l\'organisateur.</p>';else if(SET)h=grid('mini')+legend(th)}
+ else if(ph==='pick'&&SET){const pk=pickerPid(),mine=pk===PID;
+  h=(R.mystery&&R.round===0?`<p class="reveal">Le thème mystère était : <b>${esc(th?th.name:'')}</b> !</p>`:'')
+   +`<div class="pickbar"><p class="prompt"><i class="dot" style="--p:${pcol(pk)}"></i>${mine?'À toi de choisir une carte':'Au tour de '+esc(pname(pk))+' de choisir'}</p><div class="acts">${mine||role==='host'?`<button class="btn" data-act="rand">${mine?'Carte au hasard':'Au hasard pour '+esc(pname(pk))}</button>`:''}</div></div>`
+   +(role==='host'&&!mine?'<p class="hint2">Tu peux aussi choisir une carte à sa place.</p>':'')+(ui.pickSent===String(R.round)?'<p class="hint2">Choix envoyé, ça arrive…</p>':'')+grid('pick')+legend(th)}
+ else if((ph==='q'||ph==='review')&&SET){const cur=ph==='q'?R.cur:R.picks[R.rv];
+  h=`<div class="strip" aria-hidden="true">${R.layout.map((qi,p)=>{const q=SET[qi];const done=R.picks.includes(p);return`<i class="${p===cur?'cur':done?'done':R.hide?'hid':''}" style="--c:${q?CC[q.c]:'#999'}"></i>`}).join('')}</div>`}
+ setH(deck,h)}
+
+function viewKey(){if(ui.screen!=='game'||!R)return ui.screen;const p=R.phase;
+ if(p==='lobby')return['L',role,R.theme,R.setId,R.setName,R.mystery,R.nq,R.lim,R.hide,R.hostPlays,!!SET].join('|');
+ if(p==='q')return['Q',R.gid,R.round,R.cur,!!SET,ui.sent===sentKey(),amPlayer()].join('|');
+ if(p==='review')return['R',R.rv,JSON.stringify(R.ov),!!SET,JSON.stringify(answers(reviewQi())).length].join('|');
+ if(p==='adjust')return['A',JSON.stringify(R.fin)].join('|');
+ if(p==='podium')return['P',R.shown,!!SET,JSON.stringify(R.ov).length,Object.keys(role==='host'?hostAns:ANS).length].join('|');
+ return p}
+function render(){hdr();const v=$('view');$('main').hidden=ui.screen==='game'&&!!R&&R.phase==='pick'&&!!SET;
+ const k=viewKey();if(k!==ui.key){ui.key=k;v.innerHTML=view();after()}live()}
+
+const RULES=`<ul class="rules"><li><b>Bonne réponse</b> : 1 point. En chiffres, ½ point si c'est proche.</li><li><b>Question difficile</b> (★★★) : +1 point.</li><li><b>Seul à trouver</b> : +1 point.</li><li><b>Pile</b> sur une question d'estimation : +1 point.</li><li>À la correction, l'organisateur peut valider, refuser ou ajouter des points.</li></ul>`;
+function view(){
+ if(ui.screen==='boot')return`<p class="lead">${esc(ui.bootMsg)}</p>`;
+ if(ui.screen==='home')return vHome();
+ if(!R)return'';
+ switch(R.phase){case'lobby':return role==='host'?vLobbyHost():vLobbyPlayer();case'pick':return SET?'':'<p class="lead">Chargement des questions…</p>';case'q':return vQ();case'review':return vReview();case'adjust':return vAdjust();case'podium':return vPodium();
+  default:return`<div class="panel"><h2 class="h">La room ${esc(R.code)} est fermée</h2><p class="lead">Merci d'avoir joué !</p><div class="acts"><button class="btn" data-act="leave">Retour à l'accueil</button></div></div>`}}
+function vHome(){const hc=(location.hash.match(/^#([A-Za-z0-9]{4})$/)||[])[1]||'';
+ return`<div class="home"><div class="panel wide"><label class="lab" for="nm">Ton pseudo</label><div class="field"><input id="nm" maxlength="16" autocomplete="nickname" value="${esc(myName)}" placeholder="Ton pseudo"></div></div>
+ <div class="panel"><h2 class="h">Rejoindre une room</h2><p class="lead">Tape le code à 4 caractères donné par l'organisateur. Pas besoin de compte.</p><label class="lab" for="cd">Code de la room</label><div class="field code"><input id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" value="${esc(hc.toUpperCase())}"></div><div class="acts"><button class="btn" data-act="join">Rejoindre</button></div></div>
+ <div class="panel"><h2 class="h">Créer une room</h2><p class="lead">Tu choisis le thème, tes potes rejoignent avec un code, et tu mènes la partie et la correction. Garde cette page ouverte pendant toute la partie.</p><div class="acts"><button class="btn" data-act="create">Créer une room</button></div></div>
+ <p class="msg wide" id="msg" role="status"></p></div>`}
+function themeCards(){const card=(id,name,desc,on,cats,extra)=>`<button class="tcard${on?' on':''}" data-act="theme" data-id="${id}" aria-pressed="${on}"><b>${esc(name)}</b><span>${esc(desc)}</span>${cats}${on&&extra?`<em>${extra}</em>`:''}</button>`;
+ const dots=n=>`<span class="cats">${[...Array(n)].map((_,i)=>`<i style="background:${CC[i]}"></i>`).join('')}</span>`;
+ return THEMES.map(t=>card(t.id,t.name,t.desc,!R.mystery&&R.theme===t.id,dots(5),'Avec '+esc(R.setName)+(SET?', '+SET.length+' questions':'')))
+  .concat(card('mystery','Thème mystère','Un des 5 thèmes tiré au hasard, révélé au lancement.',R.mystery,'<span class="cats"><i class="q">?</i></span>','Tiré au sort : même toi, tu ne sais pas lequel.'),
+   card('mix',MIX.name,'Les questions sont tirées au hasard dans tous les thèmes, en priorité celles jamais jouées.',R.theme==='mix',dots(5),esc(R.setName))).join('')}
+function vLobbyHost(){const link=location.origin+location.pathname+'#'+R.code;
+ return`<div class="lobby"><div>
+  <h2 class="h">Room <span class="bigcode">${esc(R.code)}</span></h2>
+  <p class="lead">Tes potes ouvrent ce lien et tapent leur pseudo :</p>
+  <p class="link"><code>${esc(link)}</code></p><div class="acts tight"><button class="btn ghost" data-act="invite" id="invb">Copier l'invitation</button></div>
+  <h3>Joueurs <span id="pcount"></span></h3><div class="plist" id="plist"></div>
+  <label class="chk"><input type="checkbox" id="o-hp"${R.hostPlays?' checked':''}><span>Je joue aussi</span></label>
+  ${R.hostPlays?`<label class="lab" for="o-hn">Ton pseudo</label><div class="field"><input id="o-hn" maxlength="16" value="${esc(R.hostName||'')}" placeholder="Ton pseudo"></div>`:''}
+  <div class="acts"><button class="btn ghost" data-act="endroom">Fermer la room</button></div>
+ </div><div>
+  <h3>Thème</h3><div class="themes">${themeCards()}</div>
+  <h3>Options</h3>
+  <div class="opts2"><label>Nombre de questions<select id="o-nq">${[10,15,20,30,50].map(v=>`<option value="${v}"${R.nq===v?' selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Temps par question<select id="o-lim">${[[20,'20 s'],[30,'30 s'],[45,'45 s'],[60,'1 min'],[90,'1 min 30'],[0,'Sans limite']].map(([v,l])=>`<option value="${v}"${R.lim===v?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label class="chk"><input type="checkbox" id="o-hide"${R.hide?' checked':''}><span>Thèmes cachés<small>Les cartes face cachée n'ont pas de couleur : on découvre la catégorie en choisissant la carte.</small></span></label>
+  <h3>Barème</h3>${RULES}
+  <div class="acts"><button class="btn big" data-act="start">Lancer la partie</button></div><p class="msg" id="msg" role="status"></p>
+ </div></div>`}
+function vLobbyPlayer(){const th=theme(),mys=!R.setId&&R.setName==='Thème mystère';
+ return`<div class="lobby"><div><h2 class="h">Tu es dans la room <span class="bigcode">${esc(R.code)}</span></h2><p class="lead">La partie démarre quand l'organisateur la lance. Garde cette page ouverte.</p>
+  <h3>Joueurs <span id="pcount"></span></h3><div class="plist" id="plist"></div><div class="acts"><button class="btn ghost" data-act="leave">Quitter la room</button></div></div>
+  <div><h3>Thème</h3>${mys?'<div class="tcard on static"><b>Thème mystère</b><span>Un des 5 thèmes, tiré au hasard et révélé au lancement.</span></div>':th?`<div class="tcard on static"><b>${esc(th.name)}</b><span>${esc(th.desc||'')}</span>${legend(th)}<em>Avec ${esc(R.setName)}</em></div>`:"<p class=\"lead\">L'organisateur n'a pas encore choisi.</p>"}<h3>Barème</h3>${RULES}</div></div>`}
+function side(q,pos){const th=theme(),cat=th?th.cats[q.c]:'';
+ return`<div class="side"><div class="el big" style="--c:${CC[q.c]}"><span class="n">${pos+1}</span><span class="s st" aria-label="${LV[q.l]}">${stars(q.l)}</span><span class="nm">${esc(cat)}</span></div><p class="meta">${esc(cat)}${q.sub?', '+esc(q.sub):''}<br>${LV[q.l]}${q.l===3?', +1 pt bonus':''}</p></div>`}
+function vQ(){const qi=curQi(),q=SET&&SET[qi];if(!q)return'<p class="lead">Chargement de la question…</p>';const sent=ui.sent===sentKey();let zone;
+ if(!amPlayer())zone=`<p class="lead">${role==='host'?'Tu ne joues pas cette partie : les réponses arrivent ci-dessous.':'La partie a commencé sans toi : tu regardes.'}</p>`;
+ else if(sent)zone=`<div class="sentbox"><p class="big">Réponse envoyée</p><p id="sentinfo" class="hint"></p></div>`;
+ else if(q.t==='qcm')zone=`<div class="opts" role="group" aria-label="Choix de réponse">${perm(qi).map((oi,j)=>`<button class="opt" data-act="opt" data-o="${oi}" aria-pressed="${ui.sel===oi}"><span class="k">${'ABCD'[j]}</span><span>${esc(q.o[oi])}</span></button>`).join('')}</div>`;
+ else zone=`<label class="lab" for="ans">${q.t==='num'?'Ta réponse, en chiffres':'Ta réponse'}</label><div class="field"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="80" inputmode="${q.t==='num'&&q.ans>=0&&!q.hm&&!q.ms?'decimal':'text'}">${q.u?`<span class="unit">${esc(q.u)}</span>`:''}</div>`;
+ const acts=amPlayer()&&!sent?`<p class="msg" id="msg" role="status"></p><div class="acts"><button class="btn" data-act="go">Valider</button><button class="btn ghost" data-act="skip">Je passe</button></div>`:'';
+ const tim=R.lim?`<div class="tim" id="tim"><div class="tb"><i id="tbar"></i></div><span id="tleft">${Math.max(0,Math.ceil((ui.tEnd-Date.now())/1000))} s</span></div>`:'';
+ const panel=role==='host'?`<div class="hostp"><p id="status"></p><button class="btn ghost" data-act="advance">Passer à la suite</button></div>`:'<p class="hint" id="status"></p>';
+ return`<div class="card">${side(q,R.cur)}<div>${tim}<h2 class="q">${esc(q.q)}</h2>${zone}${acts}${panel}</div></div>`}
+function tolText(q){if(q.t==='txt')return"Les petites fautes d'orthographe sont acceptées.";if(q.t!=='num')return'';const u=q.u?' '+q.u:'';
+ const f=q.f[0]===q.f[1]?`1 pt pour ${fnum(q.f[0],q)}${u} pile`:`1 pt entre ${fnum(q.f[0],q)} et ${fnum(q.f[1],q)}${u}`;
+ const h=q.h[0]===q.f[0]&&q.h[1]===q.f[1]?'':`, ½ pt entre ${fnum(q.h[0],q)} et ${fnum(q.h[1],q)}${u}`;
+ return`Tolérance : ${f}${h}.${q.f[0]!==q.f[1]?' Valeur exacte : bonus « Pile ».':''}`}
+function vReview(){const qi=reviewQi(),q=SET&&SET[qi];if(!q)return'<p class="lead">Chargement de la correction…</p>';const H=role==='host';const rows=results().q[qi]||[];
+ const list=rows.map(r=>{const cls=r.v===1?'ok':r.v===.5?'half':'ko';const lab=r.man?(r.v===1?"Validé par l'organisateur":r.v===.5?'½ point accordé':"Refusé par l'organisateur"):r.g.why;
+  const tags=[r.solo?'Seul à trouver +1':'',r.pile?'Pile +1':'',r.hard?'Difficile +1':'',r.d?`Organisateur ${r.d>0?'+':''}${fmt(r.d)}`:''].filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('');
+  return`<div class="row"><span class="who"><i class="dot" style="--p:${pcol(r.pid)}"></i>${esc(r.n)}</span><span class="said">${r.raw==null||r.raw==='\u0001'?'<em>Pas de réponse</em>':r.raw===''?'<em>Passé</em>':esc(said(q,r.raw))+(q.t==='num'&&q.u&&!/[a-z%°]/i.test(r.raw)?' '+esc(q.u):'')}</span>
+   <span class="vd">${H?`<button class="pill ${cls}" data-act="vd" data-pid="${esc(r.pid)}" title="Changer le verdict">${esc(lab)}</button>`:`<span class="pill ${cls}">${esc(lab)}</span>`}${tags?`<span class="tags">${tags}</span>`:''}</span>
+   <span class="ptsbox">${H?`<button class="pm" data-act="dm" data-pid="${esc(r.pid)}" aria-label="Retirer un point à ${esc(r.n)}">−</button>`:''}<b>${fmt(r.total)} pt</b>${H?`<button class="pm" data-act="dp" data-pid="${esc(r.pid)}" aria-label="Ajouter un point à ${esc(r.n)}">+</button>`:''}</span></div>`}).join('');
+ const last=R.rv>=R.picks.length-1;
+ const nav=H?`<div class="acts"><button class="btn ghost" data-act="prev"${R.rv?'':' disabled'}>Précédente</button><button class="btn" data-act="next">${last?'Passer aux bonus et malus':'Question suivante'}</button></div>`:`<p class="hint">L'organisateur fait défiler la correction.</p>`;
+ return`<div class="card">${side(q,R.picks[R.rv])}<div><h2 class="q sm">${esc(q.q)}</h2><p class="answer">${esc(good(q))}</p>${q.x?`<p class="ex">${esc(q.x)}</p>`:''}<p class="tol">${esc(tolText(q))}</p>
+  <div class="res">${H?'<p class="hint">Touche un verdict pour le changer (faux, ½, juste), ou ajuste avec − et +.</p>':''}${list}</div>${nav}</div></div>`}
+function vAdjust(){const H=role==='host';
+ return`<div class="narrow"><h2 class="h">Bonus et malus de fin de partie</h2><p class="lead">${H?"Un fou rire, une triche, une réponse géniale ? Ajoute ou retire des points avant la révélation. Les scores restent cachés.":"L'organisateur distribue ses derniers bonus et malus. Le classement arrive juste après."}</p>
+  <div class="adj">${R.players.map(p=>{const d=+((R.fin||{})[p.pid])||0;return`<div class="adjrow"><span class="who"><i class="dot" style="--p:${pcol(p.pid)}"></i>${esc(p.n)}</span><span class="ptsbox">${H?`<button class="pm" data-act="fm" data-pid="${esc(p.pid)}" aria-label="Retirer un point à ${esc(p.n)}">−</button>`:''}<b>${d?(d>0?'+':'')+fmt(d):'0'}</b>${H?`<button class="pm" data-act="fp" data-pid="${esc(p.pid)}" aria-label="Ajouter un point à ${esc(p.n)}">+</button>`:''}</span></div>`}).join('')}</div>
+  ${H?'<div class="acts"><button class="btn ghost" data-act="prev2">Revenir à la correction</button><button class="btn big" data-act="reveal">Révéler le classement</button></div>':''}</div>`}
+function vPodium(){const res=results(),rk=ranking(res),n=rk.length,sh=R.shown||0,th=theme(),H=role==='host';
+ const rows=rk.map((x,i)=>{const open=i>=n-sh;
+  const pst=x.cat.map((k,c)=>k?`<span class="pst" style="--c:${CC[c]}" title="${esc(th?th.cats[c]:'')} : ${k} bonne${k>1?'s':''} réponse${k>1?'s':''}">${k}</span>`:'').join('');
+  return`<div class="rk${open?'':' shut'}${i===0&&open?' win':''}" data-i="${i}"><span class="pos">${ord(x.pos)}</span><span class="who">${open?`<i class="dot" style="--p:${pcol(x.pid)}"></i>${esc(x.n)}`:'<span class="qm" aria-label="Pas encore révélé"></span>'}</span><span class="psts">${open?pst:''}</span><span class="sc">${open?fmt(x.t)+' pt'+(Math.abs(x.t)>1?'s':''):'…'}</span></div>`}).join('');
+ const all=sh>=n,top=rk.filter(x=>x.t===rk[0].t);
+ const head=all?(top.length>1?`Égalité au sommet entre ${top.map(x=>esc(x.n)).join(' et ')} !`:`${esc(rk[0].n)} remporte la partie !`):'Le classement';
+ const btn=H?(all?`<div class="acts"><button class="btn big" data-act="again">Nouvelle partie</button><button class="btn ghost" data-act="endroom">Fermer la room</button></div>`:`<div class="acts"><button class="btn big" data-act="reveal">Révéler la ${ord(rk[n-sh-1].pos)} place</button></div>`):(all?'':'<p class="hint">Le classement se dévoile en partant de la fin…</p>');
+ return`<div class="narrow"><h2 class="win h">${head}</h2><div class="pod">${rows}</div>${th?`<p class="hint">Chaque pastille compte les bonnes réponses par ${R.theme==='mix'?'thème':'catégorie'} :</p>${legend(th)}`:''}${btn}</div>`}
+function after(){const sc=ui.screen==='game'&&R?R.phase:'';
+ if(sc==='q'){const a=$('ans');if(a){a.value=ui.draft;if(!matchMedia('(pointer:coarse)').matches)a.focus({preventScroll:true})}}
+ if(sc==='podium'){const sh=R.shown||0;if(sh>ui.lastShown&&ui.lastShown>=0){const n=(R.players||[]).length,el=document.querySelector(`.rk[data-i="${n-sh}"]`);if(el)el.classList.add('pop')}ui.lastShown=sh}
+ if(sc&&sc!=='lobby'){const v=$('view').getBoundingClientRect();if(sc==='pick')scrollTo({top:0});else if(v.top<0)$('view').scrollIntoView({block:'start'})}}
+function live(){if(ui.screen!=='game'||!R)return;
+ if(R.phase==='lobby'){const lp=lobbyPlayers();const pl=$('plist');if(pl)pl.innerHTML=lp.length?lp.map((p,i)=>`<span class="pl"><i class="dot" style="--p:${PC[i%PC.length]}"></i>${esc(p.n)}${p.pid===PID?' (toi)':''}</span>`).join(''):"<span class=\"hint\">Personne pour l'instant.</span>";
+  const pc=$('pcount');if(pc)pc.textContent='('+lp.length+')'}
+ if(R.phase==='q'){const a=answers(curQi()),got=R.players.filter(p=>p.pid in a);const st=$('status');
+  if(st)st.textContent=`${got.length} réponse${got.length>1?'s':''} sur ${R.players.length}`+(role==='host'&&got.length<R.players.length?`, on attend ${R.players.filter(p=>!(p.pid in a)).map(p=>p.n+(isOn(p.pid)?'':' (hors ligne)')).join(', ')}`:'');
+  const si=$('sentinfo');if(si)si.textContent=PID in a?"Bien reçue par l'organisateur. On attend les autres.":'Envoi en cours…'}}
+
+/* ---------- choix du thème et nouvelles questions ---------- */
+function openTheme(id){if(role!=='host'||!R||R.phase!=='lobby')return;
+ if(id==='mystery'){chooseMystery();return}if(id==='mix'){chooseMix();return}
+ const last=store.hist().filter(h=>h.theme===id).sort((a,b)=>b.at-a.at)[0];
+ ui.modal={k:'ask',id,hist:last?`Dernière partie sur ce thème avec ce navigateur : le ${dateFr(last.at)}, avec ${String(last.setName||'un set').slice(0,60)}.`:'Aucune partie enregistrée sur ce thème avec ce navigateur.'};renderModal()}
+function afterYes(){const id=ui.modal.id,fresh=setsFor(id).filter(s=>!s.id.startsWith('base-')&&!playedSet(s.id));ui.modal=fresh.length?{k:'pick',id,fresh}:{k:'gen',id,st:THEMES.find(t=>t.id===id).cats.map(()=>'wait'),got:[],busy:false,err:''};renderModal()}
+function avoidList(th){const av=th.cats.map(()=>[]);for(const s of setsFor(th.id))(s.qs||[]).forEach(q=>{if(q&&typeof q.q==='string'&&q.c>=0&&q.c<5)av[q.c].push(q.q.slice(0,160))});return av.map(a=>a.slice(-60))}
+const RULESP=th=>`Règles :
+- Uniquement des faits sûrs, vérifiables et sans ambiguïté, une seule bonne réponse possible, rien sur l'actualité de moins d'un an.${th.id==='math'||th.id==='logic'?"\n- Vérifie chaque calcul et chaque solution avant de l'écrire.":''}
+- Difficulté par catégorie : 3 faciles (l = 1), 4 moyennes (l = 2), 3 difficiles (l = 3). Culture générale exigeante, pas de questions de spécialistes.
+- Types par catégorie : environ 5 QCM, 3 réponses en chiffres et 2 réponses en un ou deux mots.
+- "x" : une phrase courte qui apprend quelque chose en plus.
+
+Formats exacts :
+{"t":"q","l":1,"q":"Question ?","o":["bonne réponse","leurre","leurre","leurre"],"a":0,"x":"…"}  (4 options distinctes, "a" = index de la bonne)
+{"t":"n","l":2,"q":"Question, en précisant l'unité ?","ans":206,"f":[202,210],"h":[180,240],"u":"os","x":"…"}  ("f" = plage qui rapporte 1 point, "h" = plage plus large pour ½ point ; pour une valeur exacte, "f":[206,206])
+{"t":"t","l":3,"q":"Question ?","acc":["réponse","variante acceptée"],"rej":["réponse fausse mais proche"],"show":"La réponse","x":"…"}`;
+const HEADP=th=>`Tu prépares un quiz en français pour un groupe d'amis de 24 à 30 ans qui ont fait des études supérieures. Thème : ${th.name}.`;
+function genPrompt(th,c,avoid){return`${HEADP(th)} Catégorie : ${th.cats[c]}.
+Écris exactement 10 questions NOUVELLES sur cette catégorie, différentes de celles de cette liste (ni reprises, ni reformulées) :
+${avoid.map(s=>'- '+s).join('\n')}
+
+${RULESP(th)}
+
+Réponds uniquement par un tableau JSON de 10 objets, sans aucun autre texte.`}
+function fullPrompt(th){const av=avoidList(th);return`${HEADP(th)}
+Écris 50 questions NOUVELLES : 10 par catégorie. Chaque objet porte "c", le numéro de sa catégorie :
+${th.cats.map((c,i)=>`${i} = ${c}`).join('\n')}
+
+Questions déjà jouées, à ne pas reprendre ni reformuler :
+${av.map((a,i)=>a.slice(-30).map(s=>`- [${i}] ${s}`).join('\n')).join('\n')}
+
+${RULESP(th)}
+
+Réponds uniquement par un tableau JSON de 50 objets (chacun avec "c"), dans un seul bloc de code, sans aucun autre texte.`}
+function parseArr(t){t=String(t||'');const a=t.indexOf('['),b=t.lastIndexOf(']');if(a<0||b<=a)return null;try{const v=JSON.parse(t.slice(a,b+1));return Array.isArray(v)?v:null}catch(e){return null}}
+function cleanList(th,list,c){const seen=new Set(avoidList(th).flat().map(norm)),out=[];
+ for(const o of list||[]){const q=fromAny(Object.assign({},o,c!=null?{c}:{}),c!=null?c:-1);if(q&&!seen.has(norm(q.q))){seen.add(norm(q.q));out.push(q)}}return out}
+function saveGen(th,qs,how){const id='g'+Date.now().toString(36)+rid(3).toLowerCase(),name=`la série ${how} le ${dateFr(Date.now())}`;
+ store.saveSet(id,{theme:th.id,name,created:Date.now(),qs});if(!store.sets()[id]){gmsg("Les questions sont prêtes mais le navigateur n'a pas pu les enregistrer (stockage plein).");return}chooseSet(th.id,id,name)}
+function gmsg(t){const m=$('gmsg');if(m)m.textContent=t}
+function doImport(){const m=ui.modal,th=THEMES.find(t=>t.id===m.id),arr=parseArr($('paste')?.value);
+ if(!arr){gmsg("Je ne trouve pas de liste JSON dans ce texte. Colle toute la réponse de Claude, du [ au ].");return}
+ const qs=cleanList(th,arr,null);if(qs.length<40){gmsg(`Seulement ${qs.length} questions valides et nouvelles sur ${arr.length}. Demande à Claude de compléter, ou réessaie.`);return}saveGen(th,qs.slice(0,50),'importée')}
+async function copyPrompt(){const m=ui.modal,th=THEMES.find(t=>t.id===m.id),txt=fullPrompt(th),b=$('cpb'),ta=$('ptxt');
+ try{await navigator.clipboard.writeText(txt);if(b)b.textContent='Consigne copiée'}catch(e){const d=$('pdet');if(d)d.open=true;if(ta){ta.focus();ta.select()}if(b)b.textContent='Sélectionnée : copie-la'}}
+async function apiCall(key,prompt,signal){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'x-api-key':key,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
+  body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:16000,messages:[{role:'user',content:prompt}]})});
+ const j=await r.json().catch(()=>null);if(!r.ok)throw{code:r.status===401||r.status===403?'key':r.status===429?'rate':r.status>=500?'busy':'http',msg:j&&j.error&&j.error.message};
+ return parseArr((j&&j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join(''))}
+async function apiGen(){const m=ui.modal;if(!m||m.k!=='gen'||m.busy)return;const th=THEMES.find(t=>t.id===m.id);const inp=$('apikey');
+ let key=inp&&inp.value&&!/^•+$/.test(inp.value)?inp.value.trim():String(LS.get('qz-key')||'');if(!key){gmsg('Colle ta clé API Anthropic.');return}LS.set('qz-key',key);
+ m.busy=true;m.err='';const ctl=new AbortController();m.ctl=ctl;th.cats.forEach((_,c)=>{if(!m.got[c])m.st[c]='run'});renderModal();const av=avoidList(th),codes=[];
+ const jobs=th.cats.map((_,c)=>m.got[c]?Promise.resolve():apiCall(key,genPrompt(th,c,av[c]),ctl.signal).then(arr=>{const qs=cleanList(th,arr,c);if(qs.length<8)throw{code:'few'};m.got[c]=qs.slice(0,10);m.st[c]='ok';liveGen()}).catch(e=>{m.st[c]='ko';codes.push(e&&e.name==='AbortError'?'stop':e&&e.code||'net');liveGen();throw e}));
+ const rs=await Promise.allSettled(jobs);m.busy=false;if(ui.modal!==m)return;
+ if(rs.every(r=>r.status==='fulfilled')){saveGen(th,m.got.flat(),'générée');return}
+ m.err=codes.includes('stop')?'Génération arrêtée.':codes.includes('key')?'Clé API refusée : vérifie-la.':codes.includes('rate')?"Limite d'utilisation atteinte : réessaie dans un moment.":codes.includes('busy')?'Claude est surchargé : réessaie dans un moment.':codes.includes('net')?"Appel impossible : vérifie ta connexion.":'Certaines catégories ont échoué. Relance pour ne refaire que celles-ci.';renderModal()}
+function genList(m,th){const L={wait:'En attente',run:'<span class="spin" aria-hidden="true"></span> Claude écrit…',ok:'<b class="ok">Prêt</b>',ko:'<b class="ko">Échec</b>'};
+ return th.cats.map((c,i)=>`<li><span><i class="sq" style="background:${CC[i]}"></i>${esc(c)}</span><span>${L[m.st[i]]}</span></li>`).join('')}
+function liveGen(){const m=ui.modal,el=$('genlist');if(m&&el)el.innerHTML=genList(m,THEMES.find(t=>t.id===m.id))}
+function renderModal(){const el=$('modal'),m=ui.modal;if(!m){el.innerHTML='';return}const th=THEMES.find(t=>t.id===m.id);const X='<button class="x close" data-act="close" aria-label="Fermer">×</button>';
+ if(m.k==='ask')el.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
+  <h2 id="dlt">Est-ce que le thème « ${esc(th.name)} » a déjà été joué ?</h2><p class="hint">${esc(m.hist)}</p>
+  <p>Non : on joue le set de base de 50 questions. Oui : on passe à de nouvelles questions sur ce thème.</p>
+  <div class="acts"><button class="btn" data-act="no">Non, jouer ce thème</button><button class="btn ghost" data-act="yes">Oui, de nouvelles questions</button></div></div></div>`;
+ else if(m.k==='pick')el.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
+  <h2 id="dlt">Nouvelles questions : ${esc(th.name)}</h2><p>Tu as déjà des séries jamais jouées sur ce thème :</p>
+  <div class="acts col">${m.fresh.map(s=>`<button class="btn ghost" data-act="useset" data-id="${esc(s.id)}">Jouer ${esc(s.name)} (${s.qs.length} questions)</button>`).join('')}<button class="btn" data-act="newgen">Générer une autre série</button></div></div></div>`;
+ else{const hasKey=!!LS.get('qz-key');el.innerHTML=`<div class="ov"><div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
+  <h2 id="dlt">Nouvelle série : ${esc(th.name)}</h2>
+  <h3>Avec ton compte Claude, gratuit</h3>
+  <ol class="steps"><li>Copie la consigne ci-dessous.</li><li>Colle-la dans une nouvelle conversation sur claude.ai.</li><li>Copie toute la réponse de Claude et colle-la ici.</li></ol>
+  <div class="acts tight"><button class="btn ghost" data-act="copyprompt" id="cpb">Copier la consigne</button></div>
+  <details id="pdet"><summary>Voir la consigne</summary><textarea id="ptxt" readonly rows="6" aria-label="Consigne pour Claude"></textarea></details>
+  <label class="lab" for="paste">Réponse de Claude</label><textarea id="paste" rows="5" placeholder="Colle ici la réponse complète de Claude"></textarea>
+  <div class="acts tight"><button class="btn" data-act="import">Importer les questions</button></div>
+  <details${hasKey||m.busy||m.got.some(Boolean)?' open':''}><summary>Ou en automatique, avec une clé API Anthropic</summary>
+   <p class="hint">Payant, quelques centimes par série. La clé reste dans ce navigateur et n'est jamais envoyée aux joueurs.</p>
+   <div class="field"><input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" value="${hasKey?'••••••••':''}" aria-label="Clé API Anthropic"></div>
+   <ul class="gl" id="genlist">${genList(m,th)}</ul>
+   <div class="acts tight">${m.busy?'<button class="btn ghost" data-act="stopgen">Arrêter</button>':'<button class="btn" data-act="apigen">Générer automatiquement</button>'}${hasKey&&!m.busy?'<button class="btn ghost" data-act="forgetkey">Oublier la clé</button>':''}</div></details>
+  <p class="msg" id="gmsg" role="status">${esc(m.err||'')}</p>
+  <div class="acts"><button class="btn ghost" data-act="no">Jouer plutôt le set de base</button></div></div></div>`;
+  const ta=$('ptxt');if(ta)ta.value=fullPrompt(th)}}
+
+/* ---------- événements ---------- */
+const H=f=>b=>{if(role==='host')f(b)};
+const ACT={join:doJoin,create:doCreate,theme:b=>openTheme(b.dataset.id),no:()=>{const id=ui.modal&&ui.modal.id;if(!id)return;ui.modal.ctl&&ui.modal.ctl.abort();chooseSet(id,'base-'+id,'le set de base')},
+ yes:afterYes,newgen:()=>{const id=ui.modal.id;ui.modal={k:'gen',id,st:THEMES.find(t=>t.id===id).cats.map(()=>'wait'),got:[],busy:false,err:''};renderModal()},
+ useset:b=>{const m=ui.modal,s=m.fresh.find(x=>x.id===b.dataset.id);if(s)chooseSet(m.id,s.id,s.name)},
+ copyprompt:copyPrompt,import:doImport,apigen:apiGen,stopgen:()=>{ui.modal&&ui.modal.ctl&&ui.modal.ctl.abort()},forgetkey:()=>{LS.set('qz-key',null);renderModal()},
+ close:()=>{ui.modal&&ui.modal.ctl&&ui.modal.ctl.abort();ui.modal=null;renderModal()},
+ invite:async b=>{const t=`Rejoins mon quiz : ${location.origin+location.pathname}#${R.code} (code ${R.code})`;try{await navigator.clipboard.writeText(t);b.textContent='Invitation copiée'}catch(e){b.textContent='Copie impossible : recopie le lien'}},
+ start:H(startGame),pick:b=>doPick(+b.dataset.pos),rand:doRand,opt:b=>{ui.sel=+b.dataset.o;document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));msg('')},go:()=>submit(false),skip:()=>submit(true),advance:H(advance),
+ vd:H(b=>cycleV(b.dataset.pid)),dm:H(b=>delta(b.dataset.pid,-1)),dp:H(b=>delta(b.dataset.pid,1)),prev:H(()=>rvGo(-1)),next:H(()=>rvGo(1)),
+ prev2:H(()=>{R.phase='review';R.rv=R.picks.length-1;commit()}),fm:H(b=>fin(b.dataset.pid,-1)),fp:H(b=>fin(b.dataset.pid,1)),reveal:H(reveal),again:H(again),endroom:H(closeRoom),leave};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b)});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='nm'){myName=t.value.slice(0,16);LS.set('qz-name',myName)}
+ if(t.id==='cd'){const v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(v!==t.value)t.value=v}
+ if(t.id==='ans'){ui.draft=t.value;msg('')}
+ if(t.id==='o-hn'&&role==='host'){R.hostName=t.value.slice(0,16);myName=R.hostName;LS.set('qz-name',myName);clearTimeout(nameTO);nameTO=setTimeout(commit,500)}});
+document.addEventListener('change',e=>{const t=e.target;if(role!=='host'||!R||R.phase!=='lobby')return;
+ if(t.id==='o-nq'){R.nq=+t.value;if(R.theme==='mix'){chooseMix();return}}else if(t.id==='o-lim')R.lim=+t.value;else if(t.id==='o-hide')R.hide=t.checked;else if(t.id==='o-hp')R.hostPlays=t.checked;else return;commit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.modal&&!ui.modal.busy){ui.modal=null;renderModal();return}
+ if(e.key!=='Enter'||e.target.closest('button,textarea'))return;const id=e.target.id;
+ if(id==='ans'){e.preventDefault();submit(false)}else if(id==='cd'||(id==='nm'&&$('cd')&&$('cd').value)){e.preventDefault();doJoin()}});
+addEventListener('beforeunload',()=>{if(role==='player'&&HC&&HC.open)try{HC.send({t:'bye'})}catch(e){}});
+setInterval(()=>{if(ui.screen!=='game'||!R||R.phase!=='q'||!ui.tEnd)return;const left=Math.max(0,ui.tEnd-Date.now()),l=$('tleft'),b=$('tbar'),w=$('tim');
+ if(l)l.textContent=Math.ceil(left/1000)+' s';if(b)b.style.width=(left/(R.lim*10))+'%';if(w)w.classList.toggle('low',left<8000);
+ if(left<=0&&amPlayer()&&ui.sent!==sentKey())submit(true,true)},250);
+
+/* ---------- démarrage ---------- */
+async function boot(){render();const ok=await loadPeer();const last=LS.get('qz-last');
+ if(ok&&last&&last.role==='host'){const st=LS.get('qz-host');if(st&&st.code===last.code&&st.R&&st.R.phase!=='closed'&&await resumeHost(st))return}
+ ui.screen='home';ui.key='';render();
+ if(!ok){msg("Impossible de charger le module de connexion : vérifie ta connexion Internet puis recharge la page.");return}
+ if(last&&last.role==='player'&&/^[A-Z0-9]{4}$/.test(String(last.code||''))){msg('Reconnexion à la room '+last.code+'…');joinCode=last.code;everConn=false;playerOpen()}}
+boot();
+
+}
+</script>
+</body>
+</html>
