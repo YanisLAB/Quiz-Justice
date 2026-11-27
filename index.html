@@ -214,6 +214,14 @@ details[open]>summary::before{content:'▾'}
 .rk{grid-template-columns:2.6em minmax(0,1fr) auto;grid-template-areas:"pos who sc" "pos psts psts"}
 }
 @media(prefers-reduced-motion:reduce){.el{transition:none}button.el:hover{transform:none}.rk.pop{animation:none}.spin{animation:none}}
+.btn.danger{background:var(--ko);border-color:var(--ko);color:#fff}
+.tcard.add{border-style:dashed;background:transparent}
+.tcard.add b{font-size:17px}
+.tcard small.own{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--soft);padding:2px 6px;border-radius:5px;vertical-align:3px}
+.qsum{font-weight:800;font-size:18px;margin:0 0 4px}
+.lab.sp{margin-top:14px}
+.row.me .who{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.hostp .acts{margin:0}
 </style>
 </head>
 <body>
@@ -505,8 +513,279 @@ Qm(4,3,"Quel phénomène climatique correspond à un réchauffement anormal des 
 Qm(4,2,"Où se trouve le point le plus bas des terres émergées ?",['Au bord de la mer Morte','Dans la vallée de la Mort','Dans la dépression du Danakil','Au bord de la mer Caspienne'],"Environ 430 m sous le niveau de la mer, et il continue de baisser.")
 ]};
 
+/* Vrai ou faux : l'affirmation est jugée, "Vrai" puis "Faux" toujours dans cet ordre. */
+const VF=(c,l,q,ok,x)=>({c,l,t:'qcm',q,o:['Vrai','Faux'],a:ok?0:1,x});
+THEMES.push(
+{id:'hist',name:'Histoire',desc:"De l'Antiquité au XXe siècle, des pharaons à la chute de l'URSS.",cats:['Antiquité','Moyen Âge','Temps modernes','XIXe siècle','XXe siècle']},
+{id:'sport',name:'Sport',desc:'Football, tennis, Jeux olympiques, vélo, F1 et sports américains.',cats:['Football','Tennis et raquettes','Jeux olympiques','Vélo et mécanique','Sports US et autres']},
+{id:'nature',name:'Nature',desc:'Mammifères, oiseaux, océans, petites bêtes et records du monde animal.',cats:['Mammifères','Oiseaux','Océans','Petites bêtes','Records et curiosités']},
+{id:'vf',name:'Vrai ou faux',desc:'Idées reçues, légendes urbaines et faits historiques qui ont l\'air faux.',cats:['Idées reçues','Légendes urbaines','Corps humain','Animaux','Faits marquants']},
+{id:'y2k',name:'Génération 2000',desc:'La télé, les tubes, les jouets, les jeux et les téléphones de notre enfance.',cats:['Télé et dessins animés','Tubes des années 2000','Jouets et récré','Jeux vidéo rétro','Internet et téléphones']});
+Object.assign(BASE,{
+hist:[
+Qm(0,1,"Quelle merveille du monde antique est la seule encore debout ?",['La pyramide de Khéops',"Le phare d'Alexandrie",'Les jardins suspendus de Babylone','Le colosse de Rhodes'],"Construite vers 2560 av. J.-C., elle est restée le plus haut monument du monde pendant près de 4 000 ans."),
+Tx(0,1,"Quel général carthaginois a franchi les Alpes avec des éléphants pour attaquer Rome ?",['hannibal','hannibal barca'],['scipion','hamilcar','attila','jules cesar'],'Hannibal',"En 218 av. J.-C., pendant la deuxième guerre punique."),
+Nm(0,2,"En quelle année av. J.-C. Jules César a-t-il été assassiné ?",44,44,[40,50],'av. J.-C.',"Aux ides de mars, le 15 mars 44 av. J.-C., poignardé en pleine séance du Sénat.",{alt:[[-1,'']]}),
+Qm(0,2,"Quelle ville romaine a été ensevelie par l'éruption du Vésuve en 79 ?",['Pompéi','Ostie','Carthage','Syracuse'],"Herculanum aussi. Figée sous les cendres, Pompéi est fouillée depuis le XVIIIe siècle."),
+Qm(0,2,"Quel roi de Macédoine a bâti un empire allant de la Grèce jusqu'à l'Inde ?",['Alexandre le Grand','Philippe II','Darius III','Léonidas'],"Mort à 32 ans à Babylone en 323 av. J.-C., sans avoir jamais perdu une bataille."),
+Tx(0,2,"Quelle reine d'Égypte fut la compagne de Jules César puis de Marc Antoine ?",['cleopatre','cleopatre vii','cleopatra'],['nefertiti','hatchepsout'],'Cléopâtre VII',"Dernière souveraine de l'Égypte ptolémaïque, elle était d'origine grecque macédonienne."),
+Nm(0,2,"En quelle année av. J.-C. la tradition place-t-elle la fondation de Rome ?",753,753,[700,800],'av. J.-C.',"Selon la légende, par Romulus, après avoir tué son frère Remus.",{alt:[[-1,'']]}),
+Qm(0,3,"Comment s'appelle la muraille construite par les Romains au nord de l'Angleterre ?",["Le mur d'Hadrien",'Le limes rhénan',"Le mur d'Antonin",'La muraille de Servius'],"Longue d'environ 117 km, elle a été lancée vers 122 sous l'empereur Hadrien."),
+Qm(0,1,"Quelle cité grecque est considérée comme le berceau de la démocratie ?",['Athènes','Sparte','Corinthe','Thèbes'],"Les femmes, les esclaves et les étrangers n'y votaient pourtant pas."),
+Nm(0,3,"En quelle année tombe l'Empire romain d'Occident ?",476,476,[450,500],'',"Quand le dernier empereur, Romulus Augustule, est déposé par Odoacre."),
+Qm(1,1,"Quel roi des Francs a été couronné empereur à Rome le jour de Noël de l'an 800 ?",['Charlemagne','Clovis','Pépin le Bref','Charles Martel'],"Couronné par le pape Léon III, il règne sur une grande partie de l'Europe de l'Ouest."),
+Tx(1,1,"Quelle jeune femme a délivré Orléans en 1429 avant d'être brûlée à Rouen ?",["jeanne d arc",'la pucelle',"la pucelle d orleans"],['jeanne hachette','genevieve'],"Jeanne d'Arc","Brûlée en 1431 à 19 ans, elle a été canonisée en 1920."),
+Nm(1,2,"En quelle année a eu lieu la bataille d'Hastings ?",1066,1066,[1050,1080],'',"Guillaume le Conquérant, duc de Normandie, y devient roi d'Angleterre. La tapisserie de Bayeux la raconte.",Y),
+Qm(1,2,"Quelle épidémie a tué entre un tiers et la moitié des Européens entre 1347 et 1352 ?",['La peste noire','Le choléra','La variole','La grippe espagnole'],"Venue d'Asie par les routes commerciales, elle était transmise par les puces des rats."),
+Nm(1,3,"En quelle année les croisés prennent-ils Jérusalem, lors de la première croisade ?",1099,1099,[1085,1115],'',"Quatre ans après l'appel du pape Urbain II à Clermont, en 1095.",Y),
+Tx(1,2,"Quel marchand vénitien a raconté son voyage en Chine dans « Le Devisement du monde » ?",['marco polo','polo'],['christophe colomb','magellan','vasco de gama'],'Marco Polo',"Il l'a dicté en prison à Gênes vers 1298, au retour de 24 ans de voyage."),
+Qm(1,3,"Quelle dynastie a régné sur la France de 987 à 1328 ?",['Les Capétiens directs','Les Carolingiens','Les Mérovingiens','Les Valois'],"Fondée par Hugues Capet ; les Valois puis les Bourbons sont des branches de la même famille."),
+Nm(1,3,"En quelle année Constantinople est-elle prise par les Ottomans ?",1453,1453,[1440,1470],'',"Une date souvent retenue comme la fin du Moyen Âge, la même année que la fin de la guerre de Cent Ans.",Y),
+Qm(1,2,"Quel texte de 1215 limite pour la première fois le pouvoir du roi d'Angleterre ?",['La Grande Charte (Magna Carta)','Le Bill of Rights',"L'Habeas Corpus",'La Déclaration des droits'],"Imposée à Jean sans Terre par ses barons révoltés."),
+Qm(1,1,"Quel empire a été fondé par Gengis Khan au XIIIe siècle ?",["L'Empire mongol","L'Empire ottoman","L'Empire perse","L'Empire moghol"],"Le plus grand empire d'un seul tenant de l'histoire, de la Corée à la Hongrie."),
+Qm(2,1,"Quel roi de France était surnommé le Roi-Soleil ?",['Louis XIV','Louis XIII','Louis XV','François Ier'],"72 ans de règne, de 1643 à 1715 : le plus long de l'histoire de France."),
+Nm(2,3,"En quelle année a eu lieu le massacre de la Saint-Barthélemy ?",1572,1572,[1560,1585],'',"Dans la nuit du 24 août 1572, des milliers de protestants sont tués à Paris, puis en province.",Y),
+Tx(2,1,"Quel navigateur portugais a lancé le premier tour du monde, achevé en 1522 ?",['magellan','fernand de magellan','fernao de magalhaes'],['vasco de gama','christophe colomb','elcano'],'Fernand de Magellan',"Tué aux Philippines en 1521 ; c'est Juan Sebastián Elcano qui ramène le dernier navire."),
+Qm(2,2,"Quelle ville Pierre le Grand a-t-il fondée en 1703 pour en faire sa capitale ?",['Saint-Pétersbourg','Moscou','Novgorod','Kiev'],"Elle a été la capitale de la Russie de 1712 à 1918."),
+Qm(2,2,"Quel édit signé par Henri IV en 1598 accorde la liberté de culte aux protestants ?",["L'édit de Nantes","L'édit de Fontainebleau","L'édit de Villers-Cotterêts","L'édit de Paris"],"Louis XIV le révoque en 1685 par l'édit de Fontainebleau."),
+Nm(2,1,"En quelle année les États-Unis ont-ils déclaré leur indépendance ?",1776,1776,[1770,1782],'',"Le 4 juillet 1776, avec une déclaration rédigée surtout par Thomas Jefferson.",Y),
+Tx(2,3,"Quel conquistador espagnol a fait tomber l'Empire aztèque en 1521 ?",['hernan cortes','cortes','cortez','hernan cortez','fernand cortes'],['pizarro','francisco pizarro','colomb'],'Hernán Cortés',"Francisco Pizarro, lui, a conquis l'Empire inca."),
+Qm(2,1,"Quel roi d'Angleterre a rompu avec Rome pour pouvoir divorcer, et s'est marié six fois ?",['Henri VIII','Henri VII','Édouard VI','Jacques Ier'],"Deux de ses épouses, Anne Boleyn et Catherine Howard, ont été décapitées."),
+Qm(2,1,"Quel château Louis XIV a-t-il transformé en résidence royale et siège du pouvoir ?",['Versailles','Fontainebleau','Chambord','Le Louvre'],"La cour s'y installe officiellement en 1682."),
+Nm(2,3,"En quelle année la prise de Grenade achève-t-elle la Reconquista ?",1492,1492,[1480,1500],'',"Les Rois catholiques en chassent le dernier émir, l'année même du premier voyage de Colomb.",Y),
+Nm(3,1,"En quelle année a eu lieu la bataille de Waterloo ?",1815,1815,[1810,1820],'',"Le 18 juin 1815, en Belgique : Napoléon y perd définitivement le pouvoir.",Y),
+Qm(3,1,"Quel président américain a aboli l'esclavage avant d'être assassiné en 1865 ?",['Abraham Lincoln','George Washington','Ulysses Grant','Andrew Jackson'],"Le 13e amendement abolit l'esclavage en 1865 ; Lincoln est tué au théâtre Ford, à Washington."),
+Tx(3,2,"Quel « chancelier de fer » a unifié l'Allemagne en 1871 ?",['bismarck','otto von bismarck'],['guillaume ier','metternich'],'Otto von Bismarck',"L'Empire allemand est proclamé dans la galerie des Glaces de Versailles, en janvier 1871."),
+Qm(3,2,"Comment appelle-t-on la révolution de juillet 1830 qui a renversé Charles X ?",['Les Trois Glorieuses','La Commune','Le Printemps des peuples','La Fronde'],"Trois journées qui portent Louis-Philippe au pouvoir, célébrées par « La Liberté guidant le peuple » de Delacroix."),
+Nm(3,3,"En quelle année l'esclavage a-t-il été définitivement aboli en France ?",1848,1848,[1840,1856],'',"Grâce à Victor Schœlcher, sous la IIe République. Une première abolition, en 1794, avait été annulée par Napoléon en 1802.",Y),
+Nm(3,3,"Combien de jours a duré la Commune de Paris, en 1871 ?",72,72,[60,85],'jours',"Du 18 mars au 28 mai 1871, jusqu'à la « Semaine sanglante »."),
+Qm(3,1,"Quelle reine a donné son nom à une époque du XIXe siècle britannique ?",['Victoria','Élisabeth Ire','Anne','Mary'],"Elle règne 63 ans, de 1837 à 1901."),
+Tx(3,3,"Quel diplomate français a fait percer le canal de Suez, inauguré en 1869 ?",['ferdinand de lesseps','lesseps','de lesseps'],['eiffel','gustave eiffel'],'Ferdinand de Lesseps',"Il échouera ensuite à Panama, canal terminé plus tard par les Américains."),
+Qm(3,2,"Quelle ruée vers l'or a attiré des centaines de milliers de chercheurs à partir de 1848 ?",["Celle de Californie","Celle du Klondike","Celle d'Australie","Celle du Brésil"],"San Francisco passe d'environ 1 000 habitants à plus de 25 000 en deux ans."),
+Qm(3,2,"Quel empereur français a été fait prisonnier à Sedan en 1870 ?",['Napoléon III','Napoléon Ier','Louis-Philippe','Charles X'],"Sa capture entraîne la chute du Second Empire et la proclamation de la IIIe République, le 4 septembre 1870."),
+Nm(4,1,"En quelle année a eu lieu le débarquement en Normandie ?",1944,1944,[1942,1946],'',"Le 6 juin 1944, le « D-Day », sur cinq plages entre le Cotentin et l'Orne.",Y),
+Qm(4,1,"Quel paquebot a coulé en 1912 lors de son voyage inaugural ?",['Le Titanic','Le Lusitania','Le Britannic','Le Queen Mary'],"Plus de 1 500 morts après la collision avec un iceberg, dans la nuit du 14 au 15 avril."),
+Tx(4,2,"Quel leader sud-africain a passé 27 ans en prison avant de devenir président en 1994 ?",['nelson mandela','mandela','madiba'],['desmond tutu','de klerk'],'Nelson Mandela',"Prix Nobel de la paix en 1993, partagé avec Frederik de Klerk."),
+Qm(4,2,"Quelle crise de 1962 a mis les États-Unis et l'URSS au bord de la guerre nucléaire ?",['La crise des missiles de Cuba','Le blocus de Berlin','La guerre de Corée','La crise de Suez'],"Treize jours d'octobre 1962, avant que Khrouchtchev accepte de retirer ses missiles."),
+Nm(4,2,"En quelle année les Françaises ont-elles voté pour la première fois ?",1945,[1944,1945],[1940,1950],'',"Le droit de vote est accordé en avril 1944 ; elles votent pour la première fois aux municipales d'avril 1945.",Y),
+Qm(4,1,"Quel pays a mis en orbite le premier satellite artificiel ?",["L'URSS",'Les États-Unis','La France','La Chine'],"Spoutnik 1, le 4 octobre 1957, lance la course à l'espace."),
+Tx(4,3,"Comment s'appelait la ligne de fortifications française face à l'Allemagne dans les années 1930 ?",['ligne maginot','maginot'],['ligne siegfried','mur de l atlantique','ligne de demarcation'],'La ligne Maginot',"En 1940, les Allemands l'ont contournée en passant par les Ardennes belges."),
+Qm(4,2,"Sous quel président français la peine de mort a-t-elle été abolie, en 1981 ?",['François Mitterrand',"Valéry Giscard d'Estaing",'Jacques Chirac','Georges Pompidou'],"La loi est portée par le garde des Sceaux Robert Badinter ; la dernière exécution datait de 1977."),
+Nm(4,3,"En quelle année l'URSS a-t-elle été dissoute ?",1991,1991,[1989,1993],'',"Le 26 décembre 1991, au lendemain de la démission de Mikhaïl Gorbatchev.",Y),
+Qm(4,2,"Quel traité signé en 1992 a créé l'Union européenne ?",['Le traité de Maastricht','Le traité de Rome','Le traité de Lisbonne','Le traité de Nice'],"Il prépare aussi la monnaie unique, l'euro, mise en circulation en 2002.")
+],
+sport:[
+Qm(0,1,"Quel joueur a remporté le plus de Ballons d'or ?",['Lionel Messi','Cristiano Ronaldo','Michel Platini','Johan Cruyff'],"Huit trophées entre 2009 et 2023 ; Cristiano Ronaldo en compte cinq."),
+Tx(0,2,"Quel club anglais est surnommé « les Gunners » ?",['arsenal'],['chelsea','tottenham','manchester united','liverpool'],'Arsenal',"Le club est né en 1886 parmi les ouvriers d'un arsenal royal, à Woolwich."),
+Nm(0,1,"En quelle année la France a-t-elle remporté sa première Coupe du monde ?",1998,1998,[1994,2002],'',"Le 12 juillet 1998 au Stade de France : 3-0 contre le Brésil, avec un doublé de Zidane.",Y),
+Qm(0,1,"Quel club a remporté le plus de Ligues des champions ?",['Le Real Madrid','Le FC Barcelone','Le Bayern Munich','Le Milan AC'],"Loin devant le Milan AC et ses sept titres."),
+Tx(0,3,"Quel joueur a marqué de la main lors du quart de finale Argentine-Angleterre de 1986 ?",['maradona','diego maradona'],['messi','pele','batistuta'],'Diego Maradona',"La « main de Dieu » ; quatre minutes plus tard, il marque aussi le « but du siècle »."),
+Qm(0,2,"Quel pays a remporté la première Coupe du monde, en 1930 ?",["L'Uruguay",'Le Brésil',"L'Argentine","L'Italie"],"À domicile, en battant l'Argentine 4-2 en finale."),
+Nm(0,3,"Combien de buts Just Fontaine a-t-il marqués à la Coupe du monde 1958, record toujours en vigueur ?",13,13,[10,16],'buts',"En six matchs seulement, avec l'équipe de France, en Suède."),
+Qm(0,2,"Quel club a remporté le plus de titres de champion de France ?",['Le Paris Saint-Germain','Saint-Étienne','Marseille','Lyon'],"Il a dépassé les dix titres de Saint-Étienne en 2023."),
+Tx(0,2,"Quel joueur français a remporté le Ballon d'or en 1998 ?",['zidane','zinedine zidane','zizou'],['thierry henry','henry','platini','benzema','papin'],'Zinédine Zidane',"Après son doublé en finale de la Coupe du monde. Platini, lui, l'a gagné trois fois."),
+Nm(0,3,"Combien de clubs compte la Ligue 1 depuis la saison 2023-2024 ?",18,18,[16,20],'clubs',"Elle est passée de 20 à 18 clubs pour resserrer le championnat."),
+Qm(1,1,"Sur quelle surface se joue Roland-Garros ?",['La terre battue','Le gazon','Le dur','La moquette'],"Wimbledon se joue sur gazon, l'US Open et l'Open d'Australie sur dur."),
+Nm(1,2,"Dans un jeu décisif classique, combien de points faut-il atteindre (avec deux points d'écart) ?",7,7,[6,10],'points',"Dans le jeu décisif du dernier set des tournois du Grand Chelem, on joue jusqu'à 10."),
+Tx(1,2,"Quel Français a remporté Roland-Garros en 1983, dernier vainqueur français chez les hommes ?",['yannick noah','noah'],['henri leconte','leconte','gael monfils','monfils','jo wilfried tsonga','tsonga'],'Yannick Noah',"Capitaine, il a ensuite mené la France à la victoire en Coupe Davis en 1991 et 1996."),
+Qm(1,1,"Comment appelle-t-on le score de 40-40 au tennis ?",['Égalité','Avantage','Jeu blanc','Set'],"« Deuce » en anglais : il faut ensuite gagner deux points d'affilée."),
+Qm(1,3,"Quelle joueuse détient le record de titres du Grand Chelem en simple ?",['Margaret Court','Serena Williams','Steffi Graf','Martina Navrátilová'],"24 titres, dont une partie avant l'ère Open ; Serena Williams en compte 23."),
+Nm(1,1,"Combien de jeux faut-il au minimum pour gagner un set ?",6,6,[5,7],'jeux',"Avec deux jeux d'écart ; à 6-6, on joue généralement un jeu décisif."),
+Qm(1,1,"Dans quel sport utilise-t-on un volant ?",['Le badminton','Le squash','Le padel','Le tennis de table'],"Au smash, le volant peut dépasser 400 km/h : l'objet le plus rapide des sports de raquette."),
+Tx(1,3,"Quel sport de raquette, né au Mexique, se joue sur un court entouré de vitres ?",['padel','paddle'],['squash','pickleball','tennis'],'Le padel',"Inventé en 1969 par Enrique Corcuera, il explose aujourd'hui en Espagne et en France."),
+Qm(1,1,"Quel tournoi du Grand Chelem ouvre la saison ?",["L'Open d'Australie",'Roland-Garros','Wimbledon',"L'US Open"],"En janvier à Melbourne, avant Roland-Garros, Wimbledon et l'US Open."),
+Nm(1,2,"En tennis de table, en combien de points se gagne une manche ?",11,11,[10,21],'points',"Depuis 2001 ; c'était 21 points auparavant."),
+Qm(2,1,"Combien d'anneaux compte le drapeau olympique ?",['5','4','6','7'],"Ils représentent l'union des cinq continents."),
+Tx(2,2,"Quelle ville accueillera les Jeux olympiques d'été de 2028 ?",['los angeles','la'],['brisbane','paris','londres'],'Los Angeles',"Pour la troisième fois, après 1932 et 1984. Brisbane suivra en 2032."),
+Nm(2,2,"Combien de médailles olympiques Michael Phelps a-t-il remportées ?",28,28,[23,33],'médailles',"Dont 23 en or : un record absolu dans l'histoire des Jeux."),
+Qm(2,1,"Où se sont tenus les Jeux olympiques d'hiver de 2026 ?",["À Milan et Cortina d'Ampezzo",'À Pékin','À Salt Lake City','Dans les Alpes françaises'],"En février 2026. Les Alpes françaises accueilleront ceux de 2030."),
+Qm(2,2,"Quelle gymnaste a obtenu le premier 10 parfait de l'histoire olympique, en 1976 ?",['Nadia Comăneci','Olga Korbut','Simone Biles','Larissa Latynina'],"À 14 ans, à Montréal : le tableau d'affichage, prévu pour trois chiffres, a affiché 1.00."),
+Nm(2,3,"En combien de secondes Florence Griffith-Joyner a-t-elle couru le 100 m en 1988, record du monde toujours en vigueur ?",10.49,[10.45,10.55],[10.2,11],'s',"Un record de plus de 35 ans ; son 200 m de la même année (21 s 34) tient lui aussi.",{pk:.001}),
+Tx(2,2,"Quel athlète américain a remporté quatre médailles d'or aux Jeux de Berlin, en 1936 ?",['jesse owens','owens'],['carl lewis','lewis'],'Jesse Owens',"Sous les yeux d'Hitler : 100 m, 200 m, saut en longueur et relais 4 × 100 m."),
+Qm(2,1,"Dans quel sport la France a-t-elle été sacrée championne olympique à Paris 2024, avec Antoine Dupont ?",['Le rugby à 7','Le handball','Le football','Le basket-ball'],"Dupont avait mis le XV de France entre parenthèses pour viser cette médaille."),
+Qm(2,3,"Quelle ville est, avec Paris, la seule à avoir accueilli trois fois les Jeux d'été ?",['Londres','Los Angeles','Athènes','Tokyo'],"En 1908, 1948 et 2012. Los Angeles les rejoindra en 2028."),
+Nm(2,3,"Combien de médailles d'or la France a-t-elle remportées aux JO de Paris 2024 ?",16,16,[13,19],'',"Pour 64 médailles au total, son meilleur bilan depuis 1900."),
+Qm(3,1,"Quelle couleur de maillot porte le leader du classement général du Tour de France ?",['Jaune','Vert','À pois rouges','Blanc'],"Le vert récompense le meilleur sprinteur, le maillot à pois le meilleur grimpeur."),
+Tx(3,2,"Quel pilote allemand a remporté 7 titres de champion du monde de F1, un record partagé avec Lewis Hamilton ?",['michael schumacher','schumacher'],['sebastian vettel','vettel','ralf schumacher','mick schumacher'],'Michael Schumacher',"Cinq de ses titres ont été remportés avec Ferrari, de 2000 à 2004."),
+Nm(3,3,"Combien de tours compte le Grand Prix de Monaco ?",78,78,[70,85],'tours',"Sur un circuit urbain d'à peine 3,3 km, le plus lent et le plus étroit du calendrier."),
+Qm(3,1,"Dans quelle ville se termine traditionnellement le Tour de France ?",['Paris','Nice','Lyon','Bordeaux'],"Sur les Champs-Élysées depuis 1975. En 2024, à cause des JO, l'arrivée a eu lieu à Nice."),
+Qm(3,2,"Quel coureur a remporté le Tour de France 2025 ?",['Tadej Pogačar','Jonas Vingegaard','Remco Evenepoel','Primož Roglič'],"Son quatrième Tour, après 2020, 2021 et 2024."),
+Tx(3,3,"Comment s'appelle le rallye-raid créé par Thierry Sabine en 1978, couru aujourd'hui en Arabie saoudite ?",['dakar','rallye dakar','paris dakar'],['monte carlo','rallye de monte carlo'],'Le Dakar',"Il reliait Paris à Dakar ; l'Afrique a été abandonnée après 2008 pour des raisons de sécurité."),
+Qm(3,2,"Quelle écurie de Formule 1 est à la fois la plus titrée et la plus ancienne en activité ?",['Ferrari','McLaren','Williams','Mercedes'],"Présente depuis la toute première saison, en 1950."),
+Nm(3,2,"Combien d'étapes compte habituellement le Tour de France ?",21,21,[19,23],'étapes',"Réparties sur trois semaines, avec deux jours de repos."),
+Qm(3,2,"Quel pilote français a été quatre fois champion du monde de Formule 1 ?",['Alain Prost','Jean Alesi','René Arnoux','Pierre Gasly'],"Titré en 1985, 1986, 1989 et 1993 ; sa rivalité avec Ayrton Senna est restée célèbre."),
+Tx(3,1,"Quelle course automobile d'endurance se court chaque année dans la Sarthe ?",['24 heures du mans','24h du mans','24 h du mans','mans'],['rallye de monte carlo','dakar'],'Les 24 Heures du Mans',"Créée en 1923, elle emprunte en partie des routes ouvertes à la circulation le reste de l'année."),
+Qm(4,1,"Dans quel sport le Super Bowl désigne-t-il le champion ?",['Le football américain','Le baseball','Le basket-ball','Le hockey sur glace'],"La finale de la NFL, l'émission de télé la plus regardée des États-Unis chaque année."),
+Tx(4,2,"Quel Français, star des San Antonio Spurs, a été le premier choix de la draft NBA 2023 ?",['wembanyama','victor wembanyama','wemby'],['tony parker','parker','rudy gobert','gobert'],'Victor Wembanyama',"Plus de 2,20 m : il a été élu meilleur débutant de la saison 2023-2024."),
+Nm(4,1,"Combien de joueurs une équipe de basket a-t-elle sur le terrain ?",5,5,[4,6],'joueurs',"Contre 6 au volley et au hockey sur glace, et 7 au handball."),
+Qm(4,2,"Dans quel sport décerne-t-on la Coupe Stanley ?",['Le hockey sur glace','Le baseball','Le football américain','Le golf'],"Le plus vieux trophée du sport professionnel nord-américain, créé en 1892."),
+Qm(4,1,"Quel boxeur, né Cassius Clay, promettait de « voler comme un papillon, piquer comme une abeille » ?",['Mohamed Ali','Mike Tyson','Joe Frazier','George Foreman'],"Champion olympique en 1960, il a refusé de partir au Viêt Nam en 1967."),
+Tx(4,3,"Quel art martial japonais a été créé par Jigoro Kano en 1882 ?",['judo'],['karate','aikido','jiu jitsu','kendo'],'Le judo',"La France compte parmi les pays qui ont le plus de licenciés au monde, avec Teddy Riner en figure de proue."),
+Nm(4,1,"Combien de trous compte un parcours de golf standard ?",18,18,[16,20],'trous',"Le format vient du Old Course de St Andrews, en Écosse, au XVIIIe siècle."),
+Qm(4,1,"Dans quelle discipline Armand Duplantis bat-il régulièrement le record du monde ?",['Le saut à la perche','Le saut en hauteur','Le 400 m haies','Le lancer du javelot'],"Il améliore son propre record centimètre par centimètre, au-delà de 6,20 m."),
+Qm(4,2,"Combien de manches compte un match de baseball classique ?",['9','7','10','12'],"Chaque équipe passe à l'attaque une fois par manche ; en cas d'égalité, on en joue d'autres."),
+Nm(4,1,"Combien de quilles faut-il faire tomber d'un coup au bowling pour réussir un strike ?",10,10,[9,11],'quilles',"Une partie parfaite, douze strikes d'affilée, vaut 300 points.")
+],
+nature:[
+Qm(0,1,"Quel mammifère pond des œufs ?",["L'ornithorynque",'Le koala','Le paresseux','Le tatou'],"Avec les échidnés, ce sont les seuls mammifères ovipares : les monotrèmes."),
+Tx(0,2,"Comment appelle-t-on le petit du kangourou ?",['joey','un joey'],['kangourou','marsupial','kangourillon'],'Un joey',"À la naissance, il mesure à peine 2 cm et rampe jusqu'à la poche de sa mère."),
+Nm(0,2,"Combien d'heures par jour un koala dort-il environ ?",20,[18,22],[14,24],'h',"Les feuilles d'eucalyptus, pauvres en énergie et toxiques, demandent une longue digestion."),
+Qm(0,2,"De quelle couleur est la peau d'un ours polaire, sous sa fourrure ?",['Noire','Blanche','Rose','Grise'],"Ses poils sont transparents et creux : ils paraissent blancs en diffusant la lumière."),
+Qm(0,3,"Quel est le seul primate, en dehors de l'humain, vivant à l'état sauvage en Europe ?",['Le magot (macaque de Barbarie)','Le chimpanzé','Le gibbon','Le lémur'],"Une colonie vit sur le rocher de Gibraltar."),
+Tx(0,3,"Quel animal se tient la main avec ses congénères en dormant pour ne pas dériver ?",['loutre de mer','loutre','loutres de mer'],['phoque','castor','otarie','dauphin'],'La loutre de mer',"Elles s'enroulent aussi dans les algues pour rester ancrées."),
+Nm(0,3,"Combien de « doigts » compte chaque patte avant du panda géant, en comptant son faux pouce ?",6,6,[5,7],'',"Un os du poignet allongé lui sert de pouce pour tenir le bambou."),
+Qm(0,1,"Quel est le plus grand félin du monde ?",['Le tigre','Le lion','Le jaguar','Le léopard'],"Le tigre de Sibérie peut dépasser 300 kg."),
+Qm(0,2,"Combien de temps dure la gestation d'une souris, environ ?",['3 semaines','3 mois','6 semaines','10 jours'],"Environ 19 à 21 jours, et une femelle peut avoir plusieurs portées par an."),
+Tx(0,2,"Comment s'appelle le cri du cerf ?",['brame','bramer','le brame'],['barrit','rugissement','hennissement','meuglement'],'Le brame',"On l'entend surtout en automne, pendant la saison des amours. Le barrit, c'est l'éléphant."),
+Qm(1,1,"Quel est le plus grand oiseau du monde ?",["L'autruche",'Le condor',"L'albatros","L'émeu"],"Jusqu'à 2,7 m et 150 kg, mais incapable de voler."),
+Tx(1,2,"Quel oiseau est capable de voler en arrière ?",['colibri','oiseau mouche'],['martinet','hirondelle'],'Le colibri',"Ses ailes peuvent battre jusqu'à 80 fois par seconde."),
+Nm(1,3,"Quelle envergure peut atteindre un albatros hurleur, en mètres ?",3.5,[3.2,3.8],[2.5,4.5],'m',"La plus grande envergure du monde vivant : il plane des heures sans battre des ailes."),
+Qm(1,1,"Quel oiseau est l'emblème de la Nouvelle-Zélande ?",['Le kiwi','Le kakapo',"L'émeu",'Le dodo'],"Les Néo-Zélandais eux-mêmes sont surnommés « Kiwis »."),
+Qm(1,1,"Quel oiseau pond ses œufs dans le nid d'autres espèces ?",['Le coucou','La pie','Le corbeau','Le moineau'],"Le poussin coucou éjecte souvent les autres œufs du nid."),
+Tx(1,3,"Comment s'appelle l'oiseau de l'île Maurice disparu au XVIIe siècle, symbole de l'extinction ?",['dodo','dronte','dronte de maurice'],['kiwi','moa','pingouin'],'Le dodo',"Découvert vers 1598, il a disparu moins d'un siècle plus tard."),
+Qm(1,2,"Quelle est la plus grande espèce de manchot ?",['Le manchot empereur','Le manchot royal','Le manchot Adélie','Le gorfou'],"Jusqu'à 1,20 m ; c'est le mâle qui couve l'œuf sur ses pattes pendant l'hiver antarctique."),
+Nm(1,3,"À quelle vitesse peut voler un martinet noir en vol horizontal, en km/h, environ ?",110,[100,125],[70,160],'km/h',"Il peut aussi rester en l'air dix mois d'affilée, sans jamais se poser."),
+Qm(1,1,"Quel oiseau est réputé pour imiter la voix humaine ?",['Le perroquet gris du Gabon','Le pigeon','Le héron','La mouette'],"Le célèbre perroquet Alex connaissait une centaine de mots."),
+Qm(1,2,"Pourquoi les flamants roses sont-ils roses ?",['À cause de leur alimentation','À cause du soleil','Par leurs gènes uniquement','À cause du sel'],"Les crevettes et les algues qu'ils mangent contiennent des pigments, les caroténoïdes."),
+Qm(2,1,"Quel est le plus gros poisson du monde ?",['Le requin-baleine','Le grand requin blanc','La raie manta','Le thon rouge'],"Il peut approcher les 20 m, mais il se nourrit de plancton."),
+Nm(2,1,"Combien de bras possède une étoile de mer commune ?",5,5,[4,6],'bras',"Certaines espèces en ont plus d'une vingtaine, et un bras perdu repousse."),
+Qm(2,3,"Quel animal marin peut rajeunir et serait immortel en théorie ?",['La méduse Turritopsis','La pieuvre','Le homard',"L'oursin"],"Stressée, Turritopsis dohrnii peut revenir à son stade de polype."),
+Nm(2,3,"Combien de temps un cachalot peut-il rester en plongée, en minutes, environ ?",90,[60,120],[30,150],'min',"Il descend à plus de 1 000 m pour chasser le calmar géant."),
+Qm(2,1,"Quel est le plus grand récif corallien du monde ?",['La Grande Barrière de corail','Le récif du Belize','Le récif de Nouvelle-Calédonie','Le récif de la mer Rouge'],"Plus de 2 300 km au large de l'Australie, visible depuis l'espace."),
+Tx(2,3,"Quel mammifère marin est surnommé la « licorne des mers » ?",['narval'],['beluga','dugong','espadon'],'Le narval',"Sa « corne » est une dent qui peut dépasser 2,5 m."),
+Qm(2,3,"Quel poisson peut « marcher » hors de l'eau et respirer de l'air ?",['Le périophtalme','Le poisson-clown','Le mérou','Le saumon'],"Il vit dans les mangroves et se déplace sur la vase à l'aide de ses nageoires."),
+Qm(2,1,"Chez quel animal marin est-ce le mâle qui porte les œufs jusqu'à l'éclosion ?",["L'hippocampe",'Le poisson-clown','La raie','Le saumon'],"La femelle dépose ses œufs dans la poche ventrale du mâle."),
+Nm(2,3,"À quelle profondeur la lumière du soleil disparaît-elle complètement dans l'océan, en mètres, environ ?",1000,[800,1200],[500,2000],'m',"Au-delà commence la zone aphotique, où certaines espèces produisent leur propre lumière."),
+Qm(2,1,"Quel requin est responsable du plus grand nombre d'attaques recensées contre l'humain ?",['Le grand requin blanc','Le requin-marteau','Le requin-baleine','Le requin pèlerin'],"Les attaques restent très rares : moins d'une dizaine de morts par an dans le monde."),
+Qm(3,1,"Combien de pattes a une araignée ?",['8','6','10','12'],"Ce n'est pas un insecte mais un arachnide, comme le scorpion."),
+Tx(3,2,"Comment s'appelle la transformation de la chenille en papillon ?",['metamorphose'],['mue','chrysalide','mitose','nymphose'],'La métamorphose',"Dans la chrysalide, le corps de la chenille se liquéfie en partie avant de devenir papillon."),
+Nm(3,2,"Combien de fois son propre poids une fourmi peut-elle porter, environ ?",50,[20,60],[5,100],'fois',"Sa petite taille rend ses muscles proportionnellement très puissants."),
+Qm(3,2,"Pourquoi seules les femelles moustiques piquent-elles ?",['Le sang leur sert à produire leurs œufs','Pour se nourrir chaque jour','Pour marquer leur territoire','Pour se défendre'],"Les mâles se nourrissent seulement de nectar."),
+Qm(3,1,"Quel animal tue le plus d'humains chaque année ?",['Le moustique','Le serpent','Le requin','Le crocodile'],"Par les maladies qu'il transmet, comme le paludisme : plusieurs centaines de milliers de morts par an."),
+Tx(3,3,"Quel animal microscopique peut survivre au vide spatial et à des températures extrêmes ?",['tardigrade','ourson d eau'],['amibe','bacterie','acarien'],'Le tardigrade',"Surnommé « ourson d'eau », il se met en cryptobiose en se déshydratant."),
+Nm(3,1,"Combien de pattes possède un insecte ?",6,6,[5,7],'pattes',"Et trois parties au corps : la tête, le thorax et l'abdomen."),
+Qm(3,2,"Quel insecte indique aux autres la position des fleurs en dansant ?",["L'abeille",'La fourmi','Le papillon','La guêpe'],"Sa « danse frétillante » indique la direction et la distance de la nourriture."),
+Qm(3,3,"Combien de temps vit une abeille ouvrière en été, environ ?",['Environ 6 semaines','Environ 1 an','Environ 3 jours','Environ 5 ans'],"Celles nées à l'automne vivent plusieurs mois pour passer l'hiver ; la reine peut vivre plusieurs années."),
+Tx(3,2,"Quel insecte produit de la lumière la nuit ?",['luciole','ver luisant','lampyre','lucioles'],['papillon de nuit','phalene'],'La luciole (ver luisant)',"Cette lumière vient d'une réaction chimique, la bioluminescence, qui ne chauffe presque pas."),
+Qm(4,1,"Quel animal peut tourner la tête à près de 270 degrés ?",['La chouette','Le chat','Le caméléon','Le lézard'],"Des vaisseaux sanguins adaptés évitent de couper la circulation vers le cerveau."),
+Nm(4,3,"En quelle année serait née Jonathan, la tortue géante de Sainte-Hélène, plus vieil animal terrestre connu ?",1832,1832,[1800,1860],'',"Une tortue géante des Seychelles arrivée sur l'île en 1882, déjà adulte.",{yr:1,f:[1825,1840]}),
+Qm(4,2,"Quelle partie du corps est unique à chaque chien, comme nos empreintes digitales ?",['La truffe','Les coussinets','Les oreilles','La langue'],"Les motifs de la truffe permettent d'identifier un chien."),
+Tx(4,3,"Quelle méduse australienne est considérée comme l'animal le plus venimeux du monde ?",['guepe de mer','cubomeduse','chironex','box jellyfish','meduse boite'],['meduse','physalie','galere portugaise'],'La guêpe de mer (Chironex fleckeri)',"Une cuboméduse dont le venin peut tuer un humain en quelques minutes."),
+Qm(4,3,"Combien de temps un paresseux met-il à digérer un repas ?",['Plusieurs semaines','Quelques heures','Une journée','Une heure'],"Jusqu'à un mois : il ne descend de son arbre qu'environ une fois par semaine pour faire ses besoins."),
+Nm(4,3,"Combien de dents un escargot de jardin peut-il avoir, environ ?",14000,[10000,25000],[1000,50000],'dents',"De minuscules dents alignées sur une langue râpeuse, la radula."),
+Qm(4,1,"Quel animal peut dormir debout ?",['Le cheval','Le chat','Le lapin','Le cochon'],"Un mécanisme de blocage des pattes lui permet de somnoler debout ; pour le sommeil profond, il se couche."),
+Qm(4,3,"Quel animal possède les plus grands yeux du règne animal ?",['Le calmar géant','La baleine bleue',"L'éléphant","L'autruche"],"Jusqu'à 27 cm de diamètre, la taille d'un ballon de foot, pour capter la moindre lueur dans les profondeurs."),
+Tx(4,2,"De quelle couleur est la langue d'une girafe ?",['bleu','bleue','violet','violette','noire','noir','bleu noir','violacee','bleu fonce'],['rose','rouge'],'Bleu-violet foncé',"Cette couleur sombre la protégerait des coups de soleil, car elle passe des heures à brouter."),
+Nm(4,3,"Combien de litres d'eau un chameau assoiffé peut-il boire d'un coup, environ ?",120,[100,200],[50,250],'L',"Plus de 100 litres en une dizaine de minutes ; sa bosse, elle, stocke de la graisse, pas de l'eau.")
+],
+vf:[
+VF(0,1,"La Grande Muraille de Chine est visible à l'œil nu depuis la Lune.",false,"Elle est bien trop étroite ; même depuis l'orbite basse, on la distingue à peine."),
+VF(0,1,"On n'utilise que 10 % de son cerveau.",false,"L'imagerie montre que toutes les zones servent, à des moments différents."),
+VF(0,2,"Le sang est bleu dans les veines tant qu'il n'a pas rencontré d'oxygène.",false,"Il est toujours rouge, plus foncé dans les veines : c'est la peau qui fait paraître les veines bleues."),
+VF(0,1,"La foudre ne frappe jamais deux fois au même endroit.",false,"L'Empire State Building est frappé une vingtaine de fois par an."),
+VF(0,1,"Au sens botanique, la tomate est un fruit.",true,"Comme l'avocat, l'aubergine ou le concombre : elle contient les graines de la plante."),
+VF(0,2,"Le sucre rend les enfants hyperactifs.",false,"Les études en double aveugle ne trouvent pas d'effet : ce sont surtout les attentes des parents."),
+VF(0,3,"L'eau d'un lavabo s'écoule dans un sens différent selon l'hémisphère.",false,"L'effet Coriolis est bien trop faible à cette échelle : c'est la forme du bac qui décide."),
+VF(0,2,"Napoléon était particulièrement petit pour son époque.",false,"Environ 1,69 m, dans la moyenne. La confusion vient du pouce français, plus long que le pouce anglais."),
+VF(0,2,"Les chauves-souris sont aveugles.",false,"Elles voient, et certaines très bien ; l'écholocation complète leur vue."),
+VF(0,2,"Il faut attendre deux heures après un repas avant de se baigner.",false,"Aucune étude ne relie digestion et noyade ; ce sont l'alcool et l'eau froide qu'il faut surveiller."),
+VF(1,1,"Les Vikings portaient des casques à cornes au combat.",false,"Aucun n'a été retrouvé ; l'image vient des costumes d'un opéra de Wagner, au XIXe siècle."),
+VF(1,1,"Walt Disney a été cryogénisé.",false,"Il a été incinéré en 1966 ; ses cendres reposent près de Los Angeles."),
+VF(1,2,"Une colonie d'alligators vit dans les égouts de New York.",false,"Quelques individus y ont été trouvés au fil des ans, mais aucune colonie n'a jamais existé."),
+VF(1,3,"Les fortune cookies, ces biscuits à message, viennent de Chine.",false,"Ils ont été popularisés aux États-Unis, sans doute d'après une recette japonaise ; on n'en trouve presque pas en Chine."),
+VF(1,2,"Marie-Antoinette a dit : « Qu'ils mangent de la brioche ».",false,"Rousseau rapporte la phrase dans ses « Confessions », écrites quand Marie-Antoinette était encore une enfant."),
+VF(1,2,"Le cri du canard ne fait pas d'écho.",false,"Il en fait comme n'importe quel son ; il est simplement difficile à entendre."),
+VF(1,2,"Albert Einstein était mauvais en mathématiques à l'école.",false,"Il excellait en maths ; à 16 ans, il a échoué en partie à un examen d'entrée à Zurich, mais pas en mathématiques."),
+VF(1,3,"En 1938, « La Guerre des mondes » d'Orson Welles à la radio a déclenché une panique massive aux États-Unis.",false,"La panique a été largement exagérée par la presse de l'époque ; peu d'auditeurs y ont cru."),
+VF(1,1,"Un chewing-gum avalé reste sept ans dans l'estomac.",false,"Il n'est pas digéré, mais il est évacué en quelques jours comme le reste."),
+VF(1,3,"Le Pentagone compte deux fois plus de toilettes que nécessaire, à cause de la ségrégation.",true,"Les lois de Virginie imposaient des toilettes séparées pour Noirs et Blancs ; Roosevelt a refusé qu'on affiche les panneaux."),
+VF(2,2,"Les ongles et les cheveux continuent de pousser après la mort.",false,"C'est la peau qui se rétracte en se déshydratant, ce qui donne cette impression."),
+VF(2,2,"Le cœur humain bat environ 100 000 fois par jour.",true,"Environ 70 battements par minute, soit plus de 2,5 milliards dans une vie."),
+VF(2,3,"L'être humain n'a que cinq sens.",false,"On compte aussi l'équilibre, la proprioception (la position du corps), la douleur, la température…"),
+VF(2,2,"On peut éternuer les yeux ouverts.",true,"C'est difficile car le réflexe ferme les paupières, mais c'est possible, et sans danger."),
+VF(2,2,"La langue a des zones : le sucré au bout, l'amer au fond…",false,"Toutes les saveurs sont perçues partout ; cette carte vient d'une mauvaise lecture d'une étude allemande de 1901."),
+VF(2,3,"L'acide de l'estomac est assez fort pour attaquer certains métaux.",true,"L'acide chlorhydrique y descend à un pH de 1 à 2 ; une couche de mucus protège la paroi."),
+VF(2,3,"Le masséter, muscle de la mâchoire, est souvent cité comme le muscle le plus puissant du corps par rapport à sa taille.",true,"Il permet une force de morsure de plusieurs dizaines de kilos sur les molaires."),
+VF(2,2,"Se faire craquer les doigts donne de l'arthrose.",false,"Le bruit vient de bulles de gaz dans l'articulation ; un médecin l'a fait d'une seule main pendant 60 ans, sans différence."),
+VF(2,2,"On perd la majeure partie de sa chaleur par la tête.",false,"La tête perd sa chaleur comme le reste du corps ; l'idée vient d'une étude militaire mal interprétée."),
+VF(2,2,"Le corps humain contient assez de fer pour fabriquer un petit clou.",true,"Environ 3 à 4 grammes, surtout dans l'hémoglobine du sang."),
+VF(3,1,"Les poissons rouges ont une mémoire de trois secondes.",false,"Ils retiennent des informations pendant des mois et peuvent apprendre des tâches."),
+VF(3,1,"L'autruche enfouit sa tête dans le sable quand elle a peur.",false,"Elle se couche et baisse la tête au ras du sol pour se cacher : de loin, la tête semble enterrée."),
+VF(3,3,"Sous ses poils, le zèbre a la peau noire.",true,"Les poils blancs poussent là où la pigmentation est bloquée."),
+VF(3,3,"Un escargot peut rester endormi pendant des années.",true,"En cas de sécheresse, certaines espèces s'enferment dans leur coquille et restent en dormance très longtemps."),
+VF(3,2,"Un éléphant adulte est incapable de sauter.",true,"Son poids et la forme de ses pattes l'en empêchent : il garde toujours un pied au sol."),
+VF(3,1,"La couleur rouge rend les taureaux furieux.",false,"Ils distinguent mal le rouge : c'est le mouvement de la cape qui les excite."),
+VF(3,2,"Les dauphins dorment avec une moitié du cerveau éveillée.",true,"Ce sommeil « unihémisphérique » leur permet de continuer à respirer et à surveiller."),
+VF(3,2,"Les lemmings se suicident en masse en se jetant des falaises.",false,"Le mythe vient d'un documentaire Disney de 1958, où les animaux étaient poussés hors champ."),
+VF(3,3,"Les pieuvres changent de couleur alors qu'elles ne voient pas les couleurs.",true,"Elles n'ont qu'un type de photorécepteur ; leur peau pourrait détecter elle-même la lumière."),
+VF(3,1,"Une coccinelle a autant de points que d'années.",false,"Le nombre de points dépend de l'espèce, pas de l'âge : la plus connue en a sept."),
+VF(4,2,"Cléopâtre a vécu plus près de la sortie de l'iPhone que de la construction de la pyramide de Khéops.",true,"Morte en 30 av. J.-C., environ 2 500 ans après la pyramide, et à peine plus de 2 000 ans avant l'iPhone (2007)."),
+VF(4,3,"L'université d'Oxford est plus ancienne que l'Empire aztèque.",true,"On y enseignait dès 1096 ; Tenochtitlan, la capitale aztèque, est fondée en 1325."),
+VF(4,2,"Les pyramides d'Égypte ont été construites par des esclaves.",false,"Les fouilles montrent des ouvriers payés et nourris, enterrés avec les honneurs près des pyramides."),
+VF(4,2,"La tour Eiffel devait être démontée au bout de vingt ans.",true,"Son utilité pour la radio et la télégraphie l'a sauvée."),
+VF(4,2,"Le premier vol des frères Wright, en 1903, a duré 12 secondes.",true,"Sur 37 mètres : moins que l'envergure d'un Boeing 747."),
+VF(4,3,"La guerre la plus courte de l'histoire a duré moins d'une heure.",true,"La guerre anglo-zanzibarite de 1896 a duré entre 38 et 45 minutes."),
+VF(4,3,"Sous la Restauration, le drapeau de la France était entièrement blanc.",true,"De 1815 à 1830, avec le retour des Bourbons ; le tricolore revient avec la révolution de Juillet."),
+VF(4,3,"Le Titanic a été le premier navire à lancer un SOS.",false,"Le signal existait déjà depuis quelques années ; le Titanic a d'abord émis CQD, l'ancien appel de détresse."),
+VF(4,2,"Des mammouths vivaient encore quand les pyramides de Gizeh ont été construites.",true,"Les derniers vivaient sur l'île Wrangel, en Sibérie, jusque vers 2000 av. J.-C."),
+VF(4,3,"On a proposé à Albert Einstein de devenir président d'Israël.",true,"En 1952 ; il a décliné, en se disant peu fait pour les fonctions officielles.")
+],
+y2k:[
+Qm(0,1,"Quelle émission de TF1 lancée en 2001 a révélé Jenifer, Nolwenn Leroy et Grégory Lemarchal ?",['Star Academy','Popstars','Nouvelle Star','Loft Story'],"Jenifer gagne la première saison en 2002, Grégory Lemarchal la quatrième en 2004."),
+Tx(0,1,"Comment s'appelle l'éponge jaune qui vit dans un ananas sous la mer ?",['bob l eponge','bob','spongebob','bob eponge'],['patrick','carlo'],"Bob l'éponge","Créé par Stephen Hillenburg, un ancien biologiste marin ; son meilleur ami Patrick est une étoile de mer."),
+Qm(0,2,"Quelle émission de M6, lancée en avril 2001, a été la première téléréalité française ?",['Loft Story','Koh-Lanta','Star Academy','Secret Story'],"Loana y devient une star ; Koh-Lanta arrive quelques mois plus tard sur TF1."),
+Nm(0,1,"Combien de Teletubbies y a-t-il ?",4,4,[3,5],'',"Tinky Winky, Dipsy, Laa-Laa et Po, apparus en 1997 sur la BBC."),
+Tx(0,3,"Dans « Malcolm », comment s'appelle le plus jeune des frères au début de la série ?",['dewey'],['reese','francis','jamie','malcolm'],'Dewey',"Jamie, le cinquième frère, naît à la fin de la saison 4."),
+Tx(0,2,"Dans « Les Razmoket », quel est le prénom du meneur de la bande, un bébé chauve qui ne lâche jamais son tournevis ?",['tommy','tommy pickles'],['chuckie','angelica','phil','lil'],'Tommy',"Chuckie, son meilleur ami, est le rouquin peureux à lunettes."),
+Qm(0,2,"Quelle série animée française suit des collégiens qui combattent XANA dans un monde virtuel ?",['Code Lyoko','Totally Spies','Wakfu','Oggy et les Cafards'],"Diffusée à partir de 2003 sur France 3 et Canal J."),
+Tx(0,2,"Dans « Kaamelott », quel acteur incarne le roi Arthur ?",['alexandre astier','astier'],['franck pitiot','lionnel astier'],'Alexandre Astier',"Il a aussi écrit, réalisé et composé la musique de la série, lancée sur M6 en 2005."),
+Qm(0,1,"Quelle actrice joue le double rôle de « Hannah Montana » ?",['Miley Cyrus','Selena Gomez','Demi Lovato','Hilary Duff'],"Dans la série Disney Channel (2006-2011), son père est joué par son vrai père, Billy Ray Cyrus."),
+Nm(0,3,"En quelle année la TNT a-t-elle été lancée en France ?",2005,2005,[2003,2007],'',"Le 31 mars 2005, avec notamment l'arrivée de W9, NRJ 12 et Direct 8.",Y),
+Qm(1,1,"Quelle chanteuse a sorti « Toxic » en 2004 ?",['Britney Spears','Christina Aguilera','Beyoncé','Avril Lavigne'],"Le titre lui a valu son premier Grammy, en 2005."),
+Tx(1,2,"Quel groupe de Los Angeles a chanté « In the End » ?",['linkin park'],['green day','blink 182','evanescence','limp bizkit'],'Linkin Park',"Extrait de « Hybrid Theory » (2000), l'un des premiers albums les plus vendus du siècle."),
+Nm(1,2,"En quelle année est sorti « Dragostea Din Tei », le tube « Numa Numa » d'O-Zone ?",2003,[2003,2004],[2001,2006],'',"Sorti en 2003, le titre du groupe moldave cartonne dans toute l'Europe en 2004.",Y),
+Qm(1,1,"Quel DJ français a produit « When Love Takes Over » avec Kelly Rowland en 2009 ?",['David Guetta','Bob Sinclar','Martin Solveig','Joachim Garraud'],"Un remix du titre lui a valu un Grammy en 2010."),
+Qm(1,1,"Quel rappeur a chanté « Lose Yourself » en 2002 ?",['Eminem','50 Cent','Dr. Dre','Snoop Dogg'],"Tiré du film « 8 Mile » : le premier titre hip-hop à remporter l'Oscar de la meilleure chanson."),
+Tx(1,2,"Quelle chanteuse a sorti « Moi… Lolita » en 2000 ?",['alizee'],['mylene farmer','jenifer','lorie','nadiya'],'Alizée',"Écrite par Mylène Farmer et composée par Laurent Boutonnat."),
+Qm(1,2,"Quel groupe a chanté « Mr. Brightside » ?",['The Killers','The Strokes','Franz Ferdinand','Arctic Monkeys'],"Sorti en 2003-2004, il n'a presque jamais quitté les classements britanniques depuis."),
+Nm(1,2,"En quelle année est sorti « Crazy in Love » de Beyoncé et Jay-Z ?",2003,2003,[2001,2005],'',"Le premier single solo de Beyoncé après Destiny's Child.",Y),
+Qm(1,1,"Qui a chanté « Umbrella » en 2007 ?",['Rihanna','Ciara','Nelly Furtado','Kelly Rowland'],"Avec Jay-Z ; le titre est resté dix semaines numéro un au Royaume-Uni."),
+Tx(1,3,"Quel groupe français a chanté « Le Chemin » en duo avec Sita, en 2003 ?",['kyo'],['superbus','indochine','luke','pleymo'],'Kyo',"Le titre a porté l'album du même nom vers les sommets."),
+Qm(2,1,"Quel animal virtuel japonais fallait-il nourrir sur un porte-clés ?",['Le Tamagotchi','Le Furby','Le Pou-Pou','Le Nintendog'],"Lancé par Bandai en 1996, il s'est vendu à des dizaines de millions d'exemplaires."),
+Tx(2,2,"Comment s'appelait la toupie de combat japonaise reine des cours de récré au début des années 2000 ?",['beyblade','beyblades'],['toupie','yoyo','bakugan'],'Beyblade',"Un dessin animé du même nom accompagnait le jouet."),
+Qm(2,2,"Quelle peluche parlante de 1998 semblait apprendre à parler au fil des jours ?",['Le Furby','Le Tamagotchi','Teddy Ruxpin','Zhu Zhu Pet'],"Elle ne faisait que débloquer des mots préprogrammés ; la NSA l'a même interdite dans ses locaux."),
+Nm(2,3,"Combien de petits cubes visibles compte un Rubik's Cube 3 × 3 ?",26,26,[20,30],'',"8 coins, 12 arêtes et 6 centres, pour plus de 43 milliards de milliards de combinaisons."),
+Qm(2,3,"Dans « Yu-Gi-Oh! », quel monstre est la carte fétiche de Seto Kaiba ?",['Le Dragon Blanc aux Yeux Bleus','Le Dragon Noir aux Yeux Rouges','Exodia','Le Magicien Sombre'],"Le Magicien Sombre est la carte de Yugi, et le Dragon Noir celle de Joey."),
+Tx(2,3,"Comment s'appelaient les boules qui s'ouvraient en monstres au contact d'une carte magnétique (2007) ?",['bakugan','bakugans'],['beyblade','pokemon','gormiti'],'Bakugan',"Le jouet et sa série animée sont nés d'une collaboration entre le Japon et le Canada."),
+Qm(2,1,"Avec quel jouet fait-on « le tour du monde » ou « promener le chien » ?",['Le yo-yo','Le diabolo','La toupie','Le bilboquet'],"Des figures de base du yo-yo, revenu à la mode à la fin des années 1990."),
+Nm(2,3,"Combien de joueurs au maximum prévoit la règle d'une partie de Uno classique ?",10,10,[8,12],'joueurs',"On distribue 7 cartes à chacun."),
+Qm(2,3,"Quelle entreprise a lancé les poupées Bratz en 2001 ?",['MGA Entertainment','Mattel','Hasbro','Lego'],"Elles ont tant fait d'ombre à Barbie que Mattel a attaqué MGA en justice."),
+Qm(2,3,"Comment s'appelaient les bracelets en silicone en forme d'animaux qu'on s'échangeait vers 2010 ?",['Les Silly Bandz','Les scoubidous','Les Loom bands','Les Pogs'],"Ils reprenaient leur forme d'animal ou d'objet une fois retirés du poignet."),
+Qm(3,1,"Quel jeu Nintendo de 2006 faisait faire du sport en agitant la manette ?",['Wii Sports','Mario Kart Wii','Just Dance','Kinect Sports'],"Vendu avec la Wii, il dépasse les 80 millions d'exemplaires."),
+Tx(3,1,"Comment s'appelle le hérisson bleu de Sega ?",['sonic','sonic the hedgehog'],['shadow','tails','knuckles'],'Sonic',"Créé en 1991 pour concurrencer Mario ; son ami renard à deux queues s'appelle Tails."),
+Nm(3,2,"En quelle année est sortie la Nintendo DS ?",2004,2004,[2002,2006],'',"Plus de 150 millions d'exemplaires : l'une des consoles les plus vendues de l'histoire.",Y),
+Qm(3,2,"Dans « Les Sims », quelle langue inventée parlent les personnages ?",['Le simlish','Le simois','Le simspeak','Le sabir'],"Une langue sans vrais mots, pour que le jeu n'ait pas à être doublé."),
+Qm(3,1,"Quel jeu de 2004 a popularisé les MMORPG dans le monde, avec la Horde et l'Alliance ?",['World of Warcraft','Dofus','Guild Wars','EverQuest'],"Développé par Blizzard, il a compté plus de 12 millions d'abonnés à son apogée."),
+Tx(3,3,"Quel jeu en ligne français, sorti en 2004, se jouait avec des classes comme Iop, Crâ ou Eniripsa ?",['dofus'],['wakfu','world of warcraft','ankama'],'Dofus',"Créé par le studio roubaisien Ankama."),
+Qm(3,2,"Quelle console portable de Nintendo est sortie en 2001 ?",['La Game Boy Advance','La Game Boy Color','La Nintendo DS','La Virtual Boy'],"Elle succède à la Game Boy Color et accueille notamment « Pokémon Rubis et Saphir »."),
+Nm(3,3,"Combien de millions d'exemplaires de PlayStation 2 se sont vendus, environ ?",160,[150,165],[120,190],'millions',"La console de salon la plus vendue de l'histoire.",{mm:1}),
+Qm(3,1,"Dans « Mario Kart », quel objet fonce droit sur le joueur en tête ?",['La carapace bleue','La carapace rouge','La banane',"L'étoile"],"La carapace à épines, apparue dans « Mario Kart 64 » en 1996, hantise des leaders."),
+Qm(3,2,"Quel jeu de tir de Valve, en version 1.6 à partir de 2003, a fait vibrer les cybercafés ?",['Counter-Strike','Quake','Unreal Tournament','Call of Duty'],"Né en 1999 comme un mod de Half-Life, il oppose terroristes et antiterroristes."),
+Qm(4,1,"Quel téléphone Nokia sorti en 2000 était réputé indestructible ?",['Le Nokia 3310','Le Nokia 6600','Le Nokia N95','Le Nokia 8210'],"Plus de 120 millions d'exemplaires, et le jeu Snake pour passer le temps."),
+Tx(4,2,"Quelle messagerie de Microsoft, avec ses « wizz », a été remplacée par Skype en 2013 ?",['msn','msn messenger','windows live messenger','messenger'],['skype','icq','aim','yahoo messenger'],'MSN Messenger',"Elle a compté plus de 300 millions d'utilisateurs."),
+Nm(4,1,"En quelle année est sorti le premier iPhone ?",2007,2007,[2005,2009],'',"Présenté par Steve Jobs en janvier 2007, sorti en juin aux États-Unis.",Y),
+Qm(4,1,"Quelle plateforme de blogs, reine des ados français vers 2005, était liée à une radio ?",['Skyblog','Myspace','Blogspot','Over-blog'],"La plateforme de Skyrock a hébergé des millions de blogs."),
+Nm(4,1,"En quelle année Facebook a-t-il été lancé ?",2004,2004,[2002,2006],'',"Par Mark Zuckerberg et ses camarades, d'abord réservé aux étudiants de Harvard.",Y),
+Tx(4,3,"Quel service de partage de musique a été fermé en 2001 après un procès de l'industrie du disque ?",['napster'],['kazaa','emule','limewire','megaupload'],'Napster',"Lancé en 1999 par Shawn Fanning, alors âgé de 18 ans."),
+Nm(4,2,"Combien de caractères pouvait contenir un SMS classique ?",160,160,[140,180],'caractères',"Les premiers tweets étaient limités à 140 caractères pour tenir dans un SMS avec le pseudo."),
+Qm(4,3,"Quelle est la toute première vidéo publiée sur YouTube, en 2005 ?",['Me at the zoo','Charlie bit my finger','Evolution of Dance','Gangnam Style'],"19 secondes devant les éléphants du zoo de San Diego, postées par le cofondateur Jawed Karim."),
+Nm(4,2,"Quelle était la capacité d'une disquette 3,5 pouces classique, en Mo ?",1.44,[1.4,1.5],[1,2],'Mo',"Pas même de quoi stocker une seule photo de smartphone d'aujourd'hui.",{pk:.001}),
+Qm(4,2,"Quel service télématique français, ancêtre d'internet, a été coupé en 2012 ?",['Le Minitel','Le Bi-Bop','Le Tatoo','Numéris'],"Lancé au début des années 1980, il a fonctionné plus de trente ans.")
+]});
+
 /* ---------- outils ---------- */
-const CC=['#e03a24','#2457f5','#0e8a43','#6b3df0','#c4306a'];
+const CC=['#e03a24','#2457f5','#0e8a43','#6b3df0','#c4306a','#00809c','#b36a00','#5b6070','#8a3ffc','#d14900','#127a7a','#a3247a'];
+const col=c=>CC[((+c||0)%CC.length+CC.length)%CC.length];
 const PC=['#2457f5','#e03a24','#0e8a43','#6b3df0','#c4306a','#00809c','#b36a00','#5b6070','#8a3ffc','#d14900','#127a7a','#a3247a'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -540,6 +819,7 @@ function parseNum(raw,q){let s=String(raw).toLowerCase().replace(/[−–—]/g,
  s=s.replace(',','.');const m=s.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/);if(!m)return null;
  let v=parseFloat(m[0]);const rest=s.slice(m.index+m[0].length);
  if(/^\s*k\b/.test(rest))v*=1e3;else if(/^\s*millions?/.test(rest))v*=1e6;else if(/^\s*milliards?/.test(rest))v*=1e9;
+ if(q.mm&&Math.abs(v)>=1e5)v/=1e6;
  return v}
 function gradeNum(raw,q){const v=parseNum(raw,q);if(v===null||!isFinite(v))return{p:0,why:'Pas un nombre'};
  const c=[[v,'']].concat((q.alt||[]).map(([f,l])=>[v*f,l]));
@@ -556,14 +836,14 @@ const good=q=>q.t==='qcm'?q.o[q.a]:q.t==='num'?(q.show||fnum(q.ans,q)+(q.u?' '+q
 /* Question venue de Claude ou de la base : on la vérifie champ par champ. */
 function fromAny(o,c){if(!o||typeof o!=='object')return null;const s=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):'';
  const q=s(o.q,320);if(!q)return null;const l=[1,2,3].includes(+o.l)?+o.l:2;const x=s(o.x,420);
- const cc=Number.isInteger(+o.c)&&+o.c>=0&&+o.c<5?+o.c:c;if(!(cc>=0&&cc<5))return null;
+ const cc=Number.isInteger(+o.c)&&+o.c>=0&&+o.c<64?+o.c:c;if(!(cc>=0&&cc<64))return null;
  const t={q:'qcm',qcm:'qcm',n:'num',num:'num',t:'txt',txt:'txt'}[o.t];
  const sub=s(o.sub,40);const W=r=>(sub&&(r.sub=sub),r);
- if(t==='qcm'){if(!Array.isArray(o.o)||o.o.length!==4)return null;const op=o.o.map(v=>s(String(v??''),140));if(op.some(v=>!v)||new Set(op).size<4)return null;const a=+o.a;if(!(Number.isInteger(a)&&a>=0&&a<4))return null;return W({c:cc,l,t,q,o:op,a,x})}
+ if(t==='qcm'){if(!Array.isArray(o.o)||o.o.length<2||o.o.length>4)return null;const op=o.o.map(v=>s(String(v??''),140));if(op.some(v=>!v)||new Set(op).size<op.length)return null;const a=+o.a;if(!(Number.isInteger(a)&&a>=0&&a<op.length))return null;return W({c:cc,l,t,q,o:op,a,x})}
  if(t==='num'){const ans=+o.ans;if(!isFinite(ans))return null;const pr=v=>Array.isArray(v)&&v.length===2&&v.every(z=>isFinite(+z))?v.map(Number):null;
   let f=pr(o.f)||[ans,ans];if(f[0]>ans||f[1]<ans)f=[ans,ans];let h=pr(o.h)||f;if(h[0]>f[0]||h[1]<f[1])h=f;const u=s(o.u,24);
   const r={c:cc,l,t,q,ans,f,h,u,x};if(o.yr||(Number.isInteger(ans)&&ans>=1000&&ans<=2100&&/ann[ée]e/i.test(q)))r.yr=1;
-  for(const k of['hm','ms'])if(o[k])r[k]=1;if(isFinite(+o.pk)&&+o.pk>0)r.pk=+o.pk;
+  for(const k of['hm','ms','mm'])if(o[k])r[k]=1;if(isFinite(+o.pk)&&+o.pk>0)r.pk=+o.pk;
   if(Array.isArray(o.alt))r.alt=o.alt.filter(a=>Array.isArray(a)&&isFinite(+a[0])&&+a[0]>0).slice(0,3).map(a=>[+a[0],s(String(a[1]??''),40)?' '+s(String(a[1]??''),40):'']);
   const sh=s(o.show,90);if(sh)r.show=sh;return W(r)}
  if(t==='txt'){const L=v=>(Array.isArray(v)?v:[]).map(z=>s(String(z??''),60)).filter(z=>norm(z)).slice(0,12);const acc=L(o.acc);if(!acc.length)return null;return W({c:cc,l,t,q,acc,rej:L(o.rej),show:s(o.show,90)||acc[0],x})}
@@ -578,15 +858,22 @@ const store={
  pq:()=>new Set(LS.get('qz-pq')||[]),
  addPq(k){const a=LS.get('qz-pq')||[];if(!a.includes(k)){a.push(k);LS.set('qz-pq',a.slice(-5000))}}};
 const qkey=q=>h32(norm(q.q)).toString(36);
-const MIX={id:'mix',name:'Mix de tous les thèmes',desc:'Des questions tirées au hasard dans tous les thèmes.',cats:THEMES.map(t=>t.name)};
+/* Thèmes perso créés dans ce navigateur (5 catégories, comme les autres). */
+const userThemes=()=>{const a=LS.get('qz-themes');return Array.isArray(a)?a.filter(t=>t&&typeof t.id==='string'&&typeof t.name==='string'&&Array.isArray(t.cats)&&t.cats.length===5):[]};
+const allThemes=()=>THEMES.concat(userThemes());
+const mixTheme=()=>({id:'mix',name:'Mix de tous les thèmes',desc:'Des questions tirées au hasard dans tous les thèmes.',cats:allThemes().map(t=>t.name)});
+const findTheme=id=>id==='mix'?mixTheme():allThemes().find(t=>t.id===id)||null;
+const isUser=id=>userThemes().some(t=>t.id===id);
+const tmeta=t=>({name:t.name,desc:t.desc||'',cats:t.cats.slice()});
 const dateFr=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
-function setsFor(tid){const out=[{id:'base-'+tid,name:'le set de base',qs:BASE[tid]}];const s=store.sets();
- for(const id in s){const v=s[id];if(v&&v.theme===tid&&Array.isArray(v.qs))out.push({id,name:String(v.name||'une série générée'),created:+v.created||0,qs:v.qs})}return out}
+function setsFor(tid){const out=BASE[tid]?[{id:'base-'+tid,name:'le set de base',qs:BASE[tid]}]:[],gen=[],s=store.sets();
+ for(const id in s){const v=s[id];if(v&&v.theme===tid&&Array.isArray(v.qs))gen.push({id,name:String(v.name||'une série générée'),created:+v.created||0,qs:v.qs})}
+ return out.concat(gen.sort((a,b)=>a.created-b.created))}
 const playedSet=id=>store.hist().some(h=>h.setId===id);
 function getSetQs(id){if(!id)return null;if(id.startsWith('base-'))return BASE[id.slice(5)]||null;const v=store.sets()[id];
  const qs=v&&Array.isArray(v.qs)?v.qs.map(o=>fromAny(o,-1)).filter(Boolean):null;return qs&&qs.length?qs:null}
 function buildMix(n){const pq=store.pq();
- const groups=THEMES.map((t,ti)=>{const all=[];for(const s of setsFor(t.id)){const qs=s.id.startsWith('base-')?s.qs:s.qs.map(o=>fromAny(o,-1)).filter(Boolean);qs.forEach(q=>all.push(Object.assign({},q,{c:ti,sub:t.cats[q.c]||''})))}
+ const groups=allThemes().map((t,ti)=>{const all=[];for(const s of setsFor(t.id)){const qs=s.id.startsWith('base-')?s.qs:s.qs.map(o=>fromAny(o,-1)).filter(Boolean);qs.forEach(q=>all.push(Object.assign({},q,{c:ti,sub:t.cats[q.c]||''})))}
   const seen=new Set(),uniq=all.filter(q=>{const k=qkey(q);if(seen.has(k))return false;seen.add(k);return true});
   return shuf(uniq.filter(q=>!pq.has(qkey(q)))).concat(shuf(uniq.filter(q=>pq.has(qkey(q)))))});
  const out=[];for(let i=0;out.length<n&&groups.some(g=>g.length);i++){const g=groups[i%groups.length];if(g.length)out.push(g.shift())}return shuf(out)}
@@ -597,12 +884,13 @@ let myName=String(LS.get('qz-name')||'').slice(0,16);
 let role=null,code=null,R=null,SET=null,setFor='',ANS={};
 let peer=null,HC=null,connecting=null,joinCode=null,everConn=false,retryTO=0,bTO=0,saveTO=0,advTO=0,qTO=0,nameTO=0,wake=null;
 const conns=new Map(),pending={},hostAns={};
-const ui={screen:'boot',bootMsg:'Chargement…',sel:null,draft:'',sent:'',roundSeen:'',tEnd:0,key:'',modal:null,lastShown:-1,pickSent:'',net:true,stopArm:0};
+const ui={screen:'boot',bootMsg:'Chargement…',resume:null,abort:false,endArm:0,sel:null,draft:'',sent:'',roundSeen:'',tEnd:0,key:'',modal:null,lastShown:-1,pickSent:'',net:true,stopArm:0};
 const PREV=shuf([...Array(50).keys()].map(i=>i%5));
 const HID=c=>'quizpotes-v1-'+String(c).toLowerCase();
 
-const theme=()=>!R||!R.theme?null:R.theme==='mix'?MIX:THEMES.find(t=>t.id===R.theme)||null;
+const theme=()=>!R||!R.theme?null:R.tmeta&&Array.isArray(R.tmeta.cats)?Object.assign({id:R.theme},R.tmeta):findTheme(R.theme);
 const curQi=()=>R&&R.phase==='q'&&R.cur!=null&&R.layout?R.layout[R.cur]:-1;
+const reviewQi=()=>R&&R.picks&&R.picks.length?R.layout[R.picks[Math.min(R.rv||0,R.picks.length-1)]]:-1;
 const inGame=pid=>!!(R&&Array.isArray(R.players)&&R.players.some(p=>p.pid===pid));
 const amPlayer=()=>inGame(PID);
 const pickerPid=()=>R&&R.players&&R.players.length?R.players[R.round%R.players.length].pid:null;
@@ -611,18 +899,20 @@ const pcol=pid=>{const i=R&&R.players?R.players.findIndex(x=>x.pid===pid):-1;ret
 const isOn=pid=>!!(R&&(R.on||[]).includes(pid));
 const answers=qi=>role==='host'?(hostAns[qi]||{}):(ANS[qi]||{});
 const sentKey=()=>R?R.gid+':'+R.round:'';
-const perm=qi=>shuf([0,1,2,3],rng(h32((R&&R.gid||'')+':'+qi)));
+const perm=qi=>{const n=SET&&SET[qi]&&SET[qi].o?SET[qi].o.length:4;return n===2?[0,1]:shuf([...Array(n).keys()],rng(h32((R&&R.gid||'')+':'+qi)))};
 function msg(t){const m=$('msg');if(m)m.textContent=t}
-const netMsg=t=>['network','server-error','socket-error','socket-closed','disconnected'].includes(t)?"Le serveur de connexion ne répond pas. Vérifie ta connexion Internet et réessaie.":t==='browser-incompatible'?'Ton navigateur ne gère pas les connexions directes : essaie Chrome, Firefox ou Safari à jour.':'Erreur de connexion ('+(t||'inconnue')+').';
+const netMsg=t=>t==='timeout'?"Le serveur de connexion met trop de temps à répondre. Réessaie dans un instant.":['network','server-error','socket-error','socket-closed','disconnected'].includes(t)?"Le serveur de connexion ne répond pas. Vérifie ta connexion Internet et réessaie.":t==='browser-incompatible'?'Ton navigateur ne gère pas les connexions directes : essaie Chrome, Firefox ou Safari à jour.':'Erreur de connexion ('+(t||'inconnue')+').';
 function keepAwake(){try{if(navigator.wakeLock&&!wake)navigator.wakeLock.request('screen').then(l=>{wake=l;l.addEventListener('release',()=>{wake=null})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ui.screen==='game')keepAwake()});
 
 /* ---------- module de connexion (PeerJS) ---------- */
-function loadPeer(){return new Promise(res=>{if(window.Peer)return res(true);const src=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];let i=0;
+function loadPeer(){return new Promise(res=>{if(window.Peer)return res(true);setTimeout(()=>res(!!window.Peer),15000);const src=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];let i=0;
  const next=()=>{if(window.Peer)return res(true);if(i>=src.length)return res(false);const s=document.createElement('script');s.src=src[i++];s.onload=()=>{if(window.Peer)res(true);else next()};s.onerror=()=>{s.remove();next()};document.head.appendChild(s)};next()})}
-function hostOpen(c){return new Promise((res,rej)=>{let done=false;const p=new Peer(HID(c),{debug:1});
- p.on('open',()=>{if(!done){done=true;res(p)}});
- p.on('error',e=>{const t=e&&e.type;if(!done){done=true;try{p.destroy()}catch(_){}rej(t||'error')}});
+/* Ouvre l'identifiant de la room. Sans réponse du serveur au bout de 8 s, on abandonne : c'est ce qui bloquait la récupération. */
+function hostOpen(c,ms=8000){return new Promise((res,rej)=>{let done=false;const p=new Peer(HID(c),{debug:1});
+ const to=setTimeout(()=>{if(!done){done=true;try{p.destroy()}catch(_){}rej('timeout')}},ms);
+ p.on('open',()=>{if(!done){done=true;clearTimeout(to);res(p)}});
+ p.on('error',e=>{const t=e&&e.type;if(!done){done=true;clearTimeout(to);try{p.destroy()}catch(_){}rej(t||'error')}});
  p.on('connection',onConn);
  p.on('disconnected',()=>{if(!p.destroyed&&peer===p)setTimeout(()=>{try{if(!p.destroyed)p.reconnect()}catch(_){}},1500)})})}
 
@@ -634,14 +924,18 @@ async function doCreate(){const nm=myName.trim();if(!nm){msg('Choisis un pseudo.
  peer=p;code=c;role='host';for(const k in hostAns)delete hostAns[k];SET=null;setFor='';
  R={code:c,host:PID,hostName:nm,hostPlays:true,created:Date.now(),phase:'lobby',theme:null,setId:null,setName:'',mystery:false,nq:20,lim:45,hide:false,lobby:[],on:[PID],players:[],layout:[],picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0,gid:''};
  enterGame()}
-async function resumeHost(st){ui.screen='boot';ui.bootMsg='Récupération de ta room '+st.code+'…';render();let p=null;
- for(let i=0;i<10&&!p;i++){try{p=await hostOpen(st.code)}catch(t){if(t!=='unavailable-id')break;await sleep(2000)}}
- if(!p)return false;peer=p;code=st.code;role='host';R=st.R;R.on=[PID];
- for(const k in hostAns)delete hostAns[k];Object.assign(hostAns,st.ans||{});
- SET=st.set&&Array.isArray(st.set.qs)?st.set.qs.map(o=>fromAny(o,-1)).filter(Boolean):getSetQs(R.setId);setFor=SET?R.setId:'';
- enterGame();if(R.phase==='q')armQ();return true}
+/* Reprise de la room après un rechargement : 4 essais au plus, annulable, et un état abîmé ne bloque plus l'écran. */
+async function resumeHost(st){ui.screen='boot';ui.resume=st.code;ui.abort=false;ui.bootMsg='Récupération de ta room '+st.code+'…';ui.key='';render();let p=null;
+ for(let i=0;i<4&&!p&&!ui.abort;i++){try{p=await hostOpen(st.code)}catch(t){if(t!=='unavailable-id'&&t!=='timeout')break;if(i<3&&!ui.abort)await sleep(2500)}}
+ ui.resume=null;if(ui.abort){try{p&&p.destroy()}catch(_){}return'abort'}if(!p)return false;
+ try{peer=p;code=st.code;role='host';R=st.R;R.on=[PID];if(R.phase==='review')R.phase='reveal';
+  for(const k in hostAns)delete hostAns[k];Object.assign(hostAns,st.ans||{});
+  SET=st.set&&Array.isArray(st.set.qs)?st.set.qs.map(o=>fromAny(o,-1)).filter(Boolean):getSetQs(R.setId);setFor=SET?R.setId:'';
+  if(R.phase!=='lobby'&&!SET)throw new Error('questions perdues');
+  enterGame();if(R.phase==='q')armQ();return true}
+ catch(e){console.error(e);try{p.destroy()}catch(_){}peer=null;role=null;code=null;R=null;SET=null;setFor='';return false}}
 function enterGame(){ui.screen='game';ui.key='';ui.lastShown=-1;LS.set('qz-last',{code,role});keepAwake();if(role==='host'){saveHost();onRoom()}else render()}
-function saveHost(){if(role==='host'&&R)LS.set('qz-host',{code,R,ans:hostAns,set:{id:setFor,qs:setFor&&!setFor.startsWith('base-')?SET:null}})}
+function saveHost(){if(role==='host'&&R)LS.set('qz-host',{code,at:Date.now(),R,ans:hostAns,set:{id:setFor,qs:setFor&&!setFor.startsWith('base-')?SET:null}})}
 addEventListener('pagehide',saveHost);
 function onConn(c){c.on('open',()=>{if(!conns.has(c))conns.set(c,{pid:null})});
  c.on('data',d=>{try{onPlayerMsg(c,d)}catch(e){console.error(e)}});
@@ -657,8 +951,8 @@ function onPlayerMsg(c,d){if(!d||typeof d!=='object'||role!=='host'||!R)return;l
  else if(d.t==='pick'&&R.phase==='pick'&&d.g===R.gid&&d.r===R.round&&pickerPid()===pid)applyPick(+d.pos);
  else if(d.t==='bye'){conns.delete(c);if(R.phase==='lobby')R.lobby=R.lobby.filter(p=>p.pid!==pid);updateOnline();commit();try{c.close()}catch(_){}}}
 function updateOnline(){R.on=[PID].concat([...new Set([...conns.values()].map(v=>v.pid).filter(Boolean))])}
-function pubR(){const r=clone(R);if(r.mystery&&r.phase==='lobby'){r.theme=null;r.setId=null;r.setName='Thème mystère'}return r}
-function pubAns(){const a=clone(hostAns);const qi=curQi();if(qi>=0&&a[qi])for(const k in a[qi])a[qi][k]='\u0001';return a}
+function pubR(){const r=clone(R);if(r.mystery&&r.phase==='lobby'){r.theme=null;r.setId=null;r.setName='Thème mystère';delete r.tmeta}return r}
+function pubAns(){const a=clone(hostAns);const qi=R.phase==='q'?curQi():-1;if(qi>=0&&a[qi])for(const k in a[qi])a[qi][k]='\u0001';return a}
 const stMsg=()=>({t:'st',R:pubR(),A:pubAns()});
 function bcast(){clearTimeout(bTO);bTO=setTimeout(()=>{const m=stMsg();for(const[c,v]of conns)if(v.pid&&c.open)try{c.send(m)}catch(e){}},30)}
 function sendSet(c){if(!SET||!R.setId||(R.mystery&&R.phase==='lobby'))return;try{c.send(R.setId.startsWith('base-')?{t:'set',id:R.setId}:{t:'set',id:R.setId,qs:SET})}catch(e){}}
@@ -666,31 +960,37 @@ function sendSetAll(){for(const[c,v]of conns)if(v.pid&&c.open)sendSet(c)}
 function commit(){if(role!=='host')return;saveHost();bcast();onRoom()}
 function lobbyPlayers(){const on=new Set(R.on||[]),out=[];if(R.hostPlays)out.push({pid:R.host,n:R.hostName||'Organisateur'});
  for(const p of R.lobby||[])if(on.has(p.pid)&&p.pid!==R.host)out.push(p);return out}
-function hostRecord(qi,pid,raw){if(qi!==curQi())return;const a=hostAns[qi]||(hostAns[qi]={});if(a[pid]===raw)return;a[pid]=raw;commit();checkAll()}
-function chooseSet(tid,id,name){R.theme=tid;R.mystery=false;R.setId=id;R.setName=name;SET=getSetQs(id);setFor=SET?id:'';ui.modal=null;renderModal();sendSetAll();commit()}
-function chooseMystery(){const t=THEMES[Math.floor(Math.random()*THEMES.length)],all=setsFor(t.id),fresh=all.filter(s=>!playedSet(s.id)),pool=fresh.length?fresh:all,s=pool[Math.floor(Math.random()*pool.length)];
- R.theme=t.id;R.setId=s.id;R.setName=s.name;R.mystery=true;SET=getSetQs(s.id);setFor=s.id;commit()}
-function chooseMix(){SET=buildMix(R.nq);R.theme='mix';R.mystery=false;R.setId='mix-'+rid(5).toLowerCase();R.setName=SET.length+' questions tirées de tous les thèmes';setFor=R.setId;sendSetAll();commit()}
+function hostRecord(qi,pid,raw){if(R.phase!=='q'||qi!==curQi())return;const a=hostAns[qi]||(hostAns[qi]={});if(a[pid]===raw)return;a[pid]=raw;commit();checkAll()}
+function chooseSet(tid,id,name){const t=findTheme(tid);if(!t)return;R.theme=tid;R.tmeta=tmeta(t);R.mystery=false;R.setId=id;R.setName=name;SET=getSetQs(id);setFor=SET?id:'';ui.modal=null;renderModal();sendSetAll();commit()}
+function chooseMystery(){const ts=allThemes().filter(t=>setsFor(t.id).length),t=ts[Math.floor(Math.random()*ts.length)],all=setsFor(t.id),fresh=all.filter(s=>!playedSet(s.id)),pool=fresh.length?fresh:all,s=pool[Math.floor(Math.random()*pool.length)];
+ R.theme=t.id;R.tmeta=tmeta(t);R.setId=s.id;R.setName=s.name;R.mystery=true;SET=getSetQs(s.id);setFor=s.id;commit()}
+function chooseMix(){SET=buildMix(R.nq);R.theme='mix';R.tmeta=tmeta(mixTheme());R.mystery=false;R.setId='mix-'+rid(5).toLowerCase();R.setName=SET.length+' questions tirées de tous les thèmes';setFor=R.setId;sendSetAll();commit()}
 function startGame(){if(!R.theme||!SET){msg("Choisis d'abord un thème.");return}
  if(R.theme==='mix'&&SET.length!==R.nq)chooseMix();const lp=lobbyPlayers();if(!lp.length){msg('Il faut au moins un joueur.');return}
- Object.assign(R,{players:lp.map(p=>({pid:p.pid,n:p.n})),layout:shuf([...Array(SET.length).keys()]),picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0,nq:Math.min(R.nq,SET.length),phase:'pick',started:Date.now(),gid:rid(6).toLowerCase()});
+ Object.assign(R,{players:lp.map(p=>({pid:p.pid,n:p.n})),layout:shuf([...Array(SET.length).keys()]),picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0,ended:false,nq:Math.min(R.nq,SET.length),phase:'pick',started:Date.now(),gid:rid(6).toLowerCase()});
  for(const k in hostAns)delete hostAns[k];ui.lastShown=-1;
  store.addHist({theme:R.theme,setId:R.setId,setName:R.setName,at:Date.now()});sendSetAll();commit()}
 function applyPick(pos){if(R.phase!=='pick'||!(pos>=0&&pos<R.layout.length)||R.picks.includes(pos))return;R.picks.push(pos);R.cur=pos;R.phase='q';
  const q=SET[R.layout[pos]];if(q)store.addPq(qkey(q));commit();armQ()}
 function armQ(){clearTimeout(qTO);clearTimeout(advTO);if(R.lim)qTO=setTimeout(advance,R.lim*1000+2500);checkAll()}
 function checkAll(){if(role!=='host'||R.phase!=='q')return;const a=hostAns[curQi()]||{};if(R.players.every(p=>p.pid in a)){clearTimeout(advTO);advTO=setTimeout(advance,1600)}}
-function advance(){if(role!=='host'||R.phase!=='q')return;clearTimeout(qTO);clearTimeout(advTO);
- if(R.round+1<R.nq&&R.picks.length<R.layout.length){R.round++;R.phase='pick';R.cur=null}else{R.phase='review';R.rv=0}commit()}
-const reviewQi=()=>R.layout[R.picks[R.rv]];
+/* Fin du temps (ou tout le monde a répondu) : on révèle les réponses et les points de cette question. */
+function advance(){if(role!=='host'||R.phase!=='q')return;clearTimeout(qTO);clearTimeout(advTO);R.phase='reveal';R.rv=R.picks.length-1;commit()}
+const moreQ=()=>!R.ended&&R.round+1<R.nq&&R.picks.length<R.layout.length;
+function nextQ(){if(R.phase!=='reveal')return;if(moreQ()){R.round++;R.phase='pick';R.cur=null}else R.phase='adjust';commit()}
+/* L'organisateur arrête la partie : la question en cours ne compte pas, et on passe aux bonus et malus puis au classement. */
+function endGame(){if(role!=='host'||!R||!['pick','q','reveal'].includes(R.phase))return;clearTimeout(qTO);clearTimeout(advTO);
+ if(R.phase==='q'){const pos=R.picks.pop(),qi=R.layout[pos];delete hostAns[qi];R.ov=Object.fromEntries(Object.entries(R.ov||{}).filter(([k])=>!k.startsWith(qi+'|')));R.cur=null}
+ if(!R.picks.length){Object.assign(R,{phase:'lobby',players:[],layout:[],picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0,ended:false});for(const k in hostAns)delete hostAns[k];commit();return}
+ R.ended=true;R.rv=R.picks.length-1;R.phase='adjust';commit()}
 function cycleV(pid){const qi=reviewQi(),r=(results().q[qi]||[]).find(x=>x.pid===pid);if(!r)return;const nv=r.v===0?.5:r.v===.5?1:0;
  const k=qi+'|'+pid,o=Object.assign({},R.ov[k]);if(nv===r.g.p)delete o.v;else o.v=nv;setOv(k,o)}
 function delta(pid,s){const qi=reviewQi(),k=qi+'|'+pid,o=Object.assign({},R.ov[k]);o.d=(+o.d||0)+s;if(!o.d)delete o.d;setOv(k,o)}
 function setOv(k,o){R.ov=Object.assign({},R.ov);if(Object.keys(o).length)R.ov[k]=o;else delete R.ov[k];commit()}
-function rvGo(s){if(s<0&&R.rv>0)R.rv--;else if(s>0){if(R.rv<R.picks.length-1)R.rv++;else R.phase='adjust'}commit()}
+function rvGo(s){if(R.phase!=='reveal')return;if(s<0){if(R.rv>0)R.rv--;else return}else{if(R.rv<R.picks.length-1)R.rv++;else{nextQ();return}}commit()}
 function fin(pid,s){R.fin=Object.assign({},R.fin);R.fin[pid]=(+R.fin[pid]||0)+s;if(!R.fin[pid])delete R.fin[pid];commit()}
 function reveal(){if(R.phase==='adjust'){R.phase='podium';R.shown=0}else if(R.shown<R.players.length)R.shown++;commit()}
-function again(){Object.assign(R,{phase:'lobby',theme:null,setId:null,setName:'',mystery:false,players:[],layout:[],picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0});
+function again(){Object.assign(R,{phase:'lobby',theme:null,tmeta:null,setId:null,setName:'',mystery:false,players:[],layout:[],picks:[],round:0,cur:null,rv:0,ov:{},fin:{},shown:0,ended:false});
  R.lobby=R.lobby.filter(p=>isOn(p.pid));SET=null;setFor='';commit()}
 function closeRoom(){R.phase='closed';clearTimeout(bTO);const m=stMsg();for(const c of conns.keys())try{c.send(m)}catch(e){}LS.set('qz-host',null);setTimeout(leave,600)}
 
@@ -744,74 +1044,77 @@ function submit(skip,auto){if(!R||R.phase!=='q'||!amPlayer()||ui.sent===sentKey(
  ui.sent=sentKey();if(role==='host')hostRecord(qi,PID,raw);else sendHost('ans',{t:'ans',g:R.gid,r:R.round,qi,a:raw});render()}
 
 /* ---------- scores ---------- */
-function results(){const out={tot:{},cat:{},q:{}};if(!R||!SET)return out;const ps=R.players||[];
- ps.forEach(p=>{out.tot[p.pid]=0;out.cat[p.pid]=[0,0,0,0,0]});
+const ncat=()=>{const t=theme();return t&&t.cats?t.cats.length:5};
+function results(){const out={tot:{},cat:{},q:{}};if(!R||!SET)return out;const ps=R.players||[],nc=ncat();
+ ps.forEach(p=>{out.tot[p.pid]=0;out.cat[p.pid]=Array(nc).fill(0)});
  for(const pos of R.picks||[]){const qi=R.layout[pos],q=SET[qi];if(!q)continue;if(R.phase==='q'&&qi===curQi())continue;const an=answers(qi);
   const rows=ps.map(p=>{const raw=Object.prototype.hasOwnProperty.call(an,p.pid)?an[p.pid]:null;const g=grade(q,raw);const o=(R.ov||{})[qi+'|'+p.pid]||{};
    const v=[0,.5,1].includes(o.v)?o.v:g.p;return{pid:p.pid,n:p.n,raw,g,v,man:o.v!=null&&o.v!==g.p,d:+o.d||0}});
   const ok=rows.filter(r=>r.v===1).length;
   rows.forEach(r=>{r.solo=ps.length>1&&ok===1&&r.v===1?1:0;r.pile=r.v===1&&r.g.pile?1:0;r.hard=r.v===1&&q.l===3?1:0;r.total=r.v+r.solo+r.pile+r.hard+r.d;
-   out.tot[r.pid]+=r.total;if(r.v===1)out.cat[r.pid][q.c]++});
+   out.tot[r.pid]+=r.total;if(r.v===1&&q.c<nc)out.cat[r.pid][q.c]++});
   out.q[qi]=rows}
  ps.forEach(p=>{out.tot[p.pid]+=+((R.fin||{})[p.pid])||0});return out}
-function ranking(res){const r=(R.players||[]).map(p=>({pid:p.pid,n:p.n,t:res.tot[p.pid]||0,cat:res.cat[p.pid]||[0,0,0,0,0]})).sort((a,b)=>b.t-a.t);
+function ranking(res){const r=(R.players||[]).map(p=>({pid:p.pid,n:p.n,t:res.tot[p.pid]||0,cat:res.cat[p.pid]||Array(ncat()).fill(0)})).sort((a,b)=>b.t-a.t);
  r.forEach((x,k)=>{x.pos=k&&x.t===r[k-1].t?r[k-1].pos:k+1});return r}
 const ord=n=>n===1?'1re':n+'e';
 
 /* ---------- affichage ---------- */
 const chip=p=>{let st='';if(R.phase==='q')st=p.pid in answers(curQi())?' <b class="ok" aria-label="a répondu">✓</b>':'';if(R.phase==='pick'&&pickerPid()===p.pid)st=' <b>choisit</b>';
  return`<span class="chip${p.pid===PID?' me':''}${isOn(p.pid)?'':' off'}" title="${isOn(p.pid)?'':'Hors ligne'}"><i class="dot" style="--p:${pcol(p.pid)}"></i>${esc(p.n)}${st}</span>`};
-const legend=th=>th?`<div class="legend">${th.cats.map((c,i)=>`<span><i style="background:${CC[i]}"></i>${esc(c)}</span>`).join('')}</div>`:'';
+const legend=th=>th?`<div class="legend">${th.cats.map((c,i)=>`<span><i style="background:${col(i)}"></i>${esc(c)}</span>`).join('')}</div>`:'';
 function grid(kind){const lay=R.layout&&R.layout.length?R.layout:SET.map((_,i)=>i);const can=kind==='pick'&&(pickerPid()===PID||role==='host');
  return`<div class="table ${kind}">${lay.map((qi,p)=>{const q=SET[qi];if(!q)return'';const done=(R.picks||[]).includes(p);const hid=R.hide&&!done;
   const cls=`el${done?' done':''}${hid?' hid':''}`,inner=`<span class="n">${p+1}</span><span class="s">${done?'✓':'?'}</span>`;
-  return can&&!done?`<button class="${cls}" data-act="pick" data-pos="${p}" style="--c:${CC[q.c]}" aria-label="Carte ${p+1}">${inner}</button>`:`<div class="${cls}" style="--c:${CC[q.c]}">${inner}</div>`}).join('')}</div>`}
+  return can&&!done?`<button class="${cls}" data-act="pick" data-pos="${p}" style="--c:${col(q.c)}" aria-label="Carte ${p+1}">${inner}</button>`:`<div class="${cls}" style="--c:${col(q.c)}">${inner}</div>`}).join('')}</div>`}
 const blank=n=>`<div class="table mini" aria-hidden="true">${[...Array(n)].map((_,p)=>`<div class="el hid"><span class="n">${p+1}</span><span class="s">?</span></div>`).join('')}</div>`;
 const setH=(el,h)=>{if(el.__h!==h){el.__h=h;el.innerHTML=h}};
 function hdr(){const sub=$('sub'),board=$('board'),deck=$('deck'),net=$('net');
  net.hidden=!(ui.screen==='game'&&role==='player'&&!ui.net);
  if(ui.screen!=='game'||!R){sub.textContent=ui.screen==='boot'?ui.bootMsg:'Crée une room ou rejoins tes potes';setH(board,'');
-  setH(deck,ui.screen==='home'?`<div class="table mini" aria-hidden="true">${PREV.map((c,p)=>`<div class="el" style="--c:${CC[c]}"><span class="n">${p+1}</span><span class="s">?</span></div>`).join('')}</div>`:'');return}
+  setH(deck,ui.screen==='home'?`<div class="table mini" aria-hidden="true">${PREV.map((c,p)=>`<div class="el" style="--c:${col(c)}"><span class="n">${p+1}</span><span class="s">?</span></div>`).join('')}</div>`:'');return}
  const ph=R.phase,th=theme(),mys=R.mystery&&ph==='lobby';
- sub.textContent=ph==='lobby'?(mys||(role!=='host'&&R.setName==='Thème mystère')?'Thème mystère, révélé au lancement':th?`${th.name}, ${R.setName}`:"Salle d'attente"):ph==='pick'||ph==='q'?`Question ${R.round+1} sur ${R.nq}${th?', '+th.name:''}`:ph==='review'?`Correction, question ${R.rv+1} sur ${R.picks.length}`:ph==='adjust'?'Bonus et malus':ph==='podium'?'Classement':'Room fermée';
+ sub.textContent=ph==='lobby'?(mys||(role!=='host'&&R.setName==='Thème mystère')?'Thème mystère, révélé au lancement':th?`${th.name}, ${R.setName}`:"Salle d'attente"):ph==='pick'||ph==='q'?`Question ${R.round+1} sur ${R.nq}${th?', '+th.name:''}`:ph==='reveal'?`Réponses, question ${R.rv+1} sur ${R.nq}${th?', '+th.name:''}`:ph==='adjust'?'Bonus et malus':ph==='podium'?'Classement':'Room fermée';
  setH(board,`<span class="chip code">Room <b>${esc(R.code)}</b></span>`+(ph==='lobby'||ph==='closed'?'':R.players.map(chip).join('')));
  let h='';
  if(ph==='lobby'){if(mys||(role!=='host'&&!R.setId&&R.setName==='Thème mystère'))h=blank(50)+'<p class="hint2">Le thème sera révélé au lancement de la partie, même pour l\'organisateur.</p>';else if(SET)h=grid('mini')+legend(th)}
  else if(ph==='pick'&&SET){const pk=pickerPid(),mine=pk===PID;
   h=(R.mystery&&R.round===0?`<p class="reveal">Le thème mystère était : <b>${esc(th?th.name:'')}</b> !</p>`:'')
-   +`<div class="pickbar"><p class="prompt"><i class="dot" style="--p:${pcol(pk)}"></i>${mine?'À toi de choisir une carte':'Au tour de '+esc(pname(pk))+' de choisir'}</p><div class="acts">${mine||role==='host'?`<button class="btn" data-act="rand">${mine?'Carte au hasard':'Au hasard pour '+esc(pname(pk))}</button>`:''}</div></div>`
+   +`<div class="pickbar"><p class="prompt"><i class="dot" style="--p:${pcol(pk)}"></i>${mine?'À toi de choisir une carte':'Au tour de '+esc(pname(pk))+' de choisir'}</p><div class="acts">${mine||role==='host'?`<button class="btn" data-act="rand">${mine?'Carte au hasard':'Au hasard pour '+esc(pname(pk))}</button>`:''}${role==='host'?'<button class="btn ghost" data-act="endgame">Terminer la partie</button>':''}</div></div>`
    +(role==='host'&&!mine?'<p class="hint2">Tu peux aussi choisir une carte à sa place.</p>':'')+(ui.pickSent===String(R.round)?'<p class="hint2">Choix envoyé, ça arrive…</p>':'')+grid('pick')+legend(th)}
- else if((ph==='q'||ph==='review')&&SET){const cur=ph==='q'?R.cur:R.picks[R.rv];
-  h=`<div class="strip" aria-hidden="true">${R.layout.map((qi,p)=>{const q=SET[qi];const done=R.picks.includes(p);return`<i class="${p===cur?'cur':done?'done':R.hide?'hid':''}" style="--c:${q?CC[q.c]:'#999'}"></i>`}).join('')}</div>`}
+ else if((ph==='q'||ph==='reveal')&&SET){const cur=ph==='q'?R.cur:R.picks[R.rv];
+  h=`<div class="strip" aria-hidden="true">${R.layout.map((qi,p)=>{const q=SET[qi];const done=R.picks.includes(p);return`<i class="${p===cur?'cur':done?'done':R.hide?'hid':''}" style="--c:${q?col(q.c):'#999'}"></i>`}).join('')}</div>`}
  setH(deck,h)}
 
-function viewKey(){if(ui.screen!=='game'||!R)return ui.screen;const p=R.phase;
+function viewKey(){if(ui.screen==='boot')return['B',ui.bootMsg,!!ui.resume].join('|');if(ui.screen!=='game'||!R)return ui.screen;const p=R.phase;
  if(p==='lobby')return['L',role,R.theme,R.setId,R.setName,R.mystery,R.nq,R.lim,R.hide,R.hostPlays,!!SET].join('|');
  if(p==='q')return['Q',R.gid,R.round,R.cur,!!SET,ui.sent===sentKey(),amPlayer()].join('|');
- if(p==='review')return['R',R.rv,JSON.stringify(R.ov),!!SET,JSON.stringify(answers(reviewQi())).length].join('|');
+ if(p==='reveal')return['V',R.rv,R.picks.length,R.round,R.nq,!!R.ended,JSON.stringify(R.ov),!!SET,JSON.stringify(answers(reviewQi())).length].join('|');
  if(p==='adjust')return['A',JSON.stringify(R.fin)].join('|');
  if(p==='podium')return['P',R.shown,!!SET,JSON.stringify(R.ov).length,Object.keys(role==='host'?hostAns:ANS).length].join('|');
  return p}
-function render(){hdr();const v=$('view');$('main').hidden=ui.screen==='game'&&!!R&&R.phase==='pick'&&!!SET;
- const k=viewKey();if(k!==ui.key){ui.key=k;v.innerHTML=view();after()}live()}
+const OOPS=`<div class="panel"><h2 class="h">Oups, un souci d'affichage</h2><p class="lead">Recharge la page. Si ça recommence, reviens à l'accueil.</p><div class="acts"><button class="btn" data-act="abort">Revenir à l'accueil</button></div></div>`;
+function render(){const v=$('view');try{hdr();$('main').hidden=ui.screen==='game'&&!!R&&R.phase==='pick'&&!!SET;
+ const k=viewKey();if(k!==ui.key){ui.key=k;v.innerHTML=view();after()}live()}catch(e){console.error(e);$('main').hidden=false;if(v.innerHTML!==OOPS)v.innerHTML=OOPS;ui.key=''}}
 
-const RULES=`<ul class="rules"><li><b>Bonne réponse</b> : 1 point. En chiffres, ½ point si c'est proche.</li><li><b>Question difficile</b> (★★★) : +1 point.</li><li><b>Seul à trouver</b> : +1 point.</li><li><b>Pile</b> sur une question d'estimation : +1 point.</li><li>À la correction, l'organisateur peut valider, refuser ou ajouter des points.</li></ul>`;
+const RULES=`<ul class="rules"><li><b>Bonne réponse</b> : 1 point. En chiffres, ½ point si c'est proche.</li><li><b>Question difficile</b> (★★★) : +1 point.</li><li><b>Seul à trouver</b> : +1 point.</li><li><b>Pile</b> sur une question d'estimation : +1 point.</li><li>Après chaque question, on découvre les réponses et les points de chacun. L'organisateur peut valider, refuser ou ajouter des points.</li></ul>`;
 function view(){
- if(ui.screen==='boot')return`<p class="lead">${esc(ui.bootMsg)}</p>`;
+ if(ui.screen==='boot')return`<p class="lead">${esc(ui.bootMsg)}</p>${ui.resume?`<p class="hint">Ça peut prendre quelques secondes. Si ça bloque, abandonne cette room : tu pourras en créer une nouvelle.</p><div class="acts"><button class="btn ghost" data-act="abort">Abandonner et revenir à l'accueil</button></div>`:''}`;
  if(ui.screen==='home')return vHome();
  if(!R)return'';
- switch(R.phase){case'lobby':return role==='host'?vLobbyHost():vLobbyPlayer();case'pick':return SET?'':'<p class="lead">Chargement des questions…</p>';case'q':return vQ();case'review':return vReview();case'adjust':return vAdjust();case'podium':return vPodium();
+ switch(R.phase){case'lobby':return role==='host'?vLobbyHost():vLobbyPlayer();case'pick':return SET?'':'<p class="lead">Chargement des questions…</p>';case'q':return vQ();case'reveal':return vReveal();case'adjust':return vAdjust();case'podium':return vPodium();
   default:return`<div class="panel"><h2 class="h">La room ${esc(R.code)} est fermée</h2><p class="lead">Merci d'avoir joué !</p><div class="acts"><button class="btn" data-act="leave">Retour à l'accueil</button></div></div>`}}
 function vHome(){const hc=(location.hash.match(/^#([A-Za-z0-9]{4})$/)||[])[1]||'';
  return`<div class="home"><div class="panel wide"><label class="lab" for="nm">Ton pseudo</label><div class="field"><input id="nm" maxlength="16" autocomplete="nickname" value="${esc(myName)}" placeholder="Ton pseudo"></div></div>
  <div class="panel"><h2 class="h">Rejoindre une room</h2><p class="lead">Tape le code à 4 caractères donné par l'organisateur. Pas besoin de compte.</p><label class="lab" for="cd">Code de la room</label><div class="field code"><input id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD" value="${esc(hc.toUpperCase())}"></div><div class="acts"><button class="btn" data-act="join">Rejoindre</button></div></div>
  <div class="panel"><h2 class="h">Créer une room</h2><p class="lead">Tu choisis le thème, tes potes rejoignent avec un code, et tu mènes la partie et la correction. Garde cette page ouverte pendant toute la partie.</p><div class="acts"><button class="btn" data-act="create">Créer une room</button></div></div>
  <p class="msg wide" id="msg" role="status"></p></div>`}
-function themeCards(){const card=(id,name,desc,on,cats,extra)=>`<button class="tcard${on?' on':''}" data-act="theme" data-id="${id}" aria-pressed="${on}"><b>${esc(name)}</b><span>${esc(desc)}</span>${cats}${on&&extra?`<em>${extra}</em>`:''}</button>`;
- const dots=n=>`<span class="cats">${[...Array(n)].map((_,i)=>`<i style="background:${CC[i]}"></i>`).join('')}</span>`;
- return THEMES.map(t=>card(t.id,t.name,t.desc,!R.mystery&&R.theme===t.id,dots(5),'Avec '+esc(R.setName)+(SET?', '+SET.length+' questions':'')))
-  .concat(card('mystery','Thème mystère','Un des 5 thèmes tiré au hasard, révélé au lancement.',R.mystery,'<span class="cats"><i class="q">?</i></span>','Tiré au sort : même toi, tu ne sais pas lequel.'),
-   card('mix',MIX.name,'Les questions sont tirées au hasard dans tous les thèmes, en priorité celles jamais jouées.',R.theme==='mix',dots(5),esc(R.setName))).join('')}
+function themeCards(){const card=(id,name,desc,on,cats,extra,own)=>`<button class="tcard${on?' on':''}" data-act="theme" data-id="${esc(id)}" aria-pressed="${on}"><b>${esc(name)}${own?' <small class="own">perso</small>':''}</b><span>${esc(desc)}</span>${cats}${on&&extra?`<em>${extra}</em>`:''}</button>`;
+ const dots=n=>`<span class="cats">${[...Array(n)].map((_,i)=>`<i style="background:${col(i)}"></i>`).join('')}</span>`,ts=allThemes(),U=new Set(userThemes().map(t=>t.id));
+ return ts.map(t=>card(t.id,t.name,t.desc||'',!R.mystery&&R.theme===t.id,dots(5),'Avec '+esc(R.setName)+(SET?', '+SET.length+' questions':''),U.has(t.id)))
+  .concat(card('mystery','Thème mystère',`Un des ${ts.length} thèmes tiré au hasard, révélé au lancement.`,R.mystery,'<span class="cats"><i class="q">?</i></span>','Tiré au sort : même toi, tu ne sais pas lequel.'),
+   card('mix',mixTheme().name,'Les questions sont tirées au hasard dans tous les thèmes, en priorité celles jamais jouées.',R.theme==='mix',dots(Math.min(ts.length,12)),esc(R.setName)),
+   `<button class="tcard add" data-act="newtheme"><b>+ Nouveau thème</b><span>Décris ton thème en une phrase : Claude choisit les catégories et écrit les 50 questions.</span></button>`).join('')}
 function vLobbyHost(){const link=location.origin+location.pathname+'#'+R.code;
  return`<div class="lobby"><div>
   <h2 class="h">Room <span class="bigcode">${esc(R.code)}</span></h2>
@@ -833,9 +1136,9 @@ function vLobbyHost(){const link=location.origin+location.pathname+'#'+R.code;
 function vLobbyPlayer(){const th=theme(),mys=!R.setId&&R.setName==='Thème mystère';
  return`<div class="lobby"><div><h2 class="h">Tu es dans la room <span class="bigcode">${esc(R.code)}</span></h2><p class="lead">La partie démarre quand l'organisateur la lance. Garde cette page ouverte.</p>
   <h3>Joueurs <span id="pcount"></span></h3><div class="plist" id="plist"></div><div class="acts"><button class="btn ghost" data-act="leave">Quitter la room</button></div></div>
-  <div><h3>Thème</h3>${mys?'<div class="tcard on static"><b>Thème mystère</b><span>Un des 5 thèmes, tiré au hasard et révélé au lancement.</span></div>':th?`<div class="tcard on static"><b>${esc(th.name)}</b><span>${esc(th.desc||'')}</span>${legend(th)}<em>Avec ${esc(R.setName)}</em></div>`:"<p class=\"lead\">L'organisateur n'a pas encore choisi.</p>"}<h3>Barème</h3>${RULES}</div></div>`}
+  <div><h3>Thème</h3>${mys?'<div class="tcard on static"><b>Thème mystère</b><span>Un des thèmes, tiré au hasard et révélé au lancement.</span></div>':th?`<div class="tcard on static"><b>${esc(th.name)}</b><span>${esc(th.desc||'')}</span>${legend(th)}<em>Avec ${esc(R.setName)}</em></div>`:"<p class=\"lead\">L'organisateur n'a pas encore choisi.</p>"}<h3>Barème</h3>${RULES}</div></div>`}
 function side(q,pos){const th=theme(),cat=th?th.cats[q.c]:'';
- return`<div class="side"><div class="el big" style="--c:${CC[q.c]}"><span class="n">${pos+1}</span><span class="s st" aria-label="${LV[q.l]}">${stars(q.l)}</span><span class="nm">${esc(cat)}</span></div><p class="meta">${esc(cat)}${q.sub?', '+esc(q.sub):''}<br>${LV[q.l]}${q.l===3?', +1 pt bonus':''}</p></div>`}
+ return`<div class="side"><div class="el big" style="--c:${col(q.c)}"><span class="n">${pos+1}</span><span class="s st" aria-label="${LV[q.l]}">${stars(q.l)}</span><span class="nm">${esc(cat)}</span></div><p class="meta">${esc(cat)}${q.sub?', '+esc(q.sub):''}<br>${LV[q.l]}${q.l===3?', +1 pt bonus':''}</p></div>`}
 function vQ(){const qi=curQi(),q=SET&&SET[qi];if(!q)return'<p class="lead">Chargement de la question…</p>';const sent=ui.sent===sentKey();let zone;
  if(!amPlayer())zone=`<p class="lead">${role==='host'?'Tu ne joues pas cette partie : les réponses arrivent ci-dessous.':'La partie a commencé sans toi : tu regardes.'}</p>`;
  else if(sent)zone=`<div class="sentbox"><p class="big">Réponse envoyée</p><p id="sentinfo" class="hint"></p></div>`;
@@ -843,29 +1146,32 @@ function vQ(){const qi=curQi(),q=SET&&SET[qi];if(!q)return'<p class="lead">Charg
  else zone=`<label class="lab" for="ans">${q.t==='num'?'Ta réponse, en chiffres':'Ta réponse'}</label><div class="field"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="80" inputmode="${q.t==='num'&&q.ans>=0&&!q.hm&&!q.ms?'decimal':'text'}">${q.u?`<span class="unit">${esc(q.u)}</span>`:''}</div>`;
  const acts=amPlayer()&&!sent?`<p class="msg" id="msg" role="status"></p><div class="acts"><button class="btn" data-act="go">Valider</button><button class="btn ghost" data-act="skip">Je passe</button></div>`:'';
  const tim=R.lim?`<div class="tim" id="tim"><div class="tb"><i id="tbar"></i></div><span id="tleft">${Math.max(0,Math.ceil((ui.tEnd-Date.now())/1000))} s</span></div>`:'';
- const panel=role==='host'?`<div class="hostp"><p id="status"></p><button class="btn ghost" data-act="advance">Passer à la suite</button></div>`:'<p class="hint" id="status"></p>';
+ const panel=role==='host'?`<div class="hostp"><p id="status"></p><div class="acts tight"><button class="btn ghost" data-act="advance">Révéler les réponses</button><button class="btn ghost" data-act="endgame">Terminer la partie</button></div></div>`:'<p class="hint" id="status"></p>';
  return`<div class="card">${side(q,R.cur)}<div>${tim}<h2 class="q">${esc(q.q)}</h2>${zone}${acts}${panel}</div></div>`}
 function tolText(q){if(q.t==='txt')return"Les petites fautes d'orthographe sont acceptées.";if(q.t!=='num')return'';const u=q.u?' '+q.u:'';
  const f=q.f[0]===q.f[1]?`1 pt pour ${fnum(q.f[0],q)}${u} pile`:`1 pt entre ${fnum(q.f[0],q)} et ${fnum(q.f[1],q)}${u}`;
  const h=q.h[0]===q.f[0]&&q.h[1]===q.f[1]?'':`, ½ pt entre ${fnum(q.h[0],q)} et ${fnum(q.h[1],q)}${u}`;
  return`Tolérance : ${f}${h}.${q.f[0]!==q.f[1]?' Valeur exacte : bonus « Pile ».':''}`}
-function vReview(){const qi=reviewQi(),q=SET&&SET[qi];if(!q)return'<p class="lead">Chargement de la correction…</p>';const H=role==='host';const rows=results().q[qi]||[];
+function vReveal(){const qi=reviewQi(),q=SET&&SET[qi];if(!q)return'<p class="lead">Chargement des réponses…</p>';const H=role==='host';const rows=results().q[qi]||[];
  const list=rows.map(r=>{const cls=r.v===1?'ok':r.v===.5?'half':'ko';const lab=r.man?(r.v===1?"Validé par l'organisateur":r.v===.5?'½ point accordé':"Refusé par l'organisateur"):r.g.why;
   const tags=[r.solo?'Seul à trouver +1':'',r.pile?'Pile +1':'',r.hard?'Difficile +1':'',r.d?`Organisateur ${r.d>0?'+':''}${fmt(r.d)}`:''].filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('');
-  return`<div class="row"><span class="who"><i class="dot" style="--p:${pcol(r.pid)}"></i>${esc(r.n)}</span><span class="said">${r.raw==null||r.raw==='\u0001'?'<em>Pas de réponse</em>':r.raw===''?'<em>Passé</em>':esc(said(q,r.raw))+(q.t==='num'&&q.u&&!/[a-z%°]/i.test(r.raw)?' '+esc(q.u):'')}</span>
+  return`<div class="row${r.pid===PID?' me':''}"><span class="who"><i class="dot" style="--p:${pcol(r.pid)}"></i>${esc(r.n)}</span><span class="said">${r.raw==null||r.raw==='\u0001'?'<em>Pas de réponse</em>':r.raw===''?'<em>Passé</em>':esc(said(q,r.raw))+(q.t==='num'&&q.u&&!/[a-z%°]/i.test(r.raw)?' '+esc(q.u):'')}</span>
    <span class="vd">${H?`<button class="pill ${cls}" data-act="vd" data-pid="${esc(r.pid)}" title="Changer le verdict">${esc(lab)}</button>`:`<span class="pill ${cls}">${esc(lab)}</span>`}${tags?`<span class="tags">${tags}</span>`:''}</span>
-   <span class="ptsbox">${H?`<button class="pm" data-act="dm" data-pid="${esc(r.pid)}" aria-label="Retirer un point à ${esc(r.n)}">−</button>`:''}<b>${fmt(r.total)} pt</b>${H?`<button class="pm" data-act="dp" data-pid="${esc(r.pid)}" aria-label="Ajouter un point à ${esc(r.n)}">+</button>`:''}</span></div>`}).join('');
- const last=R.rv>=R.picks.length-1;
- const nav=H?`<div class="acts"><button class="btn ghost" data-act="prev"${R.rv?'':' disabled'}>Précédente</button><button class="btn" data-act="next">${last?'Passer aux bonus et malus':'Question suivante'}</button></div>`:`<p class="hint">L'organisateur fait défiler la correction.</p>`;
- return`<div class="card">${side(q,R.picks[R.rv])}<div><h2 class="q sm">${esc(q.q)}</h2><p class="answer">${esc(good(q))}</p>${q.x?`<p class="ex">${esc(q.x)}</p>`:''}<p class="tol">${esc(tolText(q))}</p>
-  <div class="res">${H?'<p class="hint">Touche un verdict pour le changer (faux, ½, juste), ou ajuste avec − et +.</p>':''}${list}</div>${nav}</div></div>`}
+   <span class="ptsbox">${H?`<button class="pm" data-act="dm" data-pid="${esc(r.pid)}" aria-label="Retirer un point à ${esc(r.n)}">−</button>`:''}<b>${r.total>0?'+':''}${fmt(r.total)} pt</b>${H?`<button class="pm" data-act="dp" data-pid="${esc(r.pid)}" aria-label="Ajouter un point à ${esc(r.n)}">+</button>`:''}</span></div>`}).join('');
+ const ok=rows.filter(r=>r.v===1).length,last=R.rv>=R.picks.length-1,more=moreQ();
+ const sum=rows.length?`<p class="qsum">${ok?`${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} sur ${rows.length}`:"Personne n'a trouvé"}</p>`:'';
+ const nxt=!last?`Revenir à la question ${R.rv+2}`:more?'Question suivante':'Bonus et malus de fin';
+ const nav=H?`<div class="acts"><button class="btn${last?' big':''}" data-act="next">${nxt}</button>${R.rv>0?'<button class="btn ghost" data-act="prev">Question précédente</button>':''}${more?'<button class="btn ghost" data-act="endgame">Terminer la partie</button>':''}</div>`
+  :`<p class="hint">${last?"L'organisateur passe à la suite.":"L'organisateur revoit une question précédente."}</p>`;
+ return`<div class="card">${side(q,R.picks[R.rv])}<div>${!last?`<p class="hint2">Tu revois la question ${R.rv+1}. Les changements comptent.</p>`:''}<h2 class="q sm">${esc(q.q)}</h2><p class="answer">${esc(good(q))}</p>${q.x?`<p class="ex">${esc(q.x)}</p>`:''}<p class="tol">${esc(tolText(q))}</p>
+  <div class="res">${sum}${H?'<p class="hint">Touche un verdict pour le changer (faux, ½, juste), ou ajuste avec − et +. Les totaux restent cachés jusqu\'au classement.</p>':''}${list}</div>${nav}</div></div>`}
 function vAdjust(){const H=role==='host';
  return`<div class="narrow"><h2 class="h">Bonus et malus de fin de partie</h2><p class="lead">${H?"Un fou rire, une triche, une réponse géniale ? Ajoute ou retire des points avant la révélation. Les scores restent cachés.":"L'organisateur distribue ses derniers bonus et malus. Le classement arrive juste après."}</p>
   <div class="adj">${R.players.map(p=>{const d=+((R.fin||{})[p.pid])||0;return`<div class="adjrow"><span class="who"><i class="dot" style="--p:${pcol(p.pid)}"></i>${esc(p.n)}</span><span class="ptsbox">${H?`<button class="pm" data-act="fm" data-pid="${esc(p.pid)}" aria-label="Retirer un point à ${esc(p.n)}">−</button>`:''}<b>${d?(d>0?'+':'')+fmt(d):'0'}</b>${H?`<button class="pm" data-act="fp" data-pid="${esc(p.pid)}" aria-label="Ajouter un point à ${esc(p.n)}">+</button>`:''}</span></div>`}).join('')}</div>
-  ${H?'<div class="acts"><button class="btn ghost" data-act="prev2">Revenir à la correction</button><button class="btn big" data-act="reveal">Révéler le classement</button></div>':''}</div>`}
+  ${H?'<div class="acts"><button class="btn big" data-act="reveal">Révéler le classement</button><button class="btn ghost" data-act="prev2">Revoir la dernière question</button></div>':''}</div>`}
 function vPodium(){const res=results(),rk=ranking(res),n=rk.length,sh=R.shown||0,th=theme(),H=role==='host';
  const rows=rk.map((x,i)=>{const open=i>=n-sh;
-  const pst=x.cat.map((k,c)=>k?`<span class="pst" style="--c:${CC[c]}" title="${esc(th?th.cats[c]:'')} : ${k} bonne${k>1?'s':''} réponse${k>1?'s':''}">${k}</span>`:'').join('');
+  const pst=x.cat.map((k,c)=>k?`<span class="pst" style="--c:${col(c)}" title="${esc(th?th.cats[c]:'')} : ${k} bonne${k>1?'s':''} réponse${k>1?'s':''}">${k}</span>`:'').join('');
   return`<div class="rk${open?'':' shut'}${i===0&&open?' win':''}" data-i="${i}"><span class="pos">${ord(x.pos)}</span><span class="who">${open?`<i class="dot" style="--p:${pcol(x.pid)}"></i>${esc(x.n)}`:'<span class="qm" aria-label="Pas encore révélé"></span>'}</span><span class="psts">${open?pst:''}</span><span class="sc">${open?fmt(x.t)+' pt'+(Math.abs(x.t)>1?'s':''):'…'}</span></div>`}).join('');
  const all=sh>=n,top=rk.filter(x=>x.t===rk[0].t);
  const head=all?(top.length>1?`Égalité au sommet entre ${top.map(x=>esc(x.n)).join(' et ')} !`:`${esc(rk[0].n)} remporte la partie !`):'Le classement';
@@ -884,25 +1190,28 @@ function live(){if(ui.screen!=='game'||!R)return;
 
 /* ---------- choix du thème et nouvelles questions ---------- */
 function openTheme(id){if(role!=='host'||!R||R.phase!=='lobby')return;
- if(id==='mystery'){chooseMystery();return}if(id==='mix'){chooseMix();return}
+ if(id==='mystery'){chooseMystery();return}if(id==='mix'){chooseMix();return}if(!findTheme(id))return;
  const last=store.hist().filter(h=>h.theme===id).sort((a,b)=>b.at-a.at)[0];
  ui.modal={k:'ask',id,hist:last?`Dernière partie sur ce thème avec ce navigateur : le ${dateFr(last.at)}, avec ${String(last.setName||'un set').slice(0,60)}.`:'Aucune partie enregistrée sur ce thème avec ce navigateur.'};renderModal()}
-function afterYes(){const id=ui.modal.id,fresh=setsFor(id).filter(s=>!s.id.startsWith('base-')&&!playedSet(s.id));ui.modal=fresh.length?{k:'pick',id,fresh}:{k:'gen',id,st:THEMES.find(t=>t.id===id).cats.map(()=>'wait'),got:[],busy:false,err:''};renderModal()}
+const genModal=id=>({k:'gen',id,st:findTheme(id).cats.map(()=>'wait'),got:[],busy:false,err:''});
+function afterYes(){const id=ui.modal.id,fresh=setsFor(id).slice(1).filter(s=>!playedSet(s.id));ui.modal=fresh.length?{k:'pick',id,fresh}:genModal(id);renderModal()}
+function playFirst(id){const s=setsFor(id)[0];if(s){ui.modal&&ui.modal.ctl&&ui.modal.ctl.abort();chooseSet(id,s.id,s.name)}}
 function avoidList(th){const av=th.cats.map(()=>[]);for(const s of setsFor(th.id))(s.qs||[]).forEach(q=>{if(q&&typeof q.q==='string'&&q.c>=0&&q.c<5)av[q.c].push(q.q.slice(0,160))});return av.map(a=>a.slice(-60))}
 const RULESP=th=>`Règles :
 - Uniquement des faits sûrs, vérifiables et sans ambiguïté, une seule bonne réponse possible, rien sur l'actualité de moins d'un an.${th.id==='math'||th.id==='logic'?"\n- Vérifie chaque calcul et chaque solution avant de l'écrire.":''}
 - Difficulté par catégorie : 3 faciles (l = 1), 4 moyennes (l = 2), 3 difficiles (l = 3). Culture générale exigeante, pas de questions de spécialistes.
-- Types par catégorie : environ 5 QCM, 3 réponses en chiffres et 2 réponses en un ou deux mots.
+${th.id==='vf'?`- Uniquement des affirmations à juger, au format QCM avec "o":["Vrai","Faux"] dans cet ordre, et "a" = 0 si l'affirmation est vraie, 1 si elle est fausse. À peu près autant de vraies que de fausses, de préférence des vraies qui ont l'air fausses et des fausses qui ont l'air vraies.`:`- Types par catégorie : environ 5 QCM, 3 réponses en chiffres et 2 réponses en un ou deux mots.${th.id==='new'||isUser(th.id)?" Si la description du thème demande un format précis (par exemple du vrai ou faux), suis-la.":''}`}
 - "x" : une phrase courte qui apprend quelque chose en plus.
 
 Formats exacts :
 {"t":"q","l":1,"q":"Question ?","o":["bonne réponse","leurre","leurre","leurre"],"a":0,"x":"…"}  (4 options distinctes, "a" = index de la bonne)
+{"t":"q","l":2,"q":"Affirmation à juger.","o":["Vrai","Faux"],"a":1,"x":"…"}  (vrai ou faux : ces 2 options, dans cet ordre)
 {"t":"n","l":2,"q":"Question, en précisant l'unité ?","ans":206,"f":[202,210],"h":[180,240],"u":"os","x":"…"}  ("f" = plage qui rapporte 1 point, "h" = plage plus large pour ½ point ; pour une valeur exacte, "f":[206,206])
 {"t":"t","l":3,"q":"Question ?","acc":["réponse","variante acceptée"],"rej":["réponse fausse mais proche"],"show":"La réponse","x":"…"}`;
-const HEADP=th=>`Tu prépares un quiz en français pour un groupe d'amis de 24 à 30 ans qui ont fait des études supérieures. Thème : ${th.name}.`;
+const HEADP=th=>`Tu prépares un quiz en français pour un groupe d'amis de 24 à 30 ans qui ont fait des études supérieures. Thème : ${th.name}.${th.id==='new'||isUser(th.id)?`\nDescription du thème, écrite par l'organisateur : ${th.desc||"aucune, fie-toi au nom du thème."}`:''}`;
 function genPrompt(th,c,avoid){return`${HEADP(th)} Catégorie : ${th.cats[c]}.
-Écris exactement 10 questions NOUVELLES sur cette catégorie, différentes de celles de cette liste (ni reprises, ni reformulées) :
-${avoid.map(s=>'- '+s).join('\n')}
+${avoid.length?`Écris exactement 10 questions NOUVELLES sur cette catégorie, différentes de celles de cette liste (ni reprises, ni reformulées) :
+${avoid.map(s=>'- '+s).join('\n')}`:'Écris exactement 10 questions sur cette catégorie.'}
 
 ${RULESP(th)}
 
@@ -918,71 +1227,138 @@ ${RULESP(th)}
 
 Réponds uniquement par un tableau JSON de 50 objets (chacun avec "c"), dans un seul bloc de code, sans aucun autre texte.`}
 function parseArr(t){t=String(t||'');const a=t.indexOf('['),b=t.lastIndexOf(']');if(a<0||b<=a)return null;try{const v=JSON.parse(t.slice(a,b+1));return Array.isArray(v)?v:null}catch(e){return null}}
+function parseObj(t){t=String(t||'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)return null;try{const v=JSON.parse(t.slice(a,b+1));return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch(e){return null}}
 function cleanList(th,list,c){const seen=new Set(avoidList(th).flat().map(norm)),out=[];
- for(const o of list||[]){const q=fromAny(Object.assign({},o,c!=null?{c}:{}),c!=null?c:-1);if(q&&!seen.has(norm(q.q))){seen.add(norm(q.q));out.push(q)}}return out}
+ for(const o of list||[]){const q=fromAny(Object.assign({},o,c!=null?{c}:{}),c!=null?c:-1);if(q&&q.c<5&&!seen.has(norm(q.q))){seen.add(norm(q.q));out.push(q)}}return out}
+const cleanCats=v=>{const out=[];for(const x of Array.isArray(v)?v:[]){const t=String(x??'').trim().slice(0,40);if(t&&!out.some(o=>norm(o)===norm(t)))out.push(t)}return out.slice(0,5)};
 function saveGen(th,qs,how){const id='g'+Date.now().toString(36)+rid(3).toLowerCase(),name=`la série ${how} le ${dateFr(Date.now())}`;
  store.saveSet(id,{theme:th.id,name,created:Date.now(),qs});if(!store.sets()[id]){gmsg("Les questions sont prêtes mais le navigateur n'a pas pu les enregistrer (stockage plein).");return}chooseSet(th.id,id,name)}
 function gmsg(t){const m=$('gmsg');if(m)m.textContent=t}
-function doImport(){const m=ui.modal,th=THEMES.find(t=>t.id===m.id),arr=parseArr($('paste')?.value);
+function doImport(){const m=ui.modal,th=findTheme(m.id),arr=parseArr($('paste')?.value);
  if(!arr){gmsg("Je ne trouve pas de liste JSON dans ce texte. Colle toute la réponse de Claude, du [ au ].");return}
  const qs=cleanList(th,arr,null);if(qs.length<40){gmsg(`Seulement ${qs.length} questions valides et nouvelles sur ${arr.length}. Demande à Claude de compléter, ou réessaie.`);return}saveGen(th,qs.slice(0,50),'importée')}
-async function copyPrompt(){const m=ui.modal,th=THEMES.find(t=>t.id===m.id),txt=fullPrompt(th),b=$('cpb'),ta=$('ptxt');
+async function copyText(txt){const b=$('cpb'),ta=$('ptxt');
  try{await navigator.clipboard.writeText(txt);if(b)b.textContent='Consigne copiée'}catch(e){const d=$('pdet');if(d)d.open=true;if(ta){ta.focus();ta.select()}if(b)b.textContent='Sélectionnée : copie-la'}}
-async function apiCall(key,prompt,signal){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'x-api-key':key,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
-  body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:16000,messages:[{role:'user',content:prompt}]})});
+const copyPrompt=()=>copyText(fullPrompt(findTheme(ui.modal.id)));
+async function apiCall(key,prompt,signal,max){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'x-api-key':key,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},
+  body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:max||16000,messages:[{role:'user',content:prompt}]})});
  const j=await r.json().catch(()=>null);if(!r.ok)throw{code:r.status===401||r.status===403?'key':r.status===429?'rate':r.status>=500?'busy':'http',msg:j&&j.error&&j.error.message};
- return parseArr((j&&j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join(''))}
-async function apiGen(){const m=ui.modal;if(!m||m.k!=='gen'||m.busy)return;const th=THEMES.find(t=>t.id===m.id);const inp=$('apikey');
- let key=inp&&inp.value&&!/^•+$/.test(inp.value)?inp.value.trim():String(LS.get('qz-key')||'');if(!key){gmsg('Colle ta clé API Anthropic.');return}LS.set('qz-key',key);
- m.busy=true;m.err='';const ctl=new AbortController();m.ctl=ctl;th.cats.forEach((_,c)=>{if(!m.got[c])m.st[c]='run'});renderModal();const av=avoidList(th),codes=[];
- const jobs=th.cats.map((_,c)=>m.got[c]?Promise.resolve():apiCall(key,genPrompt(th,c,av[c]),ctl.signal).then(arr=>{const qs=cleanList(th,arr,c);if(qs.length<8)throw{code:'few'};m.got[c]=qs.slice(0,10);m.st[c]='ok';liveGen()}).catch(e=>{m.st[c]='ko';codes.push(e&&e.name==='AbortError'?'stop':e&&e.code||'net');liveGen();throw e}));
+ return(j&&j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')}
+const errCode=e=>e&&e.name==='AbortError'?'stop':e&&e.code||'net';
+const apiErr=codes=>codes.includes('stop')?'Génération arrêtée.':codes.includes('key')?'Clé API refusée : vérifie-la.':codes.includes('rate')?"Limite d'utilisation atteinte : réessaie dans un moment.":codes.includes('busy')?'Claude est surchargé : réessaie dans un moment.':codes.includes('net')?"Appel impossible : vérifie ta connexion.":codes.includes('cats')?"Claude n'a pas proposé 5 catégories : relance.":'Certaines catégories ont échoué. Relance pour ne refaire que celles-ci.';
+function getKey(){const inp=$('apikey');const key=inp&&inp.value&&!/^•+$/.test(inp.value)?inp.value.trim():String(LS.get('qz-key')||'');if(key)LS.set('qz-key',key);return key}
+/* 5 appels en parallèle, un par catégorie ; en cas d'échec on ne relance que les catégories manquantes. */
+async function runCats(m,th,key,avoid,done){m.busy=true;m.err='';const ctl=new AbortController();m.ctl=ctl;th.cats.forEach((_,c)=>{if(!m.got[c])m.st[c]='run'});renderModal();const codes=[];
+ const jobs=th.cats.map((_,c)=>m.got[c]?Promise.resolve():apiCall(key,genPrompt(th,c,avoid[c]||[]),ctl.signal).then(t=>{const qs=cleanList(th,parseArr(t),c);if(qs.length<8)throw{code:'few'};m.got[c]=qs.slice(0,10);m.st[c]='ok';liveGen()}).catch(e=>{m.st[c]='ko';codes.push(errCode(e));liveGen();throw e}));
  const rs=await Promise.allSettled(jobs);m.busy=false;if(ui.modal!==m)return;
- if(rs.every(r=>r.status==='fulfilled')){saveGen(th,m.got.flat(),'générée');return}
- m.err=codes.includes('stop')?'Génération arrêtée.':codes.includes('key')?'Clé API refusée : vérifie-la.':codes.includes('rate')?"Limite d'utilisation atteinte : réessaie dans un moment.":codes.includes('busy')?'Claude est surchargé : réessaie dans un moment.':codes.includes('net')?"Appel impossible : vérifie ta connexion.":'Certaines catégories ont échoué. Relance pour ne refaire que celles-ci.';renderModal()}
-function genList(m,th){const L={wait:'En attente',run:'<span class="spin" aria-hidden="true"></span> Claude écrit…',ok:'<b class="ok">Prêt</b>',ko:'<b class="ko">Échec</b>'};
- return th.cats.map((c,i)=>`<li><span><i class="sq" style="background:${CC[i]}"></i>${esc(c)}</span><span>${L[m.st[i]]}</span></li>`).join('')}
-function liveGen(){const m=ui.modal,el=$('genlist');if(m&&el)el.innerHTML=genList(m,THEMES.find(t=>t.id===m.id))}
-function renderModal(){const el=$('modal'),m=ui.modal;if(!m){el.innerHTML='';return}const th=THEMES.find(t=>t.id===m.id);const X='<button class="x close" data-act="close" aria-label="Fermer">×</button>';
+ if(rs.every(r=>r.status==='fulfilled')){done(m.got.flat());return}m.err=apiErr(codes);renderModal()}
+async function apiGen(){const m=ui.modal;if(!m||m.k!=='gen'||m.busy)return;const th=findTheme(m.id),key=getKey();if(!key){gmsg('Colle ta clé API Anthropic.');return}
+ await runCats(m,th,key,avoidList(th),qs=>saveGen(th,qs,'générée'))}
+const LST={wait:'En attente',run:'<span class="spin" aria-hidden="true"></span> Claude écrit…',ok:'<b class="ok">Prêt</b>',ko:'<b class="ko">Échec</b>'};
+function genList(m,th){return th.cats.map((c,i)=>`<li><span><i class="sq" style="background:${col(i)}"></i>${esc(c)}</span><span>${LST[m.st[i]]||LST.wait}</span></li>`).join('')}
+function liveGen(){const m=ui.modal,el=$('genlist');if(m&&el)el.innerHTML=m.k==='newtheme'?ntList(m):genList(m,findTheme(m.id))}
+
+/* ---------- nouveau thème ---------- */
+const ntTheme=m=>({id:'new',name:String(m.name||'').trim(),desc:String(m.desc||'').trim(),cats:m.cats||[]});
+function ntPrompt(m){const th=ntTheme(m);return`${HEADP(Object.assign({},th,{name:th.name||'(à remplir)'}))}
+
+1. Choisis 5 catégories qui couvrent bien ce thème et qui ne se recoupent pas (2 à 5 mots chacune).
+2. Écris 50 questions : 10 par catégorie. Chaque objet porte "c", le numéro de sa catégorie (0 à 4, dans l'ordre de ta liste).
+
+${RULESP(th)}
+
+Réponds uniquement par un objet JSON de cette forme, dans un seul bloc de code, sans aucun autre texte :
+{"cats":["catégorie 0","catégorie 1","catégorie 2","catégorie 3","catégorie 4"],"questions":[ les 50 objets ]}`}
+const ntCatsPrompt=m=>`${HEADP(ntTheme(m))}
+Propose 5 catégories qui couvrent bien ce thème et qui ne se recoupent pas (2 à 5 mots chacune). Réponds uniquement par un objet JSON {"cats":["…","…","…","…","…"]}, sans aucun autre texte.`;
+const ntNew=()=>({k:'newtheme',name:'',desc:'',paste:'',cats:null,cst:'wait',st:[],got:[],busy:false,err:''});
+function ntList(m){return`<li><span>Choix des 5 catégories</span><span>${LST[m.cst]||LST.wait}</span></li>`+(m.cats?genList(m,{cats:m.cats}):'')}
+function ntCheck(m){const n=String(m.name||'').trim();if(n.length<2){gmsg('Donne un nom à ton thème.');$('nt-name')?.focus();return false}
+ if(allThemes().some(t=>norm(t.name)===norm(n))){gmsg('Un thème porte déjà ce nom : choisis-en un autre.');$('nt-name')?.focus();return false}return true}
+function createTheme(m,cats,qs,how){const now=Date.now(),id='u'+now.toString(36)+rid(3).toLowerCase(),t={id,name:String(m.name).trim().slice(0,40),desc:String(m.desc||'').trim().slice(0,300),cats:cats.slice(0,5),created:now};
+ LS.set('qz-themes',userThemes().concat([t]));if(!isUser(id)){gmsg("Le navigateur n'a pas pu enregistrer le thème (stockage plein).");return}
+ const sid='g'+now.toString(36)+rid(3).toLowerCase(),sname=`la première série (${how} le ${dateFr(now)})`;store.saveSet(sid,{theme:id,name:sname,created:now,qs});
+ if(!store.sets()[sid]){LS.set('qz-themes',userThemes().filter(x=>x.id!==id));gmsg("Le navigateur n'a pas pu enregistrer les questions (stockage plein).");return}
+ ui.key='';chooseSet(id,sid,sname)}
+function ntImport(){const m=ui.modal;if(!m||m.k!=='newtheme'||m.busy||!ntCheck(m))return;const o=parseObj($('paste')?.value);
+ if(!o){gmsg("Je ne trouve pas la réponse JSON dans ce texte. Colle toute la réponse de Claude, de la première { à la dernière }.");return}
+ const cats=cleanCats(o.cats);if(cats.length<5){gmsg("Il manque les 5 catégories dans cette réponse. Recopie la consigne complète dans Claude.");return}
+ const all=Array.isArray(o.questions)?o.questions:[],qs=cleanList(ntTheme(Object.assign({},m,{cats})),all,null);
+ if(qs.length<40){gmsg(`Seulement ${qs.length} questions valides sur ${all.length}. Demande à Claude de compléter, ou réessaie.`);return}
+ createTheme(m,cats,qs.slice(0,50),'importée')}
+async function ntApi(){const m=ui.modal;if(!m||m.k!=='newtheme'||m.busy||!ntCheck(m))return;const key=getKey();if(!key){gmsg('Colle ta clé API Anthropic.');return}
+ if(!m.cats){m.busy=true;m.err='';m.cst='run';const ctl=new AbortController();m.ctl=ctl;renderModal();
+  try{const cats=cleanCats((parseObj(await apiCall(key,ntCatsPrompt(m),ctl.signal,1500))||{}).cats);if(cats.length<5)throw{code:'cats'};if(ui.modal!==m)return;m.cats=cats;m.cst='ok';m.st=cats.map(()=>'wait');m.got=[]}
+  catch(e){m.busy=false;if(ui.modal!==m)return;m.cst='ko';m.err=apiErr([errCode(e)]);renderModal();return}}
+ await runCats(m,ntTheme(m),key,[],qs=>createTheme(m,m.cats,qs,'générée'))}
+function deleteTheme(id){if(!isUser(id))return;LS.set('qz-themes',userThemes().filter(t=>t.id!==id));const s=store.sets();for(const k in s)if(s[k]&&s[k].theme===id)delete s[k];LS.set('qz-sets',s);
+ ui.modal=null;renderModal();if(R&&R.phase==='lobby'&&R.theme===id){Object.assign(R,{theme:null,tmeta:null,setId:null,setName:'',mystery:false});SET=null;setFor=''}ui.key='';commit()}
+
+function renderModal(){const el=$('modal'),m=ui.modal;if(!m){el.innerHTML='';return}const X='<button class="x close" data-act="close" aria-label="Fermer">×</button>';const hasKey=!!LS.get('qz-key');
+ const keyBox=(go,info)=>`<p class="hint">${info} La clé reste dans ce navigateur et n'est jamais envoyée aux joueurs.</p>
+   <div class="field"><input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" value="${hasKey?'••••••••':''}" aria-label="Clé API Anthropic"></div>
+   <ul class="gl" id="genlist">${m.k==='newtheme'?ntList(m):genList(m,findTheme(m.id))}</ul>
+   <div class="acts tight">${m.busy?'<button class="btn ghost" data-act="stopgen">Arrêter</button>':`<button class="btn" data-act="${go}">Générer automatiquement</button>`}${hasKey&&!m.busy?'<button class="btn ghost" data-act="forgetkey">Oublier la clé</button>':''}</div>`;
+ const steps=`<ol class="steps"><li>Copie la consigne ci-dessous.</li><li>Colle-la dans une nouvelle conversation sur claude.ai.</li><li>Copie toute la réponse de Claude et colle-la ici.</li></ol>`,pdet=`<details id="pdet"><summary>Voir la consigne</summary><textarea id="ptxt" readonly rows="6" aria-label="Consigne pour Claude"></textarea></details>`;
+ if(m.k==='newtheme'){el.innerHTML=`<div class="ov"><div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
+  <h2 id="dlt">Nouveau thème</h2>
+  <label class="lab" for="nt-name">Nom du thème</label><div class="field"><input id="nt-name" maxlength="40" autocomplete="off" value="${esc(m.name)}" placeholder="Par exemple : Cinéma français"${m.busy?' disabled':''}></div>
+  <label class="lab sp" for="nt-desc">En une ou deux phrases, ce que tu veux dedans</label><textarea id="nt-desc" rows="3" maxlength="300" placeholder="Par exemple : les films et les acteurs français des années 90 à aujourd'hui, avec quelques nanars cultes."${m.busy?' disabled':''}>${esc(m.desc)}</textarea>
+  <p class="hint">Claude choisit 5 catégories et écrit 50 questions. Le thème est gardé dans ce navigateur, avec les autres.</p>
+  <h3>Avec ton compte Claude, gratuit</h3>${steps}
+  <div class="acts tight"><button class="btn ghost" data-act="ntcopy" id="cpb">Copier la consigne</button></div>${pdet}
+  <label class="lab sp" for="paste">Réponse de Claude</label><textarea id="paste" rows="5" placeholder="Colle ici la réponse complète de Claude">${esc(m.paste||'')}</textarea>
+  <div class="acts tight"><button class="btn" data-act="ntimport">Créer le thème</button></div>
+  <details${hasKey||m.busy||m.cats?' open':''}><summary>Ou en automatique, avec une clé API Anthropic</summary>${keyBox('ntapi','Payant, quelques centimes par thème.')}</details>
+  <p class="msg" id="gmsg" role="status">${esc(m.err||'')}</p></div></div>`;
+  const ta=$('ptxt');if(ta)ta.value=ntPrompt(m);return}
+ const th=findTheme(m.id);if(!th){ui.modal=null;el.innerHTML='';return}const own=isUser(m.id),first=own?'la première série':'le set de base';
  if(m.k==='ask')el.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
   <h2 id="dlt">Est-ce que le thème « ${esc(th.name)} » a déjà été joué ?</h2><p class="hint">${esc(m.hist)}</p>
-  <p>Non : on joue le set de base de 50 questions. Oui : on passe à de nouvelles questions sur ce thème.</p>
-  <div class="acts"><button class="btn" data-act="no">Non, jouer ce thème</button><button class="btn ghost" data-act="yes">Oui, de nouvelles questions</button></div></div></div>`;
+  <p>Non : on joue ${own?'la première série de ce thème':'le set de base de 50 questions'}. Oui : on passe à de nouvelles questions sur ce thème.</p>
+  <div class="acts"><button class="btn" data-act="no">Non, jouer ce thème</button><button class="btn ghost" data-act="yes">Oui, de nouvelles questions</button></div>
+  ${own?`<div class="acts tight"><button class="btn ghost danger" data-act="delt">Supprimer ce thème</button></div>`:''}</div></div>`;
  else if(m.k==='pick')el.innerHTML=`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
   <h2 id="dlt">Nouvelles questions : ${esc(th.name)}</h2><p>Tu as déjà des séries jamais jouées sur ce thème :</p>
   <div class="acts col">${m.fresh.map(s=>`<button class="btn ghost" data-act="useset" data-id="${esc(s.id)}">Jouer ${esc(s.name)} (${s.qs.length} questions)</button>`).join('')}<button class="btn" data-act="newgen">Générer une autre série</button></div></div></div>`;
- else{const hasKey=!!LS.get('qz-key');el.innerHTML=`<div class="ov"><div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
+ else{el.innerHTML=`<div class="ov"><div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="dlt">${X}
   <h2 id="dlt">Nouvelle série : ${esc(th.name)}</h2>
-  <h3>Avec ton compte Claude, gratuit</h3>
-  <ol class="steps"><li>Copie la consigne ci-dessous.</li><li>Colle-la dans une nouvelle conversation sur claude.ai.</li><li>Copie toute la réponse de Claude et colle-la ici.</li></ol>
-  <div class="acts tight"><button class="btn ghost" data-act="copyprompt" id="cpb">Copier la consigne</button></div>
-  <details id="pdet"><summary>Voir la consigne</summary><textarea id="ptxt" readonly rows="6" aria-label="Consigne pour Claude"></textarea></details>
-  <label class="lab" for="paste">Réponse de Claude</label><textarea id="paste" rows="5" placeholder="Colle ici la réponse complète de Claude"></textarea>
+  <h3>Avec ton compte Claude, gratuit</h3>${steps}
+  <div class="acts tight"><button class="btn ghost" data-act="copyprompt" id="cpb">Copier la consigne</button></div>${pdet}
+  <label class="lab sp" for="paste">Réponse de Claude</label><textarea id="paste" rows="5" placeholder="Colle ici la réponse complète de Claude"></textarea>
   <div class="acts tight"><button class="btn" data-act="import">Importer les questions</button></div>
-  <details${hasKey||m.busy||m.got.some(Boolean)?' open':''}><summary>Ou en automatique, avec une clé API Anthropic</summary>
-   <p class="hint">Payant, quelques centimes par série. La clé reste dans ce navigateur et n'est jamais envoyée aux joueurs.</p>
-   <div class="field"><input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" value="${hasKey?'••••••••':''}" aria-label="Clé API Anthropic"></div>
-   <ul class="gl" id="genlist">${genList(m,th)}</ul>
-   <div class="acts tight">${m.busy?'<button class="btn ghost" data-act="stopgen">Arrêter</button>':'<button class="btn" data-act="apigen">Générer automatiquement</button>'}${hasKey&&!m.busy?'<button class="btn ghost" data-act="forgetkey">Oublier la clé</button>':''}</div></details>
+  <details${hasKey||m.busy||m.got.some(Boolean)?' open':''}><summary>Ou en automatique, avec une clé API Anthropic</summary>${keyBox('apigen','Payant, quelques centimes par série.')}</details>
   <p class="msg" id="gmsg" role="status">${esc(m.err||'')}</p>
-  <div class="acts"><button class="btn ghost" data-act="no">Jouer plutôt le set de base</button></div></div></div>`;
+  <div class="acts"><button class="btn ghost" data-act="no">Jouer plutôt ${first}</button></div></div></div>`;
   const ta=$('ptxt');if(ta)ta.value=fullPrompt(th)}}
+
+/* Bouton à double clic pour les actions qu'on ne veut pas faire par erreur. */
+function twice(b,label,go){if(b.dataset.armed&&Date.now()-+b.dataset.armed<5000){go();return}const t=b.textContent;b.dataset.armed=Date.now();b.textContent=label;b.classList.add('danger');
+ setTimeout(()=>{if(b.isConnected&&b.dataset.armed){delete b.dataset.armed;b.textContent=t;b.classList.remove('danger')}},5000)}
 
 /* ---------- événements ---------- */
 const H=f=>b=>{if(role==='host')f(b)};
-const ACT={join:doJoin,create:doCreate,theme:b=>openTheme(b.dataset.id),no:()=>{const id=ui.modal&&ui.modal.id;if(!id)return;ui.modal.ctl&&ui.modal.ctl.abort();chooseSet(id,'base-'+id,'le set de base')},
- yes:afterYes,newgen:()=>{const id=ui.modal.id;ui.modal={k:'gen',id,st:THEMES.find(t=>t.id===id).cats.map(()=>'wait'),got:[],busy:false,err:''};renderModal()},
+const ACT={join:doJoin,create:doCreate,theme:b=>openTheme(b.dataset.id),no:()=>{const id=ui.modal&&ui.modal.id;if(id)playFirst(id)},
+ yes:afterYes,newgen:()=>{ui.modal=genModal(ui.modal.id);renderModal()},
+ newtheme:H(()=>{if(!R||R.phase!=='lobby')return;ui.modal=ntNew();renderModal();setTimeout(()=>$('nt-name')?.focus(),30)}),
+ ntcopy:()=>{const m=ui.modal;if(m&&ntCheck(m))copyText(ntPrompt(m))},ntimport:ntImport,ntapi:ntApi,
+ delt:b=>{const id=ui.modal&&ui.modal.id;if(id)twice(b,'Confirmer : supprimer ce thème et ses questions',()=>deleteTheme(id))},
+ endgame:H(b=>twice(b,R.phase==='q'?'Confirmer (la question en cours ne compte pas)':'Confirmer la fin de partie',endGame)),
+ abort:()=>{ui.abort=true;ui.resume=null;LS.set('qz-host',null);LS.set('qz-last',null);leave();msg('Room abandonnée. Tu peux en créer une nouvelle.')},
  useset:b=>{const m=ui.modal,s=m.fresh.find(x=>x.id===b.dataset.id);if(s)chooseSet(m.id,s.id,s.name)},
  copyprompt:copyPrompt,import:doImport,apigen:apiGen,stopgen:()=>{ui.modal&&ui.modal.ctl&&ui.modal.ctl.abort()},forgetkey:()=>{LS.set('qz-key',null);renderModal()},
  close:()=>{ui.modal&&ui.modal.ctl&&ui.modal.ctl.abort();ui.modal=null;renderModal()},
  invite:async b=>{const t=`Rejoins mon quiz : ${location.origin+location.pathname}#${R.code} (code ${R.code})`;try{await navigator.clipboard.writeText(t);b.textContent='Invitation copiée'}catch(e){b.textContent='Copie impossible : recopie le lien'}},
  start:H(startGame),pick:b=>doPick(+b.dataset.pos),rand:doRand,opt:b=>{ui.sel=+b.dataset.o;document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));msg('')},go:()=>submit(false),skip:()=>submit(true),advance:H(advance),
  vd:H(b=>cycleV(b.dataset.pid)),dm:H(b=>delta(b.dataset.pid,-1)),dp:H(b=>delta(b.dataset.pid,1)),prev:H(()=>rvGo(-1)),next:H(()=>rvGo(1)),
- prev2:H(()=>{R.phase='review';R.rv=R.picks.length-1;commit()}),fm:H(b=>fin(b.dataset.pid,-1)),fp:H(b=>fin(b.dataset.pid,1)),reveal:H(reveal),again:H(again),endroom:H(closeRoom),leave};
+ prev2:H(()=>{if(!R.picks.length)return;R.phase='reveal';R.rv=R.picks.length-1;commit()}),fm:H(b=>fin(b.dataset.pid,-1)),fp:H(b=>fin(b.dataset.pid,1)),reveal:H(reveal),again:H(again),endroom:H(closeRoom),leave};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b)});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='nm'){myName=t.value.slice(0,16);LS.set('qz-name',myName)}
  if(t.id==='cd'){const v=t.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(v!==t.value)t.value=v}
  if(t.id==='ans'){ui.draft=t.value;msg('')}
+ const m=ui.modal;if(m&&t.id==='paste')m.paste=t.value;
+ if(m&&m.k==='newtheme'&&(t.id==='nt-name'||t.id==='nt-desc')){m[t.id==='nt-name'?'name':'desc']=t.value;if(!m.busy&&m.cats){m.cats=null;m.cst='wait';m.st=[];m.got=[];liveGen()}const ta=$('ptxt');if(ta)ta.value=ntPrompt(m);gmsg('')}
  if(t.id==='o-hn'&&role==='host'){R.hostName=t.value.slice(0,16);myName=R.hostName;LS.set('qz-name',myName);clearTimeout(nameTO);nameTO=setTimeout(commit,500)}});
 document.addEventListener('change',e=>{const t=e.target;if(role!=='host'||!R||R.phase!=='lobby')return;
  if(t.id==='o-nq'){R.nq=+t.value;if(R.theme==='mix'){chooseMix();return}}else if(t.id==='o-lim')R.lim=+t.value;else if(t.id==='o-hide')R.hide=t.checked;else if(t.id==='o-hp')R.hostPlays=t.checked;else return;commit()});
@@ -995,10 +1371,14 @@ setInterval(()=>{if(ui.screen!=='game'||!R||R.phase!=='q'||!ui.tEnd)return;const
  if(left<=0&&amPlayer()&&ui.sent!==sentKey())submit(true,true)},250);
 
 /* ---------- démarrage ---------- */
-async function boot(){render();const ok=await loadPeer();const last=LS.get('qz-last');
- if(ok&&last&&last.role==='host'){const st=LS.get('qz-host');if(st&&st.code===last.code&&st.R&&st.R.phase!=='closed'&&await resumeHost(st))return}
+/* Une room sauvegardée n'est reprise que si elle a servi dans les 3 dernières heures ; sinon, ou si la reprise échoue, on l'oublie et on revient à l'accueil. */
+async function boot(){render();const ok=await loadPeer();const last=LS.get('qz-last');let fail='';
+ if(ok&&last&&last.role==='host'){const st=LS.get('qz-host');
+  if(st&&st.code===last.code&&st.R&&st.R.phase!=='closed'&&+st.at>0&&Date.now()-st.at<3*3600e3){const r=await resumeHost(st).catch(e=>{console.error(e);return false});if(r)return;fail=`Impossible de récupérer la room ${st.code}. Crée une nouvelle room.`}
+  LS.set('qz-host',null);LS.set('qz-last',null)}
  ui.screen='home';ui.key='';render();
  if(!ok){msg("Impossible de charger le module de connexion : vérifie ta connexion Internet puis recharge la page.");return}
+ if(fail){msg(fail);return}
  if(last&&last.role==='player'&&/^[A-Z0-9]{4}$/.test(String(last.code||''))){msg('Reconnexion à la room '+last.code+'…');joinCode=last.code;everConn=false;playerOpen()}}
 boot();
 
