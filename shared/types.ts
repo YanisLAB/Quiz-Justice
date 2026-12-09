@@ -2,3 +2,69 @@ export interface PublicConfig {
   gemini: boolean;
   hostCodeRequired: boolean;
 }
+
+export const QUESTION_TYPES = ['qcm', 'num', 'txt'] as const;
+export type QuestionType = (typeof QUESTION_TYPES)[number];
+
+export const LEVELS = [1, 2, 3] as const;
+export type Level = (typeof LEVELS)[number];
+
+/** Points of a verdict: wrong, close, right. */
+export type Points = 0 | 0.5 | 1;
+
+export type Range = [min: number, max: number];
+
+/** An alternative reading of a numeric answer, e.g. a year typed with a minus sign. */
+export interface Conversion {
+  factor: number;
+  /** Appended as is to the verdict reason. */
+  label: string;
+}
+
+interface QuestionCommon {
+  category: number;
+  level: Level;
+  text: string;
+  explanation: string;
+}
+
+export interface ChoiceQuestion extends QuestionCommon {
+  type: 'qcm';
+  options: string[];
+  answerIndex: number;
+}
+
+export interface NumberQuestion extends QuestionCommon {
+  type: 'num';
+  answer: number;
+  /** Range worth 1 point. */
+  fullRange: Range;
+  /** Wider range worth ½ point. */
+  halfRange: Range;
+  unit: string;
+  display?: string;
+  /** Formatted without thousands separator. */
+  year?: boolean;
+  hoursMinutes?: boolean;
+  minutesSeconds?: boolean;
+  /** The answer is in millions: a typed value of 100 000 or more is divided by a million. */
+  inMillions?: boolean;
+  /** Distance to the exact answer that still earns the « Pile » bonus. */
+  pileMargin?: number;
+  conversions?: Conversion[];
+}
+
+export interface TextQuestion extends QuestionCommon {
+  type: 'txt';
+  accepted: string[];
+  rejected: string[];
+  display: string;
+}
+
+export type Question = ChoiceQuestion | NumberQuestion | TextQuestion;
+
+export interface GradeResult {
+  points: Points;
+  why: string;
+  pile?: boolean;
+}
