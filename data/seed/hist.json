@@ -1,0 +1,818 @@
+{
+  "id": "hist",
+  "name": "Histoire",
+  "description": "De l'Antiquité au XXe siècle, des pharaons à la chute de l'URSS.",
+  "categories": [
+    "Antiquité",
+    "Moyen Âge",
+    "Temps modernes",
+    "XIXe siècle",
+    "XXe siècle"
+  ],
+  "position": 5,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quelle merveille du monde antique est la seule encore debout ?",
+      "explanation": "Construite vers 2560 av. J.-C., elle est restée le plus haut monument du monde pendant près de 4 000 ans.",
+      "type": "qcm",
+      "options": [
+        "La pyramide de Khéops",
+        "Le phare d'Alexandrie",
+        "Les jardins suspendus de Babylone",
+        "Le colosse de Rhodes"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel général carthaginois a franchi les Alpes avec des éléphants pour attaquer Rome ?",
+      "explanation": "En 218 av. J.-C., pendant la deuxième guerre punique.",
+      "type": "txt",
+      "accepted": [
+        "hannibal",
+        "hannibal barca"
+      ],
+      "rejected": [
+        "scipion",
+        "hamilcar",
+        "attila",
+        "jules cesar"
+      ],
+      "display": "Hannibal"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "En quelle année av. J.-C. Jules César a-t-il été assassiné ?",
+      "explanation": "Aux ides de mars, le 15 mars 44 av. J.-C., poignardé en pleine séance du Sénat.",
+      "type": "num",
+      "answer": 44,
+      "fullRange": [
+        44,
+        44
+      ],
+      "halfRange": [
+        40,
+        50
+      ],
+      "unit": "av. J.-C.",
+      "conversions": [
+        {
+          "factor": -1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle ville romaine a été ensevelie par l'éruption du Vésuve en 79 ?",
+      "explanation": "Herculanum aussi. Figée sous les cendres, Pompéi est fouillée depuis le XVIIIe siècle.",
+      "type": "qcm",
+      "options": [
+        "Pompéi",
+        "Ostie",
+        "Carthage",
+        "Syracuse"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel roi de Macédoine a bâti un empire allant de la Grèce jusqu'à l'Inde ?",
+      "explanation": "Mort à 32 ans à Babylone en 323 av. J.-C., sans avoir jamais perdu une bataille.",
+      "type": "qcm",
+      "options": [
+        "Alexandre le Grand",
+        "Philippe II",
+        "Darius III",
+        "Léonidas"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle reine d'Égypte fut la compagne de Jules César puis de Marc Antoine ?",
+      "explanation": "Dernière souveraine de l'Égypte ptolémaïque, elle était d'origine grecque macédonienne.",
+      "type": "txt",
+      "accepted": [
+        "cleopatre",
+        "cleopatre vii",
+        "cleopatra"
+      ],
+      "rejected": [
+        "nefertiti",
+        "hatchepsout"
+      ],
+      "display": "Cléopâtre VII"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "En quelle année av. J.-C. la tradition place-t-elle la fondation de Rome ?",
+      "explanation": "Selon la légende, par Romulus, après avoir tué son frère Remus.",
+      "type": "num",
+      "answer": 753,
+      "fullRange": [
+        753,
+        753
+      ],
+      "halfRange": [
+        700,
+        800
+      ],
+      "unit": "av. J.-C.",
+      "conversions": [
+        {
+          "factor": -1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Comment s'appelle la muraille construite par les Romains au nord de l'Angleterre ?",
+      "explanation": "Longue d'environ 117 km, elle a été lancée vers 122 sous l'empereur Hadrien.",
+      "type": "qcm",
+      "options": [
+        "Le mur d'Hadrien",
+        "Le limes rhénan",
+        "Le mur d'Antonin",
+        "La muraille de Servius"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quelle cité grecque est considérée comme le berceau de la démocratie ?",
+      "explanation": "Les femmes, les esclaves et les étrangers n'y votaient pourtant pas.",
+      "type": "qcm",
+      "options": [
+        "Athènes",
+        "Sparte",
+        "Corinthe",
+        "Thèbes"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "En quelle année tombe l'Empire romain d'Occident ?",
+      "explanation": "Quand le dernier empereur, Romulus Augustule, est déposé par Odoacre.",
+      "type": "num",
+      "answer": 476,
+      "fullRange": [
+        476,
+        476
+      ],
+      "halfRange": [
+        450,
+        500
+      ],
+      "unit": ""
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel roi des Francs a été couronné empereur à Rome le jour de Noël de l'an 800 ?",
+      "explanation": "Couronné par le pape Léon III, il règne sur une grande partie de l'Europe de l'Ouest.",
+      "type": "qcm",
+      "options": [
+        "Charlemagne",
+        "Clovis",
+        "Pépin le Bref",
+        "Charles Martel"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quelle jeune femme a délivré Orléans en 1429 avant d'être brûlée à Rouen ?",
+      "explanation": "Brûlée en 1431 à 19 ans, elle a été canonisée en 1920.",
+      "type": "txt",
+      "accepted": [
+        "jeanne d arc",
+        "la pucelle",
+        "la pucelle d orleans"
+      ],
+      "rejected": [
+        "jeanne hachette",
+        "genevieve"
+      ],
+      "display": "Jeanne d'Arc"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "En quelle année a eu lieu la bataille d'Hastings ?",
+      "explanation": "Guillaume le Conquérant, duc de Normandie, y devient roi d'Angleterre. La tapisserie de Bayeux la raconte.",
+      "type": "num",
+      "answer": 1066,
+      "fullRange": [
+        1066,
+        1066
+      ],
+      "halfRange": [
+        1050,
+        1080
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quelle épidémie a tué entre un tiers et la moitié des Européens entre 1347 et 1352 ?",
+      "explanation": "Venue d'Asie par les routes commerciales, elle était transmise par les puces des rats.",
+      "type": "qcm",
+      "options": [
+        "La peste noire",
+        "Le choléra",
+        "La variole",
+        "La grippe espagnole"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "En quelle année les croisés prennent-ils Jérusalem, lors de la première croisade ?",
+      "explanation": "Quatre ans après l'appel du pape Urbain II à Clermont, en 1095.",
+      "type": "num",
+      "answer": 1099,
+      "fullRange": [
+        1099,
+        1099
+      ],
+      "halfRange": [
+        1085,
+        1115
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel marchand vénitien a raconté son voyage en Chine dans « Le Devisement du monde » ?",
+      "explanation": "Il l'a dicté en prison à Gênes vers 1298, au retour de 24 ans de voyage.",
+      "type": "txt",
+      "accepted": [
+        "marco polo",
+        "polo"
+      ],
+      "rejected": [
+        "christophe colomb",
+        "magellan",
+        "vasco de gama"
+      ],
+      "display": "Marco Polo"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quelle dynastie a régné sur la France de 987 à 1328 ?",
+      "explanation": "Fondée par Hugues Capet ; les Valois puis les Bourbons sont des branches de la même famille.",
+      "type": "qcm",
+      "options": [
+        "Les Capétiens directs",
+        "Les Carolingiens",
+        "Les Mérovingiens",
+        "Les Valois"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "En quelle année Constantinople est-elle prise par les Ottomans ?",
+      "explanation": "Une date souvent retenue comme la fin du Moyen Âge, la même année que la fin de la guerre de Cent Ans.",
+      "type": "num",
+      "answer": 1453,
+      "fullRange": [
+        1453,
+        1453
+      ],
+      "halfRange": [
+        1440,
+        1470
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel texte de 1215 limite pour la première fois le pouvoir du roi d'Angleterre ?",
+      "explanation": "Imposée à Jean sans Terre par ses barons révoltés.",
+      "type": "qcm",
+      "options": [
+        "La Grande Charte (Magna Carta)",
+        "Le Bill of Rights",
+        "L'Habeas Corpus",
+        "La Déclaration des droits"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel empire a été fondé par Gengis Khan au XIIIe siècle ?",
+      "explanation": "Le plus grand empire d'un seul tenant de l'histoire, de la Corée à la Hongrie.",
+      "type": "qcm",
+      "options": [
+        "L'Empire mongol",
+        "L'Empire ottoman",
+        "L'Empire perse",
+        "L'Empire moghol"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel roi de France était surnommé le Roi-Soleil ?",
+      "explanation": "72 ans de règne, de 1643 à 1715 : le plus long de l'histoire de France.",
+      "type": "qcm",
+      "options": [
+        "Louis XIV",
+        "Louis XIII",
+        "Louis XV",
+        "François Ier"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "En quelle année a eu lieu le massacre de la Saint-Barthélemy ?",
+      "explanation": "Dans la nuit du 24 août 1572, des milliers de protestants sont tués à Paris, puis en province.",
+      "type": "num",
+      "answer": 1572,
+      "fullRange": [
+        1572,
+        1572
+      ],
+      "halfRange": [
+        1560,
+        1585
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel navigateur portugais a lancé le premier tour du monde, achevé en 1522 ?",
+      "explanation": "Tué aux Philippines en 1521 ; c'est Juan Sebastián Elcano qui ramène le dernier navire.",
+      "type": "txt",
+      "accepted": [
+        "magellan",
+        "fernand de magellan",
+        "fernao de magalhaes"
+      ],
+      "rejected": [
+        "vasco de gama",
+        "christophe colomb",
+        "elcano"
+      ],
+      "display": "Fernand de Magellan"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quelle ville Pierre le Grand a-t-il fondée en 1703 pour en faire sa capitale ?",
+      "explanation": "Elle a été la capitale de la Russie de 1712 à 1918.",
+      "type": "qcm",
+      "options": [
+        "Saint-Pétersbourg",
+        "Moscou",
+        "Novgorod",
+        "Kiev"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel édit signé par Henri IV en 1598 accorde la liberté de culte aux protestants ?",
+      "explanation": "Louis XIV le révoque en 1685 par l'édit de Fontainebleau.",
+      "type": "qcm",
+      "options": [
+        "L'édit de Nantes",
+        "L'édit de Fontainebleau",
+        "L'édit de Villers-Cotterêts",
+        "L'édit de Paris"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "En quelle année les États-Unis ont-ils déclaré leur indépendance ?",
+      "explanation": "Le 4 juillet 1776, avec une déclaration rédigée surtout par Thomas Jefferson.",
+      "type": "num",
+      "answer": 1776,
+      "fullRange": [
+        1776,
+        1776
+      ],
+      "halfRange": [
+        1770,
+        1782
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Quel conquistador espagnol a fait tomber l'Empire aztèque en 1521 ?",
+      "explanation": "Francisco Pizarro, lui, a conquis l'Empire inca.",
+      "type": "txt",
+      "accepted": [
+        "hernan cortes",
+        "cortes",
+        "cortez",
+        "hernan cortez",
+        "fernand cortes"
+      ],
+      "rejected": [
+        "pizarro",
+        "francisco pizarro",
+        "colomb"
+      ],
+      "display": "Hernán Cortés"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel roi d'Angleterre a rompu avec Rome pour pouvoir divorcer, et s'est marié six fois ?",
+      "explanation": "Deux de ses épouses, Anne Boleyn et Catherine Howard, ont été décapitées.",
+      "type": "qcm",
+      "options": [
+        "Henri VIII",
+        "Henri VII",
+        "Édouard VI",
+        "Jacques Ier"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel château Louis XIV a-t-il transformé en résidence royale et siège du pouvoir ?",
+      "explanation": "La cour s'y installe officiellement en 1682.",
+      "type": "qcm",
+      "options": [
+        "Versailles",
+        "Fontainebleau",
+        "Chambord",
+        "Le Louvre"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "En quelle année la prise de Grenade achève-t-elle la Reconquista ?",
+      "explanation": "Les Rois catholiques en chassent le dernier émir, l'année même du premier voyage de Colomb.",
+      "type": "num",
+      "answer": 1492,
+      "fullRange": [
+        1492,
+        1492
+      ],
+      "halfRange": [
+        1480,
+        1500
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "En quelle année a eu lieu la bataille de Waterloo ?",
+      "explanation": "Le 18 juin 1815, en Belgique : Napoléon y perd définitivement le pouvoir.",
+      "type": "num",
+      "answer": 1815,
+      "fullRange": [
+        1815,
+        1815
+      ],
+      "halfRange": [
+        1810,
+        1820
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel président américain a aboli l'esclavage avant d'être assassiné en 1865 ?",
+      "explanation": "Le 13e amendement abolit l'esclavage en 1865 ; Lincoln est tué au théâtre Ford, à Washington.",
+      "type": "qcm",
+      "options": [
+        "Abraham Lincoln",
+        "George Washington",
+        "Ulysses Grant",
+        "Andrew Jackson"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel « chancelier de fer » a unifié l'Allemagne en 1871 ?",
+      "explanation": "L'Empire allemand est proclamé dans la galerie des Glaces de Versailles, en janvier 1871.",
+      "type": "txt",
+      "accepted": [
+        "bismarck",
+        "otto von bismarck"
+      ],
+      "rejected": [
+        "guillaume ier",
+        "metternich"
+      ],
+      "display": "Otto von Bismarck"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Comment appelle-t-on la révolution de juillet 1830 qui a renversé Charles X ?",
+      "explanation": "Trois journées qui portent Louis-Philippe au pouvoir, célébrées par « La Liberté guidant le peuple » de Delacroix.",
+      "type": "qcm",
+      "options": [
+        "Les Trois Glorieuses",
+        "La Commune",
+        "Le Printemps des peuples",
+        "La Fronde"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "En quelle année l'esclavage a-t-il été définitivement aboli en France ?",
+      "explanation": "Grâce à Victor Schœlcher, sous la IIe République. Une première abolition, en 1794, avait été annulée par Napoléon en 1802.",
+      "type": "num",
+      "answer": 1848,
+      "fullRange": [
+        1848,
+        1848
+      ],
+      "halfRange": [
+        1840,
+        1856
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Combien de jours a duré la Commune de Paris, en 1871 ?",
+      "explanation": "Du 18 mars au 28 mai 1871, jusqu'à la « Semaine sanglante ».",
+      "type": "num",
+      "answer": 72,
+      "fullRange": [
+        72,
+        72
+      ],
+      "halfRange": [
+        60,
+        85
+      ],
+      "unit": "jours"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quelle reine a donné son nom à une époque du XIXe siècle britannique ?",
+      "explanation": "Elle règne 63 ans, de 1837 à 1901.",
+      "type": "qcm",
+      "options": [
+        "Victoria",
+        "Élisabeth Ire",
+        "Anne",
+        "Mary"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Quel diplomate français a fait percer le canal de Suez, inauguré en 1869 ?",
+      "explanation": "Il échouera ensuite à Panama, canal terminé plus tard par les Américains.",
+      "type": "txt",
+      "accepted": [
+        "ferdinand de lesseps",
+        "lesseps",
+        "de lesseps"
+      ],
+      "rejected": [
+        "eiffel",
+        "gustave eiffel"
+      ],
+      "display": "Ferdinand de Lesseps"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quelle ruée vers l'or a attiré des centaines de milliers de chercheurs à partir de 1848 ?",
+      "explanation": "San Francisco passe d'environ 1 000 habitants à plus de 25 000 en deux ans.",
+      "type": "qcm",
+      "options": [
+        "Celle de Californie",
+        "Celle du Klondike",
+        "Celle d'Australie",
+        "Celle du Brésil"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel empereur français a été fait prisonnier à Sedan en 1870 ?",
+      "explanation": "Sa capture entraîne la chute du Second Empire et la proclamation de la IIIe République, le 4 septembre 1870.",
+      "type": "qcm",
+      "options": [
+        "Napoléon III",
+        "Napoléon Ier",
+        "Louis-Philippe",
+        "Charles X"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "En quelle année a eu lieu le débarquement en Normandie ?",
+      "explanation": "Le 6 juin 1944, le « D-Day », sur cinq plages entre le Cotentin et l'Orne.",
+      "type": "num",
+      "answer": 1944,
+      "fullRange": [
+        1944,
+        1944
+      ],
+      "halfRange": [
+        1942,
+        1946
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel paquebot a coulé en 1912 lors de son voyage inaugural ?",
+      "explanation": "Plus de 1 500 morts après la collision avec un iceberg, dans la nuit du 14 au 15 avril.",
+      "type": "qcm",
+      "options": [
+        "Le Titanic",
+        "Le Lusitania",
+        "Le Britannic",
+        "Le Queen Mary"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quel leader sud-africain a passé 27 ans en prison avant de devenir président en 1994 ?",
+      "explanation": "Prix Nobel de la paix en 1993, partagé avec Frederik de Klerk.",
+      "type": "txt",
+      "accepted": [
+        "nelson mandela",
+        "mandela",
+        "madiba"
+      ],
+      "rejected": [
+        "desmond tutu",
+        "de klerk"
+      ],
+      "display": "Nelson Mandela"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quelle crise de 1962 a mis les États-Unis et l'URSS au bord de la guerre nucléaire ?",
+      "explanation": "Treize jours d'octobre 1962, avant que Khrouchtchev accepte de retirer ses missiles.",
+      "type": "qcm",
+      "options": [
+        "La crise des missiles de Cuba",
+        "Le blocus de Berlin",
+        "La guerre de Corée",
+        "La crise de Suez"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "En quelle année les Françaises ont-elles voté pour la première fois ?",
+      "explanation": "Le droit de vote est accordé en avril 1944 ; elles votent pour la première fois aux municipales d'avril 1945.",
+      "type": "num",
+      "answer": 1945,
+      "fullRange": [
+        1944,
+        1945
+      ],
+      "halfRange": [
+        1940,
+        1950
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel pays a mis en orbite le premier satellite artificiel ?",
+      "explanation": "Spoutnik 1, le 4 octobre 1957, lance la course à l'espace.",
+      "type": "qcm",
+      "options": [
+        "L'URSS",
+        "Les États-Unis",
+        "La France",
+        "La Chine"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Comment s'appelait la ligne de fortifications française face à l'Allemagne dans les années 1930 ?",
+      "explanation": "En 1940, les Allemands l'ont contournée en passant par les Ardennes belges.",
+      "type": "txt",
+      "accepted": [
+        "ligne maginot",
+        "maginot"
+      ],
+      "rejected": [
+        "ligne siegfried",
+        "mur de l atlantique",
+        "ligne de demarcation"
+      ],
+      "display": "La ligne Maginot"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Sous quel président français la peine de mort a-t-elle été abolie, en 1981 ?",
+      "explanation": "La loi est portée par le garde des Sceaux Robert Badinter ; la dernière exécution datait de 1977.",
+      "type": "qcm",
+      "options": [
+        "François Mitterrand",
+        "Valéry Giscard d'Estaing",
+        "Jacques Chirac",
+        "Georges Pompidou"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "En quelle année l'URSS a-t-elle été dissoute ?",
+      "explanation": "Le 26 décembre 1991, au lendemain de la démission de Mikhaïl Gorbatchev.",
+      "type": "num",
+      "answer": 1991,
+      "fullRange": [
+        1991,
+        1991
+      ],
+      "halfRange": [
+        1989,
+        1993
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quel traité signé en 1992 a créé l'Union européenne ?",
+      "explanation": "Il prépare aussi la monnaie unique, l'euro, mise en circulation en 2002.",
+      "type": "qcm",
+      "options": [
+        "Le traité de Maastricht",
+        "Le traité de Rome",
+        "Le traité de Lisbonne",
+        "Le traité de Nice"
+      ],
+      "answerIndex": 0
+    }
+  ]
+}

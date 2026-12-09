@@ -1,0 +1,802 @@
+{
+  "id": "y2k",
+  "name": "Génération 2000",
+  "description": "La télé, les tubes, les jouets, les jeux et les téléphones de notre enfance.",
+  "categories": [
+    "Télé et dessins animés",
+    "Tubes des années 2000",
+    "Jouets et récré",
+    "Jeux vidéo rétro",
+    "Internet et téléphones"
+  ],
+  "position": 9,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quelle émission de TF1 lancée en 2001 a révélé Jenifer, Nolwenn Leroy et Grégory Lemarchal ?",
+      "explanation": "Jenifer gagne la première saison en 2002, Grégory Lemarchal la quatrième en 2004.",
+      "type": "qcm",
+      "options": [
+        "Star Academy",
+        "Popstars",
+        "Nouvelle Star",
+        "Loft Story"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Comment s'appelle l'éponge jaune qui vit dans un ananas sous la mer ?",
+      "explanation": "Créé par Stephen Hillenburg, un ancien biologiste marin ; son meilleur ami Patrick est une étoile de mer.",
+      "type": "txt",
+      "accepted": [
+        "bob l eponge",
+        "bob",
+        "spongebob",
+        "bob eponge"
+      ],
+      "rejected": [
+        "patrick",
+        "carlo"
+      ],
+      "display": "Bob l'éponge"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle émission de M6, lancée en avril 2001, a été la première téléréalité française ?",
+      "explanation": "Loana y devient une star ; Koh-Lanta arrive quelques mois plus tard sur TF1.",
+      "type": "qcm",
+      "options": [
+        "Loft Story",
+        "Koh-Lanta",
+        "Star Academy",
+        "Secret Story"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Combien de Teletubbies y a-t-il ?",
+      "explanation": "Tinky Winky, Dipsy, Laa-Laa et Po, apparus en 1997 sur la BBC.",
+      "type": "num",
+      "answer": 4,
+      "fullRange": [
+        4,
+        4
+      ],
+      "halfRange": [
+        3,
+        5
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Dans « Malcolm », comment s'appelle le plus jeune des frères au début de la série ?",
+      "explanation": "Jamie, le cinquième frère, naît à la fin de la saison 4.",
+      "type": "txt",
+      "accepted": [
+        "dewey"
+      ],
+      "rejected": [
+        "reese",
+        "francis",
+        "jamie",
+        "malcolm"
+      ],
+      "display": "Dewey"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Dans « Les Razmoket », quel est le prénom du meneur de la bande, un bébé chauve qui ne lâche jamais son tournevis ?",
+      "explanation": "Chuckie, son meilleur ami, est le rouquin peureux à lunettes.",
+      "type": "txt",
+      "accepted": [
+        "tommy",
+        "tommy pickles"
+      ],
+      "rejected": [
+        "chuckie",
+        "angelica",
+        "phil",
+        "lil"
+      ],
+      "display": "Tommy"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle série animée française suit des collégiens qui combattent XANA dans un monde virtuel ?",
+      "explanation": "Diffusée à partir de 2003 sur France 3 et Canal J.",
+      "type": "qcm",
+      "options": [
+        "Code Lyoko",
+        "Totally Spies",
+        "Wakfu",
+        "Oggy et les Cafards"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Dans « Kaamelott », quel acteur incarne le roi Arthur ?",
+      "explanation": "Il a aussi écrit, réalisé et composé la musique de la série, lancée sur M6 en 2005.",
+      "type": "txt",
+      "accepted": [
+        "alexandre astier",
+        "astier"
+      ],
+      "rejected": [
+        "franck pitiot",
+        "lionnel astier"
+      ],
+      "display": "Alexandre Astier"
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quelle actrice joue le double rôle de « Hannah Montana » ?",
+      "explanation": "Dans la série Disney Channel (2006-2011), son père est joué par son vrai père, Billy Ray Cyrus.",
+      "type": "qcm",
+      "options": [
+        "Miley Cyrus",
+        "Selena Gomez",
+        "Demi Lovato",
+        "Hilary Duff"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "En quelle année la TNT a-t-elle été lancée en France ?",
+      "explanation": "Le 31 mars 2005, avec notamment l'arrivée de W9, NRJ 12 et Direct 8.",
+      "type": "num",
+      "answer": 2005,
+      "fullRange": [
+        2005,
+        2005
+      ],
+      "halfRange": [
+        2003,
+        2007
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quelle chanteuse a sorti « Toxic » en 2004 ?",
+      "explanation": "Le titre lui a valu son premier Grammy, en 2005.",
+      "type": "qcm",
+      "options": [
+        "Britney Spears",
+        "Christina Aguilera",
+        "Beyoncé",
+        "Avril Lavigne"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel groupe de Los Angeles a chanté « In the End » ?",
+      "explanation": "Extrait de « Hybrid Theory » (2000), l'un des premiers albums les plus vendus du siècle.",
+      "type": "txt",
+      "accepted": [
+        "linkin park"
+      ],
+      "rejected": [
+        "green day",
+        "blink 182",
+        "evanescence",
+        "limp bizkit"
+      ],
+      "display": "Linkin Park"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "En quelle année est sorti « Dragostea Din Tei », le tube « Numa Numa » d'O-Zone ?",
+      "explanation": "Sorti en 2003, le titre du groupe moldave cartonne dans toute l'Europe en 2004.",
+      "type": "num",
+      "answer": 2003,
+      "fullRange": [
+        2003,
+        2004
+      ],
+      "halfRange": [
+        2001,
+        2006
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel DJ français a produit « When Love Takes Over » avec Kelly Rowland en 2009 ?",
+      "explanation": "Un remix du titre lui a valu un Grammy en 2010.",
+      "type": "qcm",
+      "options": [
+        "David Guetta",
+        "Bob Sinclar",
+        "Martin Solveig",
+        "Joachim Garraud"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel rappeur a chanté « Lose Yourself » en 2002 ?",
+      "explanation": "Tiré du film « 8 Mile » : le premier titre hip-hop à remporter l'Oscar de la meilleure chanson.",
+      "type": "qcm",
+      "options": [
+        "Eminem",
+        "50 Cent",
+        "Dr. Dre",
+        "Snoop Dogg"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quelle chanteuse a sorti « Moi… Lolita » en 2000 ?",
+      "explanation": "Écrite par Mylène Farmer et composée par Laurent Boutonnat.",
+      "type": "txt",
+      "accepted": [
+        "alizee"
+      ],
+      "rejected": [
+        "mylene farmer",
+        "jenifer",
+        "lorie",
+        "nadiya"
+      ],
+      "display": "Alizée"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel groupe a chanté « Mr. Brightside » ?",
+      "explanation": "Sorti en 2003-2004, il n'a presque jamais quitté les classements britanniques depuis.",
+      "type": "qcm",
+      "options": [
+        "The Killers",
+        "The Strokes",
+        "Franz Ferdinand",
+        "Arctic Monkeys"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "En quelle année est sorti « Crazy in Love » de Beyoncé et Jay-Z ?",
+      "explanation": "Le premier single solo de Beyoncé après Destiny's Child.",
+      "type": "num",
+      "answer": 2003,
+      "fullRange": [
+        2003,
+        2003
+      ],
+      "halfRange": [
+        2001,
+        2005
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Qui a chanté « Umbrella » en 2007 ?",
+      "explanation": "Avec Jay-Z ; le titre est resté dix semaines numéro un au Royaume-Uni.",
+      "type": "qcm",
+      "options": [
+        "Rihanna",
+        "Ciara",
+        "Nelly Furtado",
+        "Kelly Rowland"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quel groupe français a chanté « Le Chemin » en duo avec Sita, en 2003 ?",
+      "explanation": "Le titre a porté l'album du même nom vers les sommets.",
+      "type": "txt",
+      "accepted": [
+        "kyo"
+      ],
+      "rejected": [
+        "superbus",
+        "indochine",
+        "luke",
+        "pleymo"
+      ],
+      "display": "Kyo"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel animal virtuel japonais fallait-il nourrir sur un porte-clés ?",
+      "explanation": "Lancé par Bandai en 1996, il s'est vendu à des dizaines de millions d'exemplaires.",
+      "type": "qcm",
+      "options": [
+        "Le Tamagotchi",
+        "Le Furby",
+        "Le Pou-Pou",
+        "Le Nintendog"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Comment s'appelait la toupie de combat japonaise reine des cours de récré au début des années 2000 ?",
+      "explanation": "Un dessin animé du même nom accompagnait le jouet.",
+      "type": "txt",
+      "accepted": [
+        "beyblade",
+        "beyblades"
+      ],
+      "rejected": [
+        "toupie",
+        "yoyo",
+        "bakugan"
+      ],
+      "display": "Beyblade"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quelle peluche parlante de 1998 semblait apprendre à parler au fil des jours ?",
+      "explanation": "Elle ne faisait que débloquer des mots préprogrammés ; la NSA l'a même interdite dans ses locaux.",
+      "type": "qcm",
+      "options": [
+        "Le Furby",
+        "Le Tamagotchi",
+        "Teddy Ruxpin",
+        "Zhu Zhu Pet"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Combien de petits cubes visibles compte un Rubik's Cube 3 × 3 ?",
+      "explanation": "8 coins, 12 arêtes et 6 centres, pour plus de 43 milliards de milliards de combinaisons.",
+      "type": "num",
+      "answer": 26,
+      "fullRange": [
+        26,
+        26
+      ],
+      "halfRange": [
+        20,
+        30
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Dans « Yu-Gi-Oh! », quel monstre est la carte fétiche de Seto Kaiba ?",
+      "explanation": "Le Magicien Sombre est la carte de Yugi, et le Dragon Noir celle de Joey.",
+      "type": "qcm",
+      "options": [
+        "Le Dragon Blanc aux Yeux Bleus",
+        "Le Dragon Noir aux Yeux Rouges",
+        "Exodia",
+        "Le Magicien Sombre"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Comment s'appelaient les boules qui s'ouvraient en monstres au contact d'une carte magnétique (2007) ?",
+      "explanation": "Le jouet et sa série animée sont nés d'une collaboration entre le Japon et le Canada.",
+      "type": "txt",
+      "accepted": [
+        "bakugan",
+        "bakugans"
+      ],
+      "rejected": [
+        "beyblade",
+        "pokemon",
+        "gormiti"
+      ],
+      "display": "Bakugan"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Avec quel jouet fait-on « le tour du monde » ou « promener le chien » ?",
+      "explanation": "Des figures de base du yo-yo, revenu à la mode à la fin des années 1990.",
+      "type": "qcm",
+      "options": [
+        "Le yo-yo",
+        "Le diabolo",
+        "La toupie",
+        "Le bilboquet"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Combien de joueurs au maximum prévoit la règle d'une partie de Uno classique ?",
+      "explanation": "On distribue 7 cartes à chacun.",
+      "type": "num",
+      "answer": 10,
+      "fullRange": [
+        10,
+        10
+      ],
+      "halfRange": [
+        8,
+        12
+      ],
+      "unit": "joueurs"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Quelle entreprise a lancé les poupées Bratz en 2001 ?",
+      "explanation": "Elles ont tant fait d'ombre à Barbie que Mattel a attaqué MGA en justice.",
+      "type": "qcm",
+      "options": [
+        "MGA Entertainment",
+        "Mattel",
+        "Hasbro",
+        "Lego"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Comment s'appelaient les bracelets en silicone en forme d'animaux qu'on s'échangeait vers 2010 ?",
+      "explanation": "Ils reprenaient leur forme d'animal ou d'objet une fois retirés du poignet.",
+      "type": "qcm",
+      "options": [
+        "Les Silly Bandz",
+        "Les scoubidous",
+        "Les Loom bands",
+        "Les Pogs"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel jeu Nintendo de 2006 faisait faire du sport en agitant la manette ?",
+      "explanation": "Vendu avec la Wii, il dépasse les 80 millions d'exemplaires.",
+      "type": "qcm",
+      "options": [
+        "Wii Sports",
+        "Mario Kart Wii",
+        "Just Dance",
+        "Kinect Sports"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Comment s'appelle le hérisson bleu de Sega ?",
+      "explanation": "Créé en 1991 pour concurrencer Mario ; son ami renard à deux queues s'appelle Tails.",
+      "type": "txt",
+      "accepted": [
+        "sonic",
+        "sonic the hedgehog"
+      ],
+      "rejected": [
+        "shadow",
+        "tails",
+        "knuckles"
+      ],
+      "display": "Sonic"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "En quelle année est sortie la Nintendo DS ?",
+      "explanation": "Plus de 150 millions d'exemplaires : l'une des consoles les plus vendues de l'histoire.",
+      "type": "num",
+      "answer": 2004,
+      "fullRange": [
+        2004,
+        2004
+      ],
+      "halfRange": [
+        2002,
+        2006
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Dans « Les Sims », quelle langue inventée parlent les personnages ?",
+      "explanation": "Une langue sans vrais mots, pour que le jeu n'ait pas à être doublé.",
+      "type": "qcm",
+      "options": [
+        "Le simlish",
+        "Le simois",
+        "Le simspeak",
+        "Le sabir"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel jeu de 2004 a popularisé les MMORPG dans le monde, avec la Horde et l'Alliance ?",
+      "explanation": "Développé par Blizzard, il a compté plus de 12 millions d'abonnés à son apogée.",
+      "type": "qcm",
+      "options": [
+        "World of Warcraft",
+        "Dofus",
+        "Guild Wars",
+        "EverQuest"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Quel jeu en ligne français, sorti en 2004, se jouait avec des classes comme Iop, Crâ ou Eniripsa ?",
+      "explanation": "Créé par le studio roubaisien Ankama.",
+      "type": "txt",
+      "accepted": [
+        "dofus"
+      ],
+      "rejected": [
+        "wakfu",
+        "world of warcraft",
+        "ankama"
+      ],
+      "display": "Dofus"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quelle console portable de Nintendo est sortie en 2001 ?",
+      "explanation": "Elle succède à la Game Boy Color et accueille notamment « Pokémon Rubis et Saphir ».",
+      "type": "qcm",
+      "options": [
+        "La Game Boy Advance",
+        "La Game Boy Color",
+        "La Nintendo DS",
+        "La Virtual Boy"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Combien de millions d'exemplaires de PlayStation 2 se sont vendus, environ ?",
+      "explanation": "La console de salon la plus vendue de l'histoire.",
+      "type": "num",
+      "answer": 160,
+      "fullRange": [
+        150,
+        165
+      ],
+      "halfRange": [
+        120,
+        190
+      ],
+      "unit": "millions",
+      "inMillions": true
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Dans « Mario Kart », quel objet fonce droit sur le joueur en tête ?",
+      "explanation": "La carapace à épines, apparue dans « Mario Kart 64 » en 1996, hantise des leaders.",
+      "type": "qcm",
+      "options": [
+        "La carapace bleue",
+        "La carapace rouge",
+        "La banane",
+        "L'étoile"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel jeu de tir de Valve, en version 1.6 à partir de 2003, a fait vibrer les cybercafés ?",
+      "explanation": "Né en 1999 comme un mod de Half-Life, il oppose terroristes et antiterroristes.",
+      "type": "qcm",
+      "options": [
+        "Counter-Strike",
+        "Quake",
+        "Unreal Tournament",
+        "Call of Duty"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel téléphone Nokia sorti en 2000 était réputé indestructible ?",
+      "explanation": "Plus de 120 millions d'exemplaires, et le jeu Snake pour passer le temps.",
+      "type": "qcm",
+      "options": [
+        "Le Nokia 3310",
+        "Le Nokia 6600",
+        "Le Nokia N95",
+        "Le Nokia 8210"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quelle messagerie de Microsoft, avec ses « wizz », a été remplacée par Skype en 2013 ?",
+      "explanation": "Elle a compté plus de 300 millions d'utilisateurs.",
+      "type": "txt",
+      "accepted": [
+        "msn",
+        "msn messenger",
+        "windows live messenger",
+        "messenger"
+      ],
+      "rejected": [
+        "skype",
+        "icq",
+        "aim",
+        "yahoo messenger"
+      ],
+      "display": "MSN Messenger"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "En quelle année est sorti le premier iPhone ?",
+      "explanation": "Présenté par Steve Jobs en janvier 2007, sorti en juin aux États-Unis.",
+      "type": "num",
+      "answer": 2007,
+      "fullRange": [
+        2007,
+        2007
+      ],
+      "halfRange": [
+        2005,
+        2009
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quelle plateforme de blogs, reine des ados français vers 2005, était liée à une radio ?",
+      "explanation": "La plateforme de Skyrock a hébergé des millions de blogs.",
+      "type": "qcm",
+      "options": [
+        "Skyblog",
+        "Myspace",
+        "Blogspot",
+        "Over-blog"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "En quelle année Facebook a-t-il été lancé ?",
+      "explanation": "Par Mark Zuckerberg et ses camarades, d'abord réservé aux étudiants de Harvard.",
+      "type": "num",
+      "answer": 2004,
+      "fullRange": [
+        2004,
+        2004
+      ],
+      "halfRange": [
+        2002,
+        2006
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quel service de partage de musique a été fermé en 2001 après un procès de l'industrie du disque ?",
+      "explanation": "Lancé en 1999 par Shawn Fanning, alors âgé de 18 ans.",
+      "type": "txt",
+      "accepted": [
+        "napster"
+      ],
+      "rejected": [
+        "kazaa",
+        "emule",
+        "limewire",
+        "megaupload"
+      ],
+      "display": "Napster"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Combien de caractères pouvait contenir un SMS classique ?",
+      "explanation": "Les premiers tweets étaient limités à 140 caractères pour tenir dans un SMS avec le pseudo.",
+      "type": "num",
+      "answer": 160,
+      "fullRange": [
+        160,
+        160
+      ],
+      "halfRange": [
+        140,
+        180
+      ],
+      "unit": "caractères"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quelle est la toute première vidéo publiée sur YouTube, en 2005 ?",
+      "explanation": "19 secondes devant les éléphants du zoo de San Diego, postées par le cofondateur Jawed Karim.",
+      "type": "qcm",
+      "options": [
+        "Me at the zoo",
+        "Charlie bit my finger",
+        "Evolution of Dance",
+        "Gangnam Style"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quelle était la capacité d'une disquette 3,5 pouces classique, en Mo ?",
+      "explanation": "Pas même de quoi stocker une seule photo de smartphone d'aujourd'hui.",
+      "type": "num",
+      "answer": 1.44,
+      "fullRange": [
+        1.4,
+        1.5
+      ],
+      "halfRange": [
+        1,
+        2
+      ],
+      "unit": "Mo",
+      "pileMargin": 0.001
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quel service télématique français, ancêtre d'internet, a été coupé en 2012 ?",
+      "explanation": "Lancé au début des années 1980, il a fonctionné plus de trente ans.",
+      "type": "qcm",
+      "options": [
+        "Le Minitel",
+        "Le Bi-Bop",
+        "Le Tatoo",
+        "Numéris"
+      ],
+      "answerIndex": 0
+    }
+  ]
+}

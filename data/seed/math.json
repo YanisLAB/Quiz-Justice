@@ -1,0 +1,833 @@
+{
+  "id": "math",
+  "name": "Maths",
+  "description": "Calcul mental, géométrie, probabilités, nombres et culture maths.",
+  "categories": [
+    "Calcul mental",
+    "Géométrie",
+    "Probabilités",
+    "Nombres",
+    "Culture maths"
+  ],
+  "position": 2,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Combien font 15 × 15 ?",
+      "explanation": "Astuce : 1 × 2 = 2, puis on colle 25. Ça marche pour tous les nombres finissant par 5.",
+      "type": "num",
+      "answer": 225,
+      "fullRange": [
+        225,
+        225
+      ],
+      "halfRange": [
+        225,
+        225
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Combien font 25 % de 480 ?",
+      "explanation": "Un quart de 480.",
+      "type": "num",
+      "answer": 120,
+      "fullRange": [
+        120,
+        120
+      ],
+      "halfRange": [
+        120,
+        120
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Combien font 17 × 23 ?",
+      "explanation": "(20 − 3)(20 + 3) = 400 − 9 = 391.",
+      "type": "num",
+      "answer": 391,
+      "fullRange": [
+        391,
+        391
+      ],
+      "halfRange": [
+        391,
+        391
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle est la racine carrée de 1 764 ?",
+      "explanation": "42 × 42 = 1 764.",
+      "type": "num",
+      "answer": 42,
+      "fullRange": [
+        42,
+        42
+      ],
+      "halfRange": [
+        42,
+        42
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Combien vaut 2 puissance 10 ?",
+      "explanation": "C'est pour ça qu'un kilo-octet a longtemps valu 1 024 octets.",
+      "type": "num",
+      "answer": 1024,
+      "fullRange": [
+        1024,
+        1024
+      ],
+      "halfRange": [
+        1024,
+        1024
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien font 999 × 999 ?",
+      "explanation": "(1 000 − 1)² = 1 000 000 − 2 000 + 1.",
+      "type": "num",
+      "answer": 998001,
+      "fullRange": [
+        998001,
+        998001
+      ],
+      "halfRange": [
+        998001,
+        998001
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Combien vaut la somme de tous les entiers de 1 à 100 ?",
+      "explanation": "50 paires qui valent 101 chacune : l'astuce attribuée au jeune Gauss.",
+      "type": "num",
+      "answer": 5050,
+      "fullRange": [
+        5050,
+        5050
+      ],
+      "halfRange": [
+        5050,
+        5050
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Combien font 13² + 14² ?",
+      "explanation": "169 + 196 = 365, le nombre de jours d'une année.",
+      "type": "num",
+      "answer": 365,
+      "fullRange": [
+        365,
+        365
+      ],
+      "halfRange": [
+        365,
+        365
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Combien vaut 7! (factorielle 7) ?",
+      "explanation": "7 × 6 × 5 × 4 × 3 × 2 × 1.",
+      "type": "num",
+      "answer": 5040,
+      "fullRange": [
+        5040,
+        5040
+      ],
+      "halfRange": [
+        5040,
+        5040
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Combien vaut 1/8 en pourcentage ?",
+      "explanation": "1/8 = 0,125.",
+      "type": "num",
+      "answer": 12.5,
+      "fullRange": [
+        12.5,
+        12.5
+      ],
+      "halfRange": [
+        12.5,
+        12.5
+      ],
+      "unit": "%"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quelle est la somme des angles intérieurs d'un hexagone, en degrés ?",
+      "explanation": "(6 − 2) × 180 = 720.",
+      "type": "num",
+      "answer": 720,
+      "fullRange": [
+        720,
+        720
+      ],
+      "halfRange": [
+        720,
+        720
+      ],
+      "unit": "°"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Combien de diagonales possède un hexagone ?",
+      "explanation": "n(n − 3)/2 = 6 × 3 / 2 = 9.",
+      "type": "num",
+      "answer": 9,
+      "fullRange": [
+        9,
+        9
+      ],
+      "halfRange": [
+        9,
+        9
+      ],
+      "unit": ""
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quelle formule donne l'aire d'un disque de rayon r ?",
+      "explanation": "2πr est le périmètre, 4πr² l'aire d'une sphère.",
+      "type": "qcm",
+      "options": [
+        "πr²",
+        "2πr",
+        "πr³",
+        "4πr²"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Un triangle rectangle a des côtés de 6 et 8 autour de l'angle droit. Combien mesure l'hypoténuse ?",
+      "explanation": "6² + 8² = 36 + 64 = 100, et √100 = 10.",
+      "type": "num",
+      "answer": 10,
+      "fullRange": [
+        10,
+        10
+      ],
+      "halfRange": [
+        10,
+        10
+      ],
+      "unit": ""
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Combien d'arêtes possède un cube ?",
+      "explanation": "Avec 8 sommets et 6 faces : 8 − 12 + 6 = 2, la formule d'Euler.",
+      "type": "num",
+      "answer": 12,
+      "fullRange": [
+        12,
+        12
+      ],
+      "halfRange": [
+        12,
+        12
+      ],
+      "unit": ""
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Combien existe-t-il de solides de Platon (polyèdres réguliers convexes) ?",
+      "explanation": "Tétraèdre, cube, octaèdre, dodécaèdre et icosaèdre.",
+      "type": "qcm",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "8"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel est le volume d'un cube de 3 cm d'arête ?",
+      "explanation": "3 × 3 × 3 = 27.",
+      "type": "num",
+      "answer": 27,
+      "fullRange": [
+        27,
+        27
+      ],
+      "halfRange": [
+        27,
+        27
+      ],
+      "unit": "cm³"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Combien de faces possède un icosaèdre régulier ?",
+      "explanation": "Vingt triangles équilatéraux : la forme des dés à 20 faces.",
+      "type": "num",
+      "answer": 20,
+      "fullRange": [
+        20,
+        20
+      ],
+      "halfRange": [
+        20,
+        20
+      ],
+      "unit": ""
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quelle courbe obtient-on en coupant un cône par un plan oblique qui ne touche pas sa base ?",
+      "explanation": "Parallèle à une génératrice, on obtient une parabole ; plus incliné encore, une hyperbole.",
+      "type": "qcm",
+      "options": [
+        "Une ellipse",
+        "Une parabole",
+        "Une hyperbole",
+        "Un cercle"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Combien de degrés vaut un angle de π/3 radians ?",
+      "explanation": "π radians valent 180°, donc π/3 = 60°.",
+      "type": "num",
+      "answer": 60,
+      "fullRange": [
+        60,
+        60
+      ],
+      "halfRange": [
+        60,
+        60
+      ],
+      "unit": "°"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quelle est la probabilité d'obtenir deux fois pile en lançant deux fois une pièce ?",
+      "explanation": "1/2 × 1/2 = 1/4.",
+      "type": "qcm",
+      "options": [
+        "1/4",
+        "1/2",
+        "1/3",
+        "1/8"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Avec deux dés à six faces, de combien de façons peut-on obtenir une somme de 7 ?",
+      "explanation": "1+6, 2+5, 3+4, 4+3, 5+2, 6+1 : c'est la somme la plus probable.",
+      "type": "num",
+      "answer": 6,
+      "fullRange": [
+        6,
+        6
+      ],
+      "halfRange": [
+        6,
+        6
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quelle est la moyenne de 4, 8 et 15 ?",
+      "explanation": "27 / 3 = 9.",
+      "type": "num",
+      "answer": 9,
+      "fullRange": [
+        9,
+        9
+      ],
+      "halfRange": [
+        9,
+        9
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quelle est la médiane de la série 3, 7, 1, 9, 5 ?",
+      "explanation": "Rangée dans l'ordre (1, 3, 5, 7, 9), la valeur du milieu est 5.",
+      "type": "num",
+      "answer": 5,
+      "fullRange": [
+        5,
+        5
+      ],
+      "halfRange": [
+        5,
+        5
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "À partir de combien de personnes la probabilité que deux d'entre elles aient le même anniversaire dépasse-t-elle 50 % ?",
+      "explanation": "Le paradoxe des anniversaires : avec 23 personnes, on est déjà à environ 50,7 %.",
+      "type": "num",
+      "answer": 23,
+      "fullRange": [
+        23,
+        23
+      ],
+      "halfRange": [
+        20,
+        30
+      ],
+      "unit": "personnes"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Combien de mains différentes de 5 cartes peut-on tirer d'un jeu de 52 cartes ?",
+      "explanation": "C(52, 5) = 2 598 960.",
+      "type": "num",
+      "answer": 2598960,
+      "fullRange": [
+        2598960,
+        2598960
+      ],
+      "halfRange": [
+        2500000,
+        2700000
+      ],
+      "unit": "mains"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quelle est la probabilité de tirer un as dans un jeu de 52 cartes ?",
+      "explanation": "4 as sur 52 cartes, soit 1/13.",
+      "type": "qcm",
+      "options": [
+        "1/13",
+        "1/4",
+        "1/52",
+        "4/13"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "De combien de façons différentes peut-on ranger 5 livres sur une étagère ?",
+      "explanation": "5! = 120.",
+      "type": "num",
+      "answer": 120,
+      "fullRange": [
+        120,
+        120
+      ],
+      "halfRange": [
+        120,
+        120
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Jeu de Monty Hall : vous choisissez une porte sur trois, l'animateur ouvre une porte perdante parmi les deux autres. Que faire ?",
+      "explanation": "Le premier choix n'a qu'une chance sur 3 d'être bon ; les 2 chances sur 3 restantes se reportent sur l'autre porte.",
+      "type": "qcm",
+      "options": [
+        "Changer : 2 chances sur 3 de gagner",
+        "Garder : 2 chances sur 3 de gagner",
+        "Peu importe : c'est 50/50",
+        "Changer : 3 chances sur 4 de gagner"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Combien de façons existe-t-il de choisir 5 numéros parmi 49, sans tenir compte de l'ordre ?",
+      "explanation": "C(49, 5) = 1 906 884.",
+      "type": "num",
+      "answer": 1906884,
+      "fullRange": [
+        1906884,
+        1906884
+      ],
+      "halfRange": [
+        1800000,
+        2000000
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel est le plus petit nombre premier ?",
+      "explanation": "C'est aussi le seul nombre premier pair. 1 n'est pas premier.",
+      "type": "num",
+      "answer": 2,
+      "fullRange": [
+        2,
+        2
+      ],
+      "halfRange": [
+        2,
+        2
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Lequel de ces nombres est premier ?",
+      "explanation": "51 = 3 × 17, 57 = 3 × 19 et 87 = 3 × 29.",
+      "type": "qcm",
+      "options": [
+        "89",
+        "51",
+        "57",
+        "87"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Combien de chiffres faut-il pour écrire un milliard ?",
+      "explanation": "Un 1 suivi de neuf zéros.",
+      "type": "num",
+      "answer": 10,
+      "fullRange": [
+        10,
+        10
+      ],
+      "halfRange": [
+        10,
+        10
+      ],
+      "unit": "chiffres"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel est le PGCD de 84 et 126 ?",
+      "explanation": "84 = 2² × 3 × 7 et 126 = 2 × 3² × 7, donc PGCD = 2 × 3 × 7 = 42.",
+      "type": "num",
+      "answer": 42,
+      "fullRange": [
+        42,
+        42
+      ],
+      "halfRange": [
+        42,
+        42
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel est le PPCM de 12 et 18 ?",
+      "explanation": "Le plus petit multiple commun : 36 = 3 × 12 = 2 × 18.",
+      "type": "num",
+      "answer": 36,
+      "fullRange": [
+        36,
+        36
+      ],
+      "halfRange": [
+        36,
+        36
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Combien de diviseurs possède 36 ?",
+      "explanation": "1, 2, 3, 4, 6, 9, 12, 18 et 36. Un carré parfait a toujours un nombre impair de diviseurs.",
+      "type": "num",
+      "answer": 9,
+      "fullRange": [
+        9,
+        9
+      ],
+      "halfRange": [
+        9,
+        9
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Par combien de zéros se termine 10! (factorielle 10) ?",
+      "explanation": "10! = 3 628 800 : deux facteurs 5 (dans 5 et 10), donc deux zéros.",
+      "type": "num",
+      "answer": 2,
+      "fullRange": [
+        2,
+        2
+      ],
+      "halfRange": [
+        2,
+        2
+      ],
+      "unit": "zéros"
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Que vaut 0,999… (le 9 se répète à l'infini) ?",
+      "explanation": "Si x = 0,999…, alors 10x − x = 9, donc x = 1.",
+      "type": "qcm",
+      "options": [
+        "Exactement 1",
+        "Un tout petit peu moins que 1",
+        "0,999",
+        "Ce n'est pas un vrai nombre"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Combien vaut 2⁰ + 2¹ + 2² + 2³ ?",
+      "explanation": "1 + 2 + 4 + 8 = 15, soit 2⁴ − 1.",
+      "type": "num",
+      "answer": 15,
+      "fullRange": [
+        15,
+        15
+      ],
+      "halfRange": [
+        15,
+        15
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Comment s'écrit 13 en binaire ?",
+      "explanation": "8 + 4 + 1 = 13, donc 1101.",
+      "type": "num",
+      "answer": 1101,
+      "fullRange": [
+        1101,
+        1101
+      ],
+      "halfRange": [
+        1101,
+        1101
+      ],
+      "unit": ""
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quelle est la bonne valeur approchée de π ?",
+      "explanation": "π ≈ 3,14159 26535…",
+      "type": "qcm",
+      "options": [
+        "3,14159",
+        "3,15926",
+        "3,41592",
+        "3,12159"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel mathématicien grec a donné son nom au théorème a² + b² = c² ?",
+      "explanation": "Le résultat était connu des Babyloniens plus de mille ans avant lui.",
+      "type": "txt",
+      "accepted": [
+        "pythagore",
+        "pythagoras"
+      ],
+      "rejected": [
+        "thales",
+        "euclide",
+        "archimede"
+      ],
+      "display": "Pythagore"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quel mathématicien a popularisé la notation e et la célèbre identité e^(iπ) + 1 = 0 ?",
+      "explanation": "Le Suisse Euler est l'un des mathématiciens les plus prolifiques de l'histoire.",
+      "type": "qcm",
+      "options": [
+        "Leonhard Euler",
+        "Carl Friedrich Gauss",
+        "Isaac Newton",
+        "Gottfried Leibniz"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Comment appelle-t-on le nombre (1 + √5) / 2 ≈ 1,618 ?",
+      "explanation": "On le note φ. Le rapport de deux termes consécutifs de la suite de Fibonacci s'en approche.",
+      "type": "txt",
+      "accepted": [
+        "nombre d or",
+        "phi",
+        "golden ratio",
+        "section doree",
+        "proportion doree",
+        "divine proportion"
+      ],
+      "rejected": [
+        "pi",
+        "nombre e"
+      ],
+      "display": "Le nombre d'or"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quelle distinction est souvent appelée le « Nobel des mathématiques » ?",
+      "explanation": "Remise tous les quatre ans à des mathématiciens de moins de 40 ans.",
+      "type": "qcm",
+      "options": [
+        "La médaille Fields",
+        "Le prix Abel",
+        "Le prix Wolf",
+        "Le prix Turing"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Combien vaut la somme infinie 1 + 1/2 + 1/4 + 1/8 + … ?",
+      "explanation": "Chaque terme comble la moitié de ce qui reste pour atteindre 2.",
+      "type": "num",
+      "answer": 2,
+      "fullRange": [
+        2,
+        2
+      ],
+      "halfRange": [
+        2,
+        2
+      ],
+      "unit": ""
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quel problème du millénaire Grigori Perelman a-t-il résolu ?",
+      "explanation": "Il a refusé la médaille Fields en 2006 et le prix d'un million de dollars en 2010.",
+      "type": "qcm",
+      "options": [
+        "La conjecture de Poincaré",
+        "L'hypothèse de Riemann",
+        "P = NP ?",
+        "Les équations de Navier-Stokes"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Comment appelle-t-on un nombre égal à la somme de ses diviseurs autres que lui-même, comme 6 ou 28 ?",
+      "explanation": "6 = 1 + 2 + 3 et 28 = 1 + 2 + 4 + 7 + 14.",
+      "type": "txt",
+      "accepted": [
+        "nombre parfait",
+        "parfait"
+      ],
+      "rejected": [
+        "nombre premier",
+        "premier",
+        "nombre amical",
+        "amical",
+        "nombre abondant",
+        "abondant"
+      ],
+      "display": "Un nombre parfait"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Que vaut i², où i est l'unité imaginaire ?",
+      "explanation": "C'est la définition même de i.",
+      "type": "qcm",
+      "options": [
+        "−1",
+        "1",
+        "i",
+        "0"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Combien y a-t-il de nombres premiers entre 1 et 50 ?",
+      "explanation": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 et 47.",
+      "type": "num",
+      "answer": 15,
+      "fullRange": [
+        15,
+        15
+      ],
+      "halfRange": [
+        13,
+        17
+      ],
+      "unit": ""
+    }
+  ]
+}

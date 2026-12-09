@@ -57,3 +57,46 @@ export function fromLegacyQuestion(q: LegacyQuestion): Question {
       throw new Error(`Type inconnu ${String(q.t)} : ${String(q.q)}`);
   }
 }
+
+/** The exact inverse of `fromLegacyQuestion`, to prove the conversion loses nothing. */
+export function toLegacyQuestion(question: Question): LegacyQuestion {
+  const { category: c, level: l, text: q, explanation: x } = question;
+  switch (question.type) {
+    case 'qcm':
+      return { c, l, t: 'qcm', q, o: question.options, a: question.answerIndex, x };
+    case 'txt':
+      return {
+        c,
+        l,
+        t: 'txt',
+        q,
+        acc: question.accepted,
+        rej: question.rejected,
+        show: question.display,
+        x,
+      };
+    case 'num': {
+      const out: LegacyQuestion = {
+        c,
+        l,
+        t: 'num',
+        q,
+        ans: question.answer,
+        f: question.fullRange,
+        h: question.halfRange,
+        u: question.unit,
+        x,
+      };
+      if (question.display !== undefined) out.show = question.display;
+      if (question.year) out.yr = 1;
+      if (question.hoursMinutes) out.hm = 1;
+      if (question.minutesSeconds) out.ms = 1;
+      if (question.inMillions) out.mm = 1;
+      if (question.pileMargin !== undefined) out.pk = question.pileMargin;
+      if (question.conversions) {
+        out.alt = question.conversions.map(({ factor, label }) => [factor, label]);
+      }
+      return out;
+    }
+  }
+}

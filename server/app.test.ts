@@ -5,6 +5,9 @@ import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from './app';
 import { loadConfig } from './config';
+import { testRepos } from './test-support';
+
+const deps = () => ({ repos: testRepos(false), hostAuth: { isHost: () => false } });
 
 describe('HTTP app with a client build', () => {
   let root: string;
@@ -16,7 +19,7 @@ describe('HTTP app with a client build', () => {
     mkdirSync(join(clientDir, 'assets'), { recursive: true });
     writeFileSync(join(clientDir, 'index.html'), '<!doctype html><title>Quiz</title>');
     writeFileSync(join(clientDir, 'assets/app-123.js'), 'console.log(1)');
-    app = await buildApp(loadConfig({ HOST_CODE: 'abc' }, root));
+    app = await buildApp(loadConfig({ HOST_CODE: 'abc' }, root), deps());
   });
 
   afterAll(async () => {
@@ -58,7 +61,7 @@ describe('HTTP app with a client build', () => {
 
 describe('HTTP app without a client build', () => {
   it('still serves the API', async () => {
-    const app = await buildApp(loadConfig({ GEMINI_API_KEY: 'key' }, '/nonexistent'));
+    const app = await buildApp(loadConfig({ GEMINI_API_KEY: 'key' }, '/nonexistent'), deps());
     expect((await app.inject('/api/config')).json()).toEqual({
       gemini: true,
       hostCodeRequired: false,

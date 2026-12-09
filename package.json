@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p client",
     "test": "vitest run",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "seed:extract": "tsx scripts/extract-seed.ts"
   },
   "dependencies": {
     "@fastify/static": "^11.0.0",

@@ -1,0 +1,831 @@
+{
+  "id": "cg",
+  "name": "Culture G",
+  "description": "Histoire, géographie, arts, langue française et sport.",
+  "categories": [
+    "Histoire",
+    "Géographie",
+    "Arts et lettres",
+    "Langue française",
+    "Sport"
+  ],
+  "position": 1,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "En quelle année a eu lieu la prise de la Bastille ?",
+      "explanation": "Le 14 juillet 1789, devenu fête nationale en 1880.",
+      "type": "num",
+      "answer": 1789,
+      "fullRange": [
+        1789,
+        1789
+      ],
+      "halfRange": [
+        1785,
+        1793
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Qui a été le premier président de la Ve République ?",
+      "explanation": "Élu en décembre 1958. René Coty était le dernier président de la IVe République.",
+      "type": "qcm",
+      "options": [
+        "Charles de Gaulle",
+        "René Coty",
+        "Georges Pompidou",
+        "Vincent Auriol"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "En quelle année est tombé le mur de Berlin ?",
+      "explanation": "Le 9 novembre 1989. L'Allemagne est réunifiée moins d'un an plus tard.",
+      "type": "num",
+      "answer": 1989,
+      "fullRange": [
+        1989,
+        1989
+      ],
+      "halfRange": [
+        1987,
+        1991
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel empereur a fini sa vie en exil sur l'île de Sainte-Hélène ?",
+      "explanation": "Il y meurt en 1821, six ans après Waterloo.",
+      "type": "txt",
+      "accepted": [
+        "napoleon",
+        "napoleon bonaparte",
+        "napoleon ier",
+        "napoleon 1er",
+        "bonaparte"
+      ],
+      "rejected": [
+        "napoleon iii",
+        "louis xviii",
+        "charles x"
+      ],
+      "display": "Napoléon Ier"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle reine de France était surnommée « l'Autrichienne » ?",
+      "explanation": "Fille de l'impératrice Marie-Thérèse, elle est guillotinée en 1793.",
+      "type": "qcm",
+      "options": [
+        "Marie-Antoinette",
+        "Catherine de Médicis",
+        "Anne d'Autriche",
+        "Marie de Médicis"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",
+      "explanation": "Le 12 octobre 1492, aux Bahamas, en pensant arriver en Asie.",
+      "type": "num",
+      "answer": 1492,
+      "fullRange": [
+        1492,
+        1492
+      ],
+      "halfRange": [
+        1488,
+        1496
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel traité signé en 1919 a mis fin à la Première Guerre mondiale avec l'Allemagne ?",
+      "explanation": "Signé dans la galerie des Glaces le 28 juin 1919, cinq ans jour pour jour après l'attentat de Sarajevo.",
+      "type": "qcm",
+      "options": [
+        "Le traité de Versailles",
+        "Le traité de Trianon",
+        "Le traité de Saint-Germain",
+        "Le traité de Brest-Litovsk"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel pharaon a été retrouvé en 1922 par Howard Carter dans une tombe presque intacte ?",
+      "explanation": "Un pharaon mort jeune et plutôt mineur : sa tombe est célèbre parce qu'elle avait échappé aux pillards.",
+      "type": "txt",
+      "accepted": [
+        "toutankhamon",
+        "toutankamon",
+        "tutankhamun",
+        "toutankhamoun"
+      ],
+      "rejected": [
+        "ramses",
+        "ramses ii",
+        "kheops",
+        "akhenaton",
+        "cleopatre"
+      ],
+      "display": "Toutânkhamon"
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien d'années a réellement duré la guerre de Cent Ans ?",
+      "explanation": "De 1337 à 1453, avec de longues trêves.",
+      "type": "num",
+      "answer": 116,
+      "fullRange": [
+        116,
+        116
+      ],
+      "halfRange": [
+        100,
+        130
+      ],
+      "unit": "ans"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Qui fut le dernier tsar de Russie ?",
+      "explanation": "Il abdique en 1917 et il est exécuté avec sa famille en 1918.",
+      "type": "qcm",
+      "options": [
+        "Nicolas II",
+        "Alexandre III",
+        "Pierre le Grand",
+        "Ivan le Terrible"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quelle est la capitale de l'Australie ?",
+      "explanation": "Une ville bâtie pour départager Sydney et Melbourne, qui se disputaient le titre.",
+      "type": "qcm",
+      "options": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel est le plus long fleuve de France ?",
+      "explanation": "Environ 1 000 km, de l'Ardèche jusqu'à l'Atlantique.",
+      "type": "txt",
+      "accepted": [
+        "loire"
+      ],
+      "rejected": [
+        "seine",
+        "rhone",
+        "garonne",
+        "rhin",
+        "dordogne"
+      ],
+      "display": "La Loire"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Combien de pays compte l'Union européenne ?",
+      "explanation": "Depuis la sortie du Royaume-Uni, le 31 janvier 2020.",
+      "type": "num",
+      "answer": 27,
+      "fullRange": [
+        27,
+        27
+      ],
+      "halfRange": [
+        25,
+        29
+      ],
+      "unit": "pays"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quel pays compte le plus de fuseaux horaires, territoires d'outre-mer compris ?",
+      "explanation": "Douze fuseaux grâce à ses territoires répartis sur tous les océans, contre onze pour la Russie.",
+      "type": "qcm",
+      "options": [
+        "La France",
+        "La Russie",
+        "Les États-Unis",
+        "Le Royaume-Uni"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel est le plus grand désert chaud du monde ?",
+      "explanation": "Environ 9 millions de km². Le plus grand désert tout court est l'Antarctique.",
+      "type": "txt",
+      "accepted": [
+        "sahara"
+      ],
+      "rejected": [
+        "gobi",
+        "kalahari",
+        "antarctique",
+        "desert d arabie",
+        "atacama"
+      ],
+      "display": "Le Sahara"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel pays est le plus peuplé du monde depuis 2023 ?",
+      "explanation": "Selon l'ONU, l'Inde a dépassé la Chine en 2023, avec plus de 1,4 milliard d'habitants.",
+      "type": "qcm",
+      "options": [
+        "L'Inde",
+        "La Chine",
+        "Les États-Unis",
+        "L'Indonésie"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quelle est l'altitude du mont Blanc, en mètres ?",
+      "explanation": "Environ 4 806 m : la calotte de glace du sommet fait varier la mesure de quelques mètres.",
+      "type": "num",
+      "answer": 4806,
+      "fullRange": [
+        4790,
+        4820
+      ],
+      "halfRange": [
+        4700,
+        4900
+      ],
+      "unit": "m",
+      "display": "Environ 4 806 m"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel détroit sépare l'Espagne du Maroc ?",
+      "explanation": "Il ne mesure qu'environ 14 km de large à son point le plus étroit.",
+      "type": "qcm",
+      "options": [
+        "Le détroit de Gibraltar",
+        "Le Bosphore",
+        "Le détroit d'Ormuz",
+        "Le détroit de Magellan"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quelle est la plus grande île du monde, hors continents ?",
+      "explanation": "Environ 2,1 millions de km², près de quatre fois la France. Il dépend du Danemark.",
+      "type": "txt",
+      "accepted": [
+        "groenland",
+        "greenland"
+      ],
+      "rejected": [
+        "australie",
+        "nouvelle guinee",
+        "borneo",
+        "madagascar",
+        "islande"
+      ],
+      "display": "Le Groenland"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Avec combien de pays la France métropolitaine a-t-elle une frontière terrestre ?",
+      "explanation": "Belgique, Luxembourg, Allemagne, Suisse, Italie, Monaco, Andorre et Espagne.",
+      "type": "num",
+      "answer": 8,
+      "fullRange": [
+        8,
+        8
+      ],
+      "halfRange": [
+        6,
+        10
+      ],
+      "unit": "pays"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Qui a peint « La Joconde » ?",
+      "explanation": "Peinte au début du XVIe siècle, elle est au Louvre depuis la Révolution.",
+      "type": "qcm",
+      "options": [
+        "Léonard de Vinci",
+        "Michel-Ange",
+        "Raphaël",
+        "Botticelli"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Qui a écrit « Les Misérables » ?",
+      "explanation": "Publié en 1862, pendant son exil à Guernesey.",
+      "type": "txt",
+      "accepted": [
+        "victor hugo",
+        "hugo"
+      ],
+      "rejected": [
+        "emile zola",
+        "zola",
+        "balzac",
+        "alexandre dumas",
+        "dumas",
+        "flaubert"
+      ],
+      "display": "Victor Hugo"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel peintre s'est tranché une partie de l'oreille en 1888 ?",
+      "explanation": "À Arles, après une dispute avec Gauguin.",
+      "type": "qcm",
+      "options": [
+        "Vincent van Gogh",
+        "Paul Gauguin",
+        "Claude Monet",
+        "Paul Cézanne"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "En quelle année la tour Eiffel a-t-elle été inaugurée ?",
+      "explanation": "Pour l'Exposition universelle de 1889, centenaire de la Révolution.",
+      "type": "num",
+      "answer": 1889,
+      "fullRange": [
+        1889,
+        1889
+      ],
+      "halfRange": [
+        1885,
+        1893
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel écrivain a créé le gentleman cambrioleur Arsène Lupin ?",
+      "explanation": "Le personnage apparaît en 1905. La série « Lupin » avec Omar Sy l'a remis à la mode.",
+      "type": "txt",
+      "accepted": [
+        "maurice leblanc",
+        "leblanc"
+      ],
+      "rejected": [
+        "gaston leroux",
+        "leroux",
+        "arthur conan doyle",
+        "conan doyle",
+        "jules verne"
+      ],
+      "display": "Maurice Leblanc"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Dans quel musée est exposée « La Nuit étoilée » de Van Gogh ?",
+      "explanation": "Le MoMA la possède depuis 1941. Orsay expose une autre toile, « La Nuit étoilée sur le Rhône ».",
+      "type": "qcm",
+      "options": [
+        "Le MoMA, à New York",
+        "Le musée d'Orsay, à Paris",
+        "Le musée Van Gogh, à Amsterdam",
+        "Le Rijksmuseum, à Amsterdam"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "À quel mouvement artistique appartient Salvador Dalí ?",
+      "explanation": "Ses montres molles de « La Persistance de la mémoire » en sont une icône.",
+      "type": "qcm",
+      "options": [
+        "Le surréalisme",
+        "Le cubisme",
+        "L'impressionnisme",
+        "Le fauvisme"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Qui a écrit « L'Étranger » (1942) ?",
+      "explanation": "Camus a reçu le prix Nobel de littérature en 1957, à 44 ans.",
+      "type": "txt",
+      "accepted": [
+        "albert camus",
+        "camus"
+      ],
+      "rejected": [
+        "jean paul sartre",
+        "sartre",
+        "andre gide",
+        "gide",
+        "boris vian"
+      ],
+      "display": "Albert Camus"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Combien de vers compte un sonnet ?",
+      "explanation": "Deux quatrains puis deux tercets.",
+      "type": "num",
+      "answer": 14,
+      "fullRange": [
+        14,
+        14
+      ],
+      "halfRange": [
+        12,
+        16
+      ],
+      "unit": "vers"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel compositeur, devenu sourd, a écrit la Neuvième Symphonie et son « Hymne à la joie » ?",
+      "explanation": "Créée en 1824 à Vienne. L'« Ode à la joie » est aujourd'hui l'hymne de l'Union européenne.",
+      "type": "qcm",
+      "options": [
+        "Ludwig van Beethoven",
+        "Wolfgang Amadeus Mozart",
+        "Johannes Brahms",
+        "Joseph Haydn"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel est le pluriel correct de « un festival » ?",
+      "explanation": "Comme bal, carnaval, chacal ou récital, il échappe à la règle des noms en -al.",
+      "type": "qcm",
+      "options": [
+        "Des festivals",
+        "Des festivaux",
+        "Des festivales",
+        "Des festivaus"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Comment appelle-t-on un mot qui se lit dans les deux sens, comme « radar » ?",
+      "explanation": "Ça marche aussi avec des phrases : « Ésope reste ici et se repose ».",
+      "type": "txt",
+      "accepted": [
+        "palindrome"
+      ],
+      "rejected": [
+        "anagramme",
+        "homonyme",
+        "oxymore",
+        "acronyme"
+      ],
+      "display": "Un palindrome"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Que signifie « procrastiner » ?",
+      "explanation": "Du latin pro (pour) et crastinus (du lendemain).",
+      "type": "qcm",
+      "options": [
+        "Remettre à plus tard",
+        "Parler en dormant",
+        "Exagérer ses mérites",
+        "Se plaindre sans cesse"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Lequel de ces mots est correctement orthographié ?",
+      "explanation": "Un l, deux p : développer, développement.",
+      "type": "qcm",
+      "options": [
+        "Développement",
+        "Dévelopement",
+        "Dévellopement",
+        "Développemment"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quelle figure de style associe deux mots contradictoires, comme « une obscure clarté » ?",
+      "explanation": "L'exemple vient du « Cid » de Corneille : « Cette obscure clarté qui tombe des étoiles ».",
+      "type": "txt",
+      "accepted": [
+        "oxymore",
+        "oxymoron"
+      ],
+      "rejected": [
+        "antithese",
+        "paradoxe",
+        "metaphore",
+        "litote",
+        "pleonasme"
+      ],
+      "display": "L'oxymore"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel mot de 25 lettres est souvent cité comme le plus long du français courant ?",
+      "explanation": "Certains dictionnaires admettent des mots encore plus longs, comme « intergouvernementalisations » (27 lettres).",
+      "type": "txt",
+      "accepted": [
+        "anticonstitutionnellement"
+      ],
+      "rejected": [
+        "intergouvernementalisation",
+        "anticonstitutionnel"
+      ],
+      "display": "Anticonstitutionnellement"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quelle phrase est correctement accordée ?",
+      "explanation": "Avec avoir, le participe s'accorde avec le complément d'objet placé avant : « que », mis pour les pommes.",
+      "type": "qcm",
+      "options": [
+        "Les pommes que j'ai mangées",
+        "Les pommes que j'ai mangé",
+        "Les pommes que j'ai mangés",
+        "Les pommes que j'ai manger"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "D'où vient le mot « algorithme » ?",
+      "explanation": "Ce mathématicien du IXe siècle a aussi donné le mot « algèbre », tiré du titre de l'un de ses livres.",
+      "type": "qcm",
+      "options": [
+        "Du nom du savant persan Al-Khwârizmî",
+        "Du grec algos, « douleur »",
+        "Du latin algor, « froid »",
+        "D'un acronyme anglais"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Comment appelle-t-on le petit du lièvre ?",
+      "explanation": "Le petit du lapin, lui, est le lapereau.",
+      "type": "txt",
+      "accepted": [
+        "levraut",
+        "levreau",
+        "levrault"
+      ],
+      "rejected": [
+        "lapereau",
+        "marcassin",
+        "faon",
+        "lievreteau"
+      ],
+      "display": "Le levraut"
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Avec un verbe pronominal, quelle phrase est correctement accordée ?",
+      "explanation": "Le complément d'objet « les mains » est placé après le verbe : le participe reste invariable.",
+      "type": "qcm",
+      "options": [
+        "Elles se sont lavé les mains",
+        "Elles se sont lavées les mains",
+        "Elles se sont lavés les mains",
+        "Elles se sont laver les mains"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel pays a remporté la Coupe du monde de football 2022 ?",
+      "explanation": "Victoire aux tirs au but contre la France après un 3-3 en finale, au Qatar.",
+      "type": "qcm",
+      "options": [
+        "L'Argentine",
+        "La France",
+        "La Croatie",
+        "Le Maroc"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quelle est la distance d'un marathon, en kilomètres ?",
+      "explanation": "Une distance héritée des Jeux de Londres de 1908, du château de Windsor jusqu'au stade.",
+      "type": "num",
+      "answer": 42.195,
+      "fullRange": [
+        42,
+        42.3
+      ],
+      "halfRange": [
+        40,
+        45
+      ],
+      "unit": "km",
+      "display": "42,195 km",
+      "pileMargin": 0.001
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel joueur détient le record de victoires à Roland-Garros ?",
+      "explanation": "Quatorze titres entre 2005 et 2022. Il a pris sa retraite en 2024.",
+      "type": "txt",
+      "accepted": [
+        "rafael nadal",
+        "nadal",
+        "rafa nadal",
+        "rafa"
+      ],
+      "rejected": [
+        "novak djokovic",
+        "djokovic",
+        "roger federer",
+        "federer",
+        "bjorn borg",
+        "borg"
+      ],
+      "display": "Rafael Nadal"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel nageur français a remporté quatre médailles d'or individuelles aux JO de Paris 2024 ?",
+      "explanation": "Sur 200 m papillon, 200 m brasse, 200 m quatre nages et 400 m quatre nages.",
+      "type": "qcm",
+      "options": [
+        "Léon Marchand",
+        "Florent Manaudou",
+        "Maxime Grousset",
+        "Yohann Ndoye-Brouard"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "À quelle hauteur se trouve un panier de basket, en mètres ?",
+      "explanation": "Soit 10 pieds, la hauteur choisie par l'inventeur du jeu, James Naismith, en 1891.",
+      "type": "num",
+      "answer": 3.05,
+      "fullRange": [
+        3,
+        3.1
+      ],
+      "halfRange": [
+        2.8,
+        3.3
+      ],
+      "unit": "m",
+      "pileMargin": 0.001
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Combien de Tours de France Bernard Hinault a-t-il remportés ?",
+      "explanation": "Comme Anquetil, Merckx et Indurain, il partage le record de cinq victoires.",
+      "type": "qcm",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "7"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Dans quel sport parle-t-on de « birdie » et d'« eagle » ?",
+      "explanation": "Un birdie, c'est un coup de moins que le par ; un eagle, deux coups de moins.",
+      "type": "txt",
+      "accepted": [
+        "golf"
+      ],
+      "rejected": [
+        "badminton",
+        "tennis",
+        "cricket"
+      ],
+      "display": "Le golf"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Combien de points rapporte un essai transformé au rugby à XV ?",
+      "explanation": "5 points pour l'essai et 2 pour la transformation.",
+      "type": "qcm",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "8"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "En quelle année ont eu lieu les premiers Jeux olympiques modernes ?",
+      "explanation": "À Athènes, à l'initiative de Pierre de Coubertin.",
+      "type": "num",
+      "answer": 1896,
+      "fullRange": [
+        1896,
+        1896
+      ],
+      "halfRange": [
+        1890,
+        1900
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "En quelle année Usain Bolt a-t-il couru le 100 m en 9 s 58, record du monde toujours en vigueur ?",
+      "explanation": "Aux championnats du monde de Berlin, en août 2009.",
+      "type": "num",
+      "answer": 2009,
+      "fullRange": [
+        2009,
+        2009
+      ],
+      "halfRange": [
+        2007,
+        2011
+      ],
+      "unit": "",
+      "year": true
+    }
+  ]
+}

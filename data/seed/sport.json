@@ -1,0 +1,805 @@
+{
+  "id": "sport",
+  "name": "Sport",
+  "description": "Football, tennis, Jeux olympiques, vélo, F1 et sports américains.",
+  "categories": [
+    "Football",
+    "Tennis et raquettes",
+    "Jeux olympiques",
+    "Vélo et mécanique",
+    "Sports US et autres"
+  ],
+  "position": 6,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel joueur a remporté le plus de Ballons d'or ?",
+      "explanation": "Huit trophées entre 2009 et 2023 ; Cristiano Ronaldo en compte cinq.",
+      "type": "qcm",
+      "options": [
+        "Lionel Messi",
+        "Cristiano Ronaldo",
+        "Michel Platini",
+        "Johan Cruyff"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel club anglais est surnommé « les Gunners » ?",
+      "explanation": "Le club est né en 1886 parmi les ouvriers d'un arsenal royal, à Woolwich.",
+      "type": "txt",
+      "accepted": [
+        "arsenal"
+      ],
+      "rejected": [
+        "chelsea",
+        "tottenham",
+        "manchester united",
+        "liverpool"
+      ],
+      "display": "Arsenal"
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "En quelle année la France a-t-elle remporté sa première Coupe du monde ?",
+      "explanation": "Le 12 juillet 1998 au Stade de France : 3-0 contre le Brésil, avec un doublé de Zidane.",
+      "type": "num",
+      "answer": 1998,
+      "fullRange": [
+        1998,
+        1998
+      ],
+      "halfRange": [
+        1994,
+        2002
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel club a remporté le plus de Ligues des champions ?",
+      "explanation": "Loin devant le Milan AC et ses sept titres.",
+      "type": "qcm",
+      "options": [
+        "Le Real Madrid",
+        "Le FC Barcelone",
+        "Le Bayern Munich",
+        "Le Milan AC"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Quel joueur a marqué de la main lors du quart de finale Argentine-Angleterre de 1986 ?",
+      "explanation": "La « main de Dieu » ; quatre minutes plus tard, il marque aussi le « but du siècle ».",
+      "type": "txt",
+      "accepted": [
+        "maradona",
+        "diego maradona"
+      ],
+      "rejected": [
+        "messi",
+        "pele",
+        "batistuta"
+      ],
+      "display": "Diego Maradona"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel pays a remporté la première Coupe du monde, en 1930 ?",
+      "explanation": "À domicile, en battant l'Argentine 4-2 en finale.",
+      "type": "qcm",
+      "options": [
+        "L'Uruguay",
+        "Le Brésil",
+        "L'Argentine",
+        "L'Italie"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien de buts Just Fontaine a-t-il marqués à la Coupe du monde 1958, record toujours en vigueur ?",
+      "explanation": "En six matchs seulement, avec l'équipe de France, en Suède.",
+      "type": "num",
+      "answer": 13,
+      "fullRange": [
+        13,
+        13
+      ],
+      "halfRange": [
+        10,
+        16
+      ],
+      "unit": "buts"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel club a remporté le plus de titres de champion de France ?",
+      "explanation": "Il a dépassé les dix titres de Saint-Étienne en 2023.",
+      "type": "qcm",
+      "options": [
+        "Le Paris Saint-Germain",
+        "Saint-Étienne",
+        "Marseille",
+        "Lyon"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel joueur français a remporté le Ballon d'or en 1998 ?",
+      "explanation": "Après son doublé en finale de la Coupe du monde. Platini, lui, l'a gagné trois fois.",
+      "type": "txt",
+      "accepted": [
+        "zidane",
+        "zinedine zidane",
+        "zizou"
+      ],
+      "rejected": [
+        "thierry henry",
+        "henry",
+        "platini",
+        "benzema",
+        "papin"
+      ],
+      "display": "Zinédine Zidane"
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien de clubs compte la Ligue 1 depuis la saison 2023-2024 ?",
+      "explanation": "Elle est passée de 20 à 18 clubs pour resserrer le championnat.",
+      "type": "num",
+      "answer": 18,
+      "fullRange": [
+        18,
+        18
+      ],
+      "halfRange": [
+        16,
+        20
+      ],
+      "unit": "clubs"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Sur quelle surface se joue Roland-Garros ?",
+      "explanation": "Wimbledon se joue sur gazon, l'US Open et l'Open d'Australie sur dur.",
+      "type": "qcm",
+      "options": [
+        "La terre battue",
+        "Le gazon",
+        "Le dur",
+        "La moquette"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Dans un jeu décisif classique, combien de points faut-il atteindre (avec deux points d'écart) ?",
+      "explanation": "Dans le jeu décisif du dernier set des tournois du Grand Chelem, on joue jusqu'à 10.",
+      "type": "num",
+      "answer": 7,
+      "fullRange": [
+        7,
+        7
+      ],
+      "halfRange": [
+        6,
+        10
+      ],
+      "unit": "points"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel Français a remporté Roland-Garros en 1983, dernier vainqueur français chez les hommes ?",
+      "explanation": "Capitaine, il a ensuite mené la France à la victoire en Coupe Davis en 1991 et 1996.",
+      "type": "txt",
+      "accepted": [
+        "yannick noah",
+        "noah"
+      ],
+      "rejected": [
+        "henri leconte",
+        "leconte",
+        "gael monfils",
+        "monfils",
+        "jo wilfried tsonga",
+        "tsonga"
+      ],
+      "display": "Yannick Noah"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Comment appelle-t-on le score de 40-40 au tennis ?",
+      "explanation": "« Deuce » en anglais : il faut ensuite gagner deux points d'affilée.",
+      "type": "qcm",
+      "options": [
+        "Égalité",
+        "Avantage",
+        "Jeu blanc",
+        "Set"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quelle joueuse détient le record de titres du Grand Chelem en simple ?",
+      "explanation": "24 titres, dont une partie avant l'ère Open ; Serena Williams en compte 23.",
+      "type": "qcm",
+      "options": [
+        "Margaret Court",
+        "Serena Williams",
+        "Steffi Graf",
+        "Martina Navrátilová"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Combien de jeux faut-il au minimum pour gagner un set ?",
+      "explanation": "Avec deux jeux d'écart ; à 6-6, on joue généralement un jeu décisif.",
+      "type": "num",
+      "answer": 6,
+      "fullRange": [
+        6,
+        6
+      ],
+      "halfRange": [
+        5,
+        7
+      ],
+      "unit": "jeux"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Dans quel sport utilise-t-on un volant ?",
+      "explanation": "Au smash, le volant peut dépasser 400 km/h : l'objet le plus rapide des sports de raquette.",
+      "type": "qcm",
+      "options": [
+        "Le badminton",
+        "Le squash",
+        "Le padel",
+        "Le tennis de table"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quel sport de raquette, né au Mexique, se joue sur un court entouré de vitres ?",
+      "explanation": "Inventé en 1969 par Enrique Corcuera, il explose aujourd'hui en Espagne et en France.",
+      "type": "txt",
+      "accepted": [
+        "padel",
+        "paddle"
+      ],
+      "rejected": [
+        "squash",
+        "pickleball",
+        "tennis"
+      ],
+      "display": "Le padel"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel tournoi du Grand Chelem ouvre la saison ?",
+      "explanation": "En janvier à Melbourne, avant Roland-Garros, Wimbledon et l'US Open.",
+      "type": "qcm",
+      "options": [
+        "L'Open d'Australie",
+        "Roland-Garros",
+        "Wimbledon",
+        "L'US Open"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "En tennis de table, en combien de points se gagne une manche ?",
+      "explanation": "Depuis 2001 ; c'était 21 points auparavant.",
+      "type": "num",
+      "answer": 11,
+      "fullRange": [
+        11,
+        11
+      ],
+      "halfRange": [
+        10,
+        21
+      ],
+      "unit": "points"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Combien d'anneaux compte le drapeau olympique ?",
+      "explanation": "Ils représentent l'union des cinq continents.",
+      "type": "qcm",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quelle ville accueillera les Jeux olympiques d'été de 2028 ?",
+      "explanation": "Pour la troisième fois, après 1932 et 1984. Brisbane suivra en 2032.",
+      "type": "txt",
+      "accepted": [
+        "los angeles",
+        "la"
+      ],
+      "rejected": [
+        "brisbane",
+        "paris",
+        "londres"
+      ],
+      "display": "Los Angeles"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Combien de médailles olympiques Michael Phelps a-t-il remportées ?",
+      "explanation": "Dont 23 en or : un record absolu dans l'histoire des Jeux.",
+      "type": "num",
+      "answer": 28,
+      "fullRange": [
+        28,
+        28
+      ],
+      "halfRange": [
+        23,
+        33
+      ],
+      "unit": "médailles"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Où se sont tenus les Jeux olympiques d'hiver de 2026 ?",
+      "explanation": "En février 2026. Les Alpes françaises accueilleront ceux de 2030.",
+      "type": "qcm",
+      "options": [
+        "À Milan et Cortina d'Ampezzo",
+        "À Pékin",
+        "À Salt Lake City",
+        "Dans les Alpes françaises"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quelle gymnaste a obtenu le premier 10 parfait de l'histoire olympique, en 1976 ?",
+      "explanation": "À 14 ans, à Montréal : le tableau d'affichage, prévu pour trois chiffres, a affiché 1.00.",
+      "type": "qcm",
+      "options": [
+        "Nadia Comăneci",
+        "Olga Korbut",
+        "Simone Biles",
+        "Larissa Latynina"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "En combien de secondes Florence Griffith-Joyner a-t-elle couru le 100 m en 1988, record du monde toujours en vigueur ?",
+      "explanation": "Un record de plus de 35 ans ; son 200 m de la même année (21 s 34) tient lui aussi.",
+      "type": "num",
+      "answer": 10.49,
+      "fullRange": [
+        10.45,
+        10.55
+      ],
+      "halfRange": [
+        10.2,
+        11
+      ],
+      "unit": "s",
+      "pileMargin": 0.001
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel athlète américain a remporté quatre médailles d'or aux Jeux de Berlin, en 1936 ?",
+      "explanation": "Sous les yeux d'Hitler : 100 m, 200 m, saut en longueur et relais 4 × 100 m.",
+      "type": "txt",
+      "accepted": [
+        "jesse owens",
+        "owens"
+      ],
+      "rejected": [
+        "carl lewis",
+        "lewis"
+      ],
+      "display": "Jesse Owens"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Dans quel sport la France a-t-elle été sacrée championne olympique à Paris 2024, avec Antoine Dupont ?",
+      "explanation": "Dupont avait mis le XV de France entre parenthèses pour viser cette médaille.",
+      "type": "qcm",
+      "options": [
+        "Le rugby à 7",
+        "Le handball",
+        "Le football",
+        "Le basket-ball"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Quelle ville est, avec Paris, la seule à avoir accueilli trois fois les Jeux d'été ?",
+      "explanation": "En 1908, 1948 et 2012. Los Angeles les rejoindra en 2028.",
+      "type": "qcm",
+      "options": [
+        "Londres",
+        "Los Angeles",
+        "Athènes",
+        "Tokyo"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Combien de médailles d'or la France a-t-elle remportées aux JO de Paris 2024 ?",
+      "explanation": "Pour 64 médailles au total, son meilleur bilan depuis 1900.",
+      "type": "num",
+      "answer": 16,
+      "fullRange": [
+        16,
+        16
+      ],
+      "halfRange": [
+        13,
+        19
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quelle couleur de maillot porte le leader du classement général du Tour de France ?",
+      "explanation": "Le vert récompense le meilleur sprinteur, le maillot à pois le meilleur grimpeur.",
+      "type": "qcm",
+      "options": [
+        "Jaune",
+        "Vert",
+        "À pois rouges",
+        "Blanc"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel pilote allemand a remporté 7 titres de champion du monde de F1, un record partagé avec Lewis Hamilton ?",
+      "explanation": "Cinq de ses titres ont été remportés avec Ferrari, de 2000 à 2004.",
+      "type": "txt",
+      "accepted": [
+        "michael schumacher",
+        "schumacher"
+      ],
+      "rejected": [
+        "sebastian vettel",
+        "vettel",
+        "ralf schumacher",
+        "mick schumacher"
+      ],
+      "display": "Michael Schumacher"
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Combien de tours compte le Grand Prix de Monaco ?",
+      "explanation": "Sur un circuit urbain d'à peine 3,3 km, le plus lent et le plus étroit du calendrier.",
+      "type": "num",
+      "answer": 78,
+      "fullRange": [
+        78,
+        78
+      ],
+      "halfRange": [
+        70,
+        85
+      ],
+      "unit": "tours"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Dans quelle ville se termine traditionnellement le Tour de France ?",
+      "explanation": "Sur les Champs-Élysées depuis 1975. En 2024, à cause des JO, l'arrivée a eu lieu à Nice.",
+      "type": "qcm",
+      "options": [
+        "Paris",
+        "Nice",
+        "Lyon",
+        "Bordeaux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel coureur a remporté le Tour de France 2025 ?",
+      "explanation": "Son quatrième Tour, après 2020, 2021 et 2024.",
+      "type": "qcm",
+      "options": [
+        "Tadej Pogačar",
+        "Jonas Vingegaard",
+        "Remco Evenepoel",
+        "Primož Roglič"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Comment s'appelle le rallye-raid créé par Thierry Sabine en 1978, couru aujourd'hui en Arabie saoudite ?",
+      "explanation": "Il reliait Paris à Dakar ; l'Afrique a été abandonnée après 2008 pour des raisons de sécurité.",
+      "type": "txt",
+      "accepted": [
+        "dakar",
+        "rallye dakar",
+        "paris dakar"
+      ],
+      "rejected": [
+        "monte carlo",
+        "rallye de monte carlo"
+      ],
+      "display": "Le Dakar"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quelle écurie de Formule 1 est à la fois la plus titrée et la plus ancienne en activité ?",
+      "explanation": "Présente depuis la toute première saison, en 1950.",
+      "type": "qcm",
+      "options": [
+        "Ferrari",
+        "McLaren",
+        "Williams",
+        "Mercedes"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Combien d'étapes compte habituellement le Tour de France ?",
+      "explanation": "Réparties sur trois semaines, avec deux jours de repos.",
+      "type": "num",
+      "answer": 21,
+      "fullRange": [
+        21,
+        21
+      ],
+      "halfRange": [
+        19,
+        23
+      ],
+      "unit": "étapes"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel pilote français a été quatre fois champion du monde de Formule 1 ?",
+      "explanation": "Titré en 1985, 1986, 1989 et 1993 ; sa rivalité avec Ayrton Senna est restée célèbre.",
+      "type": "qcm",
+      "options": [
+        "Alain Prost",
+        "Jean Alesi",
+        "René Arnoux",
+        "Pierre Gasly"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quelle course automobile d'endurance se court chaque année dans la Sarthe ?",
+      "explanation": "Créée en 1923, elle emprunte en partie des routes ouvertes à la circulation le reste de l'année.",
+      "type": "txt",
+      "accepted": [
+        "24 heures du mans",
+        "24h du mans",
+        "24 h du mans",
+        "mans"
+      ],
+      "rejected": [
+        "rallye de monte carlo",
+        "dakar"
+      ],
+      "display": "Les 24 Heures du Mans"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Dans quel sport le Super Bowl désigne-t-il le champion ?",
+      "explanation": "La finale de la NFL, l'émission de télé la plus regardée des États-Unis chaque année.",
+      "type": "qcm",
+      "options": [
+        "Le football américain",
+        "Le baseball",
+        "Le basket-ball",
+        "Le hockey sur glace"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quel Français, star des San Antonio Spurs, a été le premier choix de la draft NBA 2023 ?",
+      "explanation": "Plus de 2,20 m : il a été élu meilleur débutant de la saison 2023-2024.",
+      "type": "txt",
+      "accepted": [
+        "wembanyama",
+        "victor wembanyama",
+        "wemby"
+      ],
+      "rejected": [
+        "tony parker",
+        "parker",
+        "rudy gobert",
+        "gobert"
+      ],
+      "display": "Victor Wembanyama"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Combien de joueurs une équipe de basket a-t-elle sur le terrain ?",
+      "explanation": "Contre 6 au volley et au hockey sur glace, et 7 au handball.",
+      "type": "num",
+      "answer": 5,
+      "fullRange": [
+        5,
+        5
+      ],
+      "halfRange": [
+        4,
+        6
+      ],
+      "unit": "joueurs"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Dans quel sport décerne-t-on la Coupe Stanley ?",
+      "explanation": "Le plus vieux trophée du sport professionnel nord-américain, créé en 1892.",
+      "type": "qcm",
+      "options": [
+        "Le hockey sur glace",
+        "Le baseball",
+        "Le football américain",
+        "Le golf"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel boxeur, né Cassius Clay, promettait de « voler comme un papillon, piquer comme une abeille » ?",
+      "explanation": "Champion olympique en 1960, il a refusé de partir au Viêt Nam en 1967.",
+      "type": "qcm",
+      "options": [
+        "Mohamed Ali",
+        "Mike Tyson",
+        "Joe Frazier",
+        "George Foreman"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quel art martial japonais a été créé par Jigoro Kano en 1882 ?",
+      "explanation": "La France compte parmi les pays qui ont le plus de licenciés au monde, avec Teddy Riner en figure de proue.",
+      "type": "txt",
+      "accepted": [
+        "judo"
+      ],
+      "rejected": [
+        "karate",
+        "aikido",
+        "jiu jitsu",
+        "kendo"
+      ],
+      "display": "Le judo"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Combien de trous compte un parcours de golf standard ?",
+      "explanation": "Le format vient du Old Course de St Andrews, en Écosse, au XVIIIe siècle.",
+      "type": "num",
+      "answer": 18,
+      "fullRange": [
+        18,
+        18
+      ],
+      "halfRange": [
+        16,
+        20
+      ],
+      "unit": "trous"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Dans quelle discipline Armand Duplantis bat-il régulièrement le record du monde ?",
+      "explanation": "Il améliore son propre record centimètre par centimètre, au-delà de 6,20 m.",
+      "type": "qcm",
+      "options": [
+        "Le saut à la perche",
+        "Le saut en hauteur",
+        "Le 400 m haies",
+        "Le lancer du javelot"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Combien de manches compte un match de baseball classique ?",
+      "explanation": "Chaque équipe passe à l'attaque une fois par manche ; en cas d'égalité, on en joue d'autres.",
+      "type": "qcm",
+      "options": [
+        "9",
+        "7",
+        "10",
+        "12"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Combien de quilles faut-il faire tomber d'un coup au bowling pour réussir un strike ?",
+      "explanation": "Une partie parfaite, douze strikes d'affilée, vaut 300 points.",
+      "type": "num",
+      "answer": 10,
+      "fullRange": [
+        10,
+        10
+      ],
+      "halfRange": [
+        9,
+        11
+      ],
+      "unit": "quilles"
+    }
+  ]
+}

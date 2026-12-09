@@ -21,6 +21,18 @@ describe('loadConfig', () => {
     expect(config.clientDir).toBe('/srv/quiz/dist/client');
   });
 
+  it('keeps the database in data/, with its backups next to it', () => {
+    expect(loadConfig({}, '/srv/quiz')).toMatchObject({
+      dbPath: '/srv/quiz/data/quiz.db',
+      seedDir: '/srv/quiz/data/seed',
+      backupDir: '/srv/quiz/data/backups',
+    });
+    expect(loadConfig({ DB_PATH: '/var/quiz/base.db' }, '/srv/quiz')).toMatchObject({
+      dbPath: '/var/quiz/base.db',
+      backupDir: '/var/quiz/backups',
+    });
+  });
+
   it('trims the host code and the Gemini key', () => {
     const config = loadConfig({ HOST_CODE: ' secret ', GEMINI_API_KEY: '  ' }, '/srv/quiz');
     expect(config.hostCode).toBe('secret');

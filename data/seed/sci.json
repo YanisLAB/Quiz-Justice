@@ -1,0 +1,827 @@
+{
+  "id": "sci",
+  "name": "Sciences",
+  "description": "Physique, chimie, vivant, espace, Terre et climat.",
+  "categories": [
+    "Physique",
+    "Chimie",
+    "Vivant",
+    "Espace",
+    "Terre et climat"
+  ],
+  "position": 4,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quelle unité mesure une fréquence ?",
+      "explanation": "Un hertz, c'est une oscillation par seconde, en hommage à Heinrich Hertz.",
+      "type": "qcm",
+      "options": [
+        "Le hertz",
+        "Le newton",
+        "Le pascal",
+        "Le joule"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "À combien de km/h correspond une vitesse de 1 m/s ?",
+      "explanation": "3 600 secondes dans une heure, 1 000 mètres dans un kilomètre : on multiplie par 3,6.",
+      "type": "num",
+      "answer": 3.6,
+      "fullRange": [
+        3.6,
+        3.6
+      ],
+      "halfRange": [
+        3,
+        4
+      ],
+      "unit": "km/h"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel physicien a énoncé le principe d'incertitude, en 1927 ?",
+      "explanation": "On ne peut pas connaître à la fois exactement la position et la vitesse d'une particule.",
+      "type": "qcm",
+      "options": [
+        "Werner Heisenberg",
+        "Erwin Schrödinger",
+        "Niels Bohr",
+        "Paul Dirac"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Quelle vitesse faut-il atteindre pour échapper à l'attraction de la Terre, en km/s ?",
+      "explanation": "La vitesse de libération : environ 11,2 km/s, soit plus de 40 000 km/h.",
+      "type": "num",
+      "answer": 11.2,
+      "fullRange": [
+        11,
+        11.4
+      ],
+      "halfRange": [
+        9,
+        13
+      ],
+      "unit": "km/s",
+      "pileMargin": 0.05
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Comment s'appelle la particule élémentaire de la lumière ?",
+      "explanation": "Sans masse, il voyage à la vitesse de la lumière.",
+      "type": "txt",
+      "accepted": [
+        "photon"
+      ],
+      "rejected": [
+        "electron",
+        "proton",
+        "neutron",
+        "neutrino",
+        "boson de higgs"
+      ],
+      "display": "Le photon"
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Dans le vide, qui tombe le plus vite : une plume ou une boule de bowling ?",
+      "explanation": "Sans air pour freiner la plume, tout tombe de la même façon. L'astronaute David Scott l'a montré sur la Lune en 1971 avec un marteau et une plume.",
+      "type": "qcm",
+      "options": [
+        "Elles tombent à la même vitesse",
+        "La boule de bowling",
+        "La plume",
+        "Ça dépend de la hauteur"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "À quelle température les échelles Celsius et Fahrenheit affichent-elles la même valeur ?",
+      "explanation": "−40 °C = −40 °F.",
+      "type": "num",
+      "answer": -40,
+      "fullRange": [
+        -40,
+        -40
+      ],
+      "halfRange": [
+        -45,
+        -35
+      ],
+      "unit": "°"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle couleur de la lumière visible a la plus courte longueur d'onde ?",
+      "explanation": "Le violet est vers 400 nm, le rouge vers 700 nm.",
+      "type": "qcm",
+      "options": [
+        "Le violet",
+        "Le rouge",
+        "Le vert",
+        "Le jaune"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Comment s'appelle l'effet qui rend la sirène d'une ambulance plus aiguë quand elle s'approche ?",
+      "explanation": "Les ondes se tassent devant la source qui avance. Le même effet sert à mesurer la vitesse des étoiles.",
+      "type": "txt",
+      "accepted": [
+        "effet doppler",
+        "doppler",
+        "effet doppler fizeau"
+      ],
+      "rejected": [
+        "effet tunnel",
+        "effet joule",
+        "effet de serre",
+        "effet papillon"
+      ],
+      "display": "L'effet Doppler"
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien de secondes la lumière met-elle pour venir de la Lune jusqu'à la Terre ?",
+      "explanation": "Environ 384 000 km à 300 000 km/s : à peine plus d'une seconde.",
+      "type": "num",
+      "answer": 1.3,
+      "fullRange": [
+        1.2,
+        1.4
+      ],
+      "halfRange": [
+        0.8,
+        2
+      ],
+      "unit": "s"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quelle est la formule chimique du sel de table ?",
+      "explanation": "Le chlorure de sodium.",
+      "type": "qcm",
+      "options": [
+        "NaCl",
+        "KCl",
+        "NaOH",
+        "CaCO₃"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel gaz rare donne leur lumière rouge-orangé aux enseignes lumineuses ?",
+      "explanation": "Les autres couleurs viennent d'autres gaz ou de poudres fluorescentes.",
+      "type": "txt",
+      "accepted": [
+        "neon"
+      ],
+      "rejected": [
+        "argon",
+        "helium",
+        "xenon",
+        "krypton",
+        "sodium"
+      ],
+      "display": "Le néon"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Combien d'atomes contient une molécule d'eau ?",
+      "explanation": "Deux atomes d'hydrogène et un d'oxygène.",
+      "type": "num",
+      "answer": 3,
+      "fullRange": [
+        3,
+        3
+      ],
+      "halfRange": [
+        3,
+        3
+      ],
+      "unit": "atomes"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quel est le métal le plus abondant dans la croûte terrestre ?",
+      "explanation": "Environ 8 % de la masse de la croûte. Le silicium est plus abondant, mais ce n'est pas un métal.",
+      "type": "qcm",
+      "options": [
+        "L'aluminium",
+        "Le fer",
+        "Le cuivre",
+        "Le silicium"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel est le symbole chimique du potassium ?",
+      "explanation": "Du latin kalium. P est le phosphore, Po le polonium.",
+      "type": "txt",
+      "accepted": [
+        "k"
+      ],
+      "rejected": [
+        "p",
+        "po",
+        "pt",
+        "ka"
+      ],
+      "display": "K"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel élément forme à la fois le diamant et le graphite ?",
+      "explanation": "Seul l'agencement des atomes change.",
+      "type": "qcm",
+      "options": [
+        "Le carbone",
+        "Le silicium",
+        "Le bore",
+        "L'azote"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Combien d'électrons la première couche électronique d'un atome peut-elle contenir au maximum ?",
+      "explanation": "La couche K est pleine avec 2 électrons, comme dans l'hélium.",
+      "type": "num",
+      "answer": 2,
+      "fullRange": [
+        2,
+        2
+      ],
+      "halfRange": [
+        2,
+        2
+      ],
+      "unit": "électrons"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Comment appelle-t-on le passage direct de l'état solide à l'état gazeux ?",
+      "explanation": "C'est ce que fait la glace carbonique : elle « fume » sans fondre.",
+      "type": "qcm",
+      "options": [
+        "La sublimation",
+        "La condensation",
+        "La fusion",
+        "La vaporisation"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel gaz, de formule CH₄, compose l'essentiel du gaz naturel ?",
+      "explanation": "C'est aussi un puissant gaz à effet de serre.",
+      "type": "txt",
+      "accepted": [
+        "methane",
+        "ch4"
+      ],
+      "rejected": [
+        "ethane",
+        "propane",
+        "butane",
+        "hydrogene"
+      ],
+      "display": "Le méthane"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel est le numéro atomique de l'oxygène ?",
+      "explanation": "Il a 8 protons. L'azote est le 7, le fluor le 9.",
+      "type": "num",
+      "answer": 8,
+      "fullRange": [
+        8,
+        8
+      ],
+      "halfRange": [
+        7,
+        9
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel groupe sanguin peut donner ses globules rouges à tout le monde ?",
+      "explanation": "C'est le donneur universel. AB positif, lui, est le receveur universel.",
+      "type": "qcm",
+      "options": [
+        "O négatif",
+        "AB positif",
+        "A positif",
+        "B négatif"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Combien de cavités compte le cœur humain ?",
+      "explanation": "Deux oreillettes et deux ventricules.",
+      "type": "num",
+      "answer": 4,
+      "fullRange": [
+        4,
+        4
+      ],
+      "halfRange": [
+        4,
+        4
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Comment s'appelle la protéine qui transporte l'oxygène dans le sang ?",
+      "explanation": "Elle contient du fer, qui donne au sang sa couleur rouge.",
+      "type": "txt",
+      "accepted": [
+        "hemoglobine",
+        "hemoglobin"
+      ],
+      "rejected": [
+        "myoglobine",
+        "globule rouge",
+        "plaquettes",
+        "plasma",
+        "insuline"
+      ],
+      "display": "L'hémoglobine"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel animal est le plus rapide du monde, en piqué ?",
+      "explanation": "Il dépasse les 300 km/h en piqué. Le guépard est le plus rapide sur terre.",
+      "type": "qcm",
+      "options": [
+        "Le faucon pèlerin",
+        "L'aigle royal",
+        "Le guépard",
+        "Le martinet"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Combien de litres de sang le corps d'un adulte contient-il environ ?",
+      "explanation": "Environ 5 litres, soit à peu près 7 % du poids du corps.",
+      "type": "num",
+      "answer": 5,
+      "fullRange": [
+        4.5,
+        6
+      ],
+      "halfRange": [
+        3.5,
+        7
+      ],
+      "unit": "L"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel moine a découvert les lois de l'hérédité en croisant des petits pois ?",
+      "explanation": "Publiés en 1866, ses travaux sont restés presque ignorés jusqu'en 1900.",
+      "type": "qcm",
+      "options": [
+        "Gregor Mendel",
+        "Charles Darwin",
+        "Louis Pasteur",
+        "Jean-Baptiste de Lamarck"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel est le plus grand animal vivant sur Terre ?",
+      "explanation": "Jusqu'à 30 m de long et environ 150 tonnes.",
+      "type": "txt",
+      "accepted": [
+        "baleine bleue",
+        "rorqual bleu",
+        "blue whale"
+      ],
+      "rejected": [
+        "cachalot",
+        "requin baleine",
+        "elephant",
+        "calmar geant"
+      ],
+      "display": "La baleine bleue"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Combien de dents compte la dentition complète d'un adulte ?",
+      "explanation": "Dents de sagesse comprises. Un enfant n'a que 20 dents de lait.",
+      "type": "num",
+      "answer": 32,
+      "fullRange": [
+        32,
+        32
+      ],
+      "halfRange": [
+        28,
+        34
+      ],
+      "unit": "dents"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quelle partie de l'œil lui donne sa couleur ?",
+      "explanation": "La pupille est le trou noir au centre de l'iris.",
+      "type": "qcm",
+      "options": [
+        "L'iris",
+        "La pupille",
+        "La cornée",
+        "La rétine"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Combien de vertèbres compte le cou d'une girafe ?",
+      "explanation": "Autant que le nôtre : presque tous les mammifères en ont sept, mais celles de la girafe mesurent chacune plus de 25 cm.",
+      "type": "num",
+      "answer": 7,
+      "fullRange": [
+        7,
+        7
+      ],
+      "halfRange": [
+        6,
+        8
+      ],
+      "unit": "vertèbres"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quelle est la planète la plus proche du Soleil ?",
+      "explanation": "Elle en fait le tour en 88 jours.",
+      "type": "qcm",
+      "options": [
+        "Mercure",
+        "Vénus",
+        "Mars",
+        "La Terre"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Combien de planètes compte le système solaire ?",
+      "explanation": "Depuis 2006, Pluton est classée planète naine.",
+      "type": "num",
+      "answer": 8,
+      "fullRange": [
+        8,
+        8
+      ],
+      "halfRange": [
+        7,
+        9
+      ],
+      "unit": "planètes"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel astronaute a été le premier à marcher sur la Lune ?",
+      "explanation": "Le 21 juillet 1969 (heure française), suivi de Buzz Aldrin.",
+      "type": "txt",
+      "accepted": [
+        "neil armstrong",
+        "armstrong"
+      ],
+      "rejected": [
+        "buzz aldrin",
+        "aldrin",
+        "youri gagarine",
+        "gagarine",
+        "michael collins",
+        "collins"
+      ],
+      "display": "Neil Armstrong"
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Quelle est la température à la surface du Soleil, en °C ?",
+      "explanation": "Environ 5 500 °C. Le cœur, lui, dépasse 15 millions de degrés.",
+      "type": "num",
+      "answer": 5500,
+      "fullRange": [
+        5000,
+        6000
+      ],
+      "halfRange": [
+        4000,
+        8000
+      ],
+      "unit": "°C",
+      "display": "Environ 5 500 °C"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Sur quelle planète se trouve Olympus Mons, le plus haut volcan du système solaire ?",
+      "explanation": "Il culmine à environ 22 km, plus de deux fois et demie l'Everest.",
+      "type": "qcm",
+      "options": [
+        "Mars",
+        "Vénus",
+        "Jupiter",
+        "La Terre"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Comment s'appelle la grande galaxie spirale la plus proche de la nôtre ?",
+      "explanation": "À environ 2,5 millions d'années-lumière, visible à l'œil nu par ciel très noir.",
+      "type": "txt",
+      "accepted": [
+        "andromede",
+        "andromeda",
+        "m31",
+        "galaxie d andromede"
+      ],
+      "rejected": [
+        "voie lactee",
+        "triangle",
+        "magellan",
+        "grand nuage de magellan"
+      ],
+      "display": "Andromède"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "En quelle année Youri Gagarine est-il devenu le premier humain dans l'espace ?",
+      "explanation": "Le 12 avril 1961, à bord de Vostok 1, pour un vol de 108 minutes.",
+      "type": "num",
+      "answer": 1961,
+      "fullRange": [
+        1961,
+        1961
+      ],
+      "halfRange": [
+        1957,
+        1965
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quelle est la planète la plus chaude du système solaire ?",
+      "explanation": "Son épaisse atmosphère de CO₂ piège la chaleur : environ 460 °C en surface, plus que Mercure.",
+      "type": "qcm",
+      "options": [
+        "Vénus",
+        "Mercure",
+        "Mars",
+        "Jupiter"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Combien de jours met la Lune pour faire le tour de la Terre, environ ?",
+      "explanation": "27,3 jours pour un tour, et 29,5 jours entre deux pleines lunes : les deux réponses comptent.",
+      "type": "num",
+      "answer": 27.3,
+      "fullRange": [
+        27,
+        30
+      ],
+      "halfRange": [
+        24,
+        32
+      ],
+      "unit": "jours",
+      "display": "Environ 27,3 jours (29,5 entre deux pleines lunes)"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel télescope spatial, lancé en 2021, observe surtout dans l'infrarouge ?",
+      "explanation": "Il est placé à 1,5 million de km de la Terre, au point de Lagrange L2.",
+      "type": "qcm",
+      "options": [
+        "James Webb",
+        "Hubble",
+        "Kepler",
+        "Chandra"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quelle est la couche la plus externe de la Terre ?",
+      "explanation": "Elle ne fait que 5 à 70 km d'épaisseur.",
+      "type": "qcm",
+      "options": [
+        "La croûte",
+        "Le manteau",
+        "Le noyau externe",
+        "Le noyau interne"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quel est le gaz à effet de serre le plus abondant dans l'atmosphère ?",
+      "explanation": "Devant le CO₂. Mais sa quantité suit surtout la température : c'est le CO₂ qui pilote le réchauffement.",
+      "type": "txt",
+      "accepted": [
+        "vapeur d eau",
+        "vapeur",
+        "eau",
+        "h2o"
+      ],
+      "rejected": [
+        "co2",
+        "dioxyde de carbone",
+        "methane",
+        "ozone"
+      ],
+      "display": "La vapeur d'eau"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quel pourcentage de la surface de la Terre est couvert par les océans ?",
+      "explanation": "Environ 71 %, d'où le surnom de planète bleue.",
+      "type": "num",
+      "answer": 71,
+      "fullRange": [
+        69,
+        73
+      ],
+      "halfRange": [
+        60,
+        80
+      ],
+      "unit": "%"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quelle échelle classe les ouragans en catégories de 1 à 5 ?",
+      "explanation": "Beaufort mesure la force du vent, Fujita les tornades, Richter les séismes.",
+      "type": "qcm",
+      "options": [
+        "L'échelle de Saffir-Simpson",
+        "L'échelle de Richter",
+        "L'échelle de Beaufort",
+        "L'échelle de Fujita"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "À combien de kilomètres de profondeur se trouve le centre de la Terre, environ ?",
+      "explanation": "Le rayon moyen de la Terre est de 6 371 km.",
+      "type": "num",
+      "answer": 6371,
+      "fullRange": [
+        6300,
+        6450
+      ],
+      "halfRange": [
+        5500,
+        7200
+      ],
+      "unit": "km"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Comment appelle-t-on la zone où deux plaques tectoniques s'écartent au fond de l'océan ?",
+      "explanation": "Le magma y remonte et fabrique du nouveau plancher océanique.",
+      "type": "qcm",
+      "options": [
+        "Une dorsale océanique",
+        "Une zone de subduction",
+        "Une faille transformante",
+        "Un point chaud"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel est le plus grand océan du monde ?",
+      "explanation": "Il couvre à lui seul près d'un tiers de la surface du globe.",
+      "type": "txt",
+      "accepted": [
+        "pacifique",
+        "ocean pacifique",
+        "pacific"
+      ],
+      "rejected": [
+        "atlantique",
+        "indien",
+        "arctique",
+        "austral"
+      ],
+      "display": "L'océan Pacifique"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "À quelle altitude commence l'espace selon la ligne de Kármán, en km ?",
+      "explanation": "Une limite conventionnelle ; l'armée américaine, elle, retient 80 km.",
+      "type": "num",
+      "answer": 100,
+      "fullRange": [
+        100,
+        100
+      ],
+      "halfRange": [
+        80,
+        120
+      ],
+      "unit": "km"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quel phénomène climatique correspond à un réchauffement anormal des eaux du Pacifique équatorial ?",
+      "explanation": "La Niña, sa sœur, correspond au refroidissement de ces mêmes eaux.",
+      "type": "qcm",
+      "options": [
+        "El Niño",
+        "La Niña",
+        "La mousson",
+        "Le Gulf Stream"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Où se trouve le point le plus bas des terres émergées ?",
+      "explanation": "Environ 430 m sous le niveau de la mer, et il continue de baisser.",
+      "type": "qcm",
+      "options": [
+        "Au bord de la mer Morte",
+        "Dans la vallée de la Mort",
+        "Dans la dépression du Danakil",
+        "Au bord de la mer Caspienne"
+      ],
+      "answerIndex": 0
+    }
+  ]
+}

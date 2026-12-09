@@ -1,0 +1,798 @@
+{
+  "id": "nature",
+  "name": "Nature",
+  "description": "Mammifères, oiseaux, océans, petites bêtes et records du monde animal.",
+  "categories": [
+    "Mammifères",
+    "Oiseaux",
+    "Océans",
+    "Petites bêtes",
+    "Records et curiosités"
+  ],
+  "position": 7,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel mammifère pond des œufs ?",
+      "explanation": "Avec les échidnés, ce sont les seuls mammifères ovipares : les monotrèmes.",
+      "type": "qcm",
+      "options": [
+        "L'ornithorynque",
+        "Le koala",
+        "Le paresseux",
+        "Le tatou"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Comment appelle-t-on le petit du kangourou ?",
+      "explanation": "À la naissance, il mesure à peine 2 cm et rampe jusqu'à la poche de sa mère.",
+      "type": "txt",
+      "accepted": [
+        "joey",
+        "un joey"
+      ],
+      "rejected": [
+        "kangourou",
+        "marsupial",
+        "kangourillon"
+      ],
+      "display": "Un joey"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Combien d'heures par jour un koala dort-il environ ?",
+      "explanation": "Les feuilles d'eucalyptus, pauvres en énergie et toxiques, demandent une longue digestion.",
+      "type": "num",
+      "answer": 20,
+      "fullRange": [
+        18,
+        22
+      ],
+      "halfRange": [
+        14,
+        24
+      ],
+      "unit": "h"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "De quelle couleur est la peau d'un ours polaire, sous sa fourrure ?",
+      "explanation": "Ses poils sont transparents et creux : ils paraissent blancs en diffusant la lumière.",
+      "type": "qcm",
+      "options": [
+        "Noire",
+        "Blanche",
+        "Rose",
+        "Grise"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Quel est le seul primate, en dehors de l'humain, vivant à l'état sauvage en Europe ?",
+      "explanation": "Une colonie vit sur le rocher de Gibraltar.",
+      "type": "qcm",
+      "options": [
+        "Le magot (macaque de Barbarie)",
+        "Le chimpanzé",
+        "Le gibbon",
+        "Le lémur"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Quel animal se tient la main avec ses congénères en dormant pour ne pas dériver ?",
+      "explanation": "Elles s'enroulent aussi dans les algues pour rester ancrées.",
+      "type": "txt",
+      "accepted": [
+        "loutre de mer",
+        "loutre",
+        "loutres de mer"
+      ],
+      "rejected": [
+        "phoque",
+        "castor",
+        "otarie",
+        "dauphin"
+      ],
+      "display": "La loutre de mer"
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien de « doigts » compte chaque patte avant du panda géant, en comptant son faux pouce ?",
+      "explanation": "Un os du poignet allongé lui sert de pouce pour tenir le bambou.",
+      "type": "num",
+      "answer": 6,
+      "fullRange": [
+        6,
+        6
+      ],
+      "halfRange": [
+        5,
+        7
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel est le plus grand félin du monde ?",
+      "explanation": "Le tigre de Sibérie peut dépasser 300 kg.",
+      "type": "qcm",
+      "options": [
+        "Le tigre",
+        "Le lion",
+        "Le jaguar",
+        "Le léopard"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Combien de temps dure la gestation d'une souris, environ ?",
+      "explanation": "Environ 19 à 21 jours, et une femelle peut avoir plusieurs portées par an.",
+      "type": "qcm",
+      "options": [
+        "3 semaines",
+        "3 mois",
+        "6 semaines",
+        "10 jours"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Comment s'appelle le cri du cerf ?",
+      "explanation": "On l'entend surtout en automne, pendant la saison des amours. Le barrit, c'est l'éléphant.",
+      "type": "txt",
+      "accepted": [
+        "brame",
+        "bramer",
+        "le brame"
+      ],
+      "rejected": [
+        "barrit",
+        "rugissement",
+        "hennissement",
+        "meuglement"
+      ],
+      "display": "Le brame"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel est le plus grand oiseau du monde ?",
+      "explanation": "Jusqu'à 2,7 m et 150 kg, mais incapable de voler.",
+      "type": "qcm",
+      "options": [
+        "L'autruche",
+        "Le condor",
+        "L'albatros",
+        "L'émeu"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel oiseau est capable de voler en arrière ?",
+      "explanation": "Ses ailes peuvent battre jusqu'à 80 fois par seconde.",
+      "type": "txt",
+      "accepted": [
+        "colibri",
+        "oiseau mouche"
+      ],
+      "rejected": [
+        "martinet",
+        "hirondelle"
+      ],
+      "display": "Le colibri"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Quelle envergure peut atteindre un albatros hurleur, en mètres ?",
+      "explanation": "La plus grande envergure du monde vivant : il plane des heures sans battre des ailes.",
+      "type": "num",
+      "answer": 3.5,
+      "fullRange": [
+        3.2,
+        3.8
+      ],
+      "halfRange": [
+        2.5,
+        4.5
+      ],
+      "unit": "m"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel oiseau est l'emblème de la Nouvelle-Zélande ?",
+      "explanation": "Les Néo-Zélandais eux-mêmes sont surnommés « Kiwis ».",
+      "type": "qcm",
+      "options": [
+        "Le kiwi",
+        "Le kakapo",
+        "L'émeu",
+        "Le dodo"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel oiseau pond ses œufs dans le nid d'autres espèces ?",
+      "explanation": "Le poussin coucou éjecte souvent les autres œufs du nid.",
+      "type": "qcm",
+      "options": [
+        "Le coucou",
+        "La pie",
+        "Le corbeau",
+        "Le moineau"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Comment s'appelle l'oiseau de l'île Maurice disparu au XVIIe siècle, symbole de l'extinction ?",
+      "explanation": "Découvert vers 1598, il a disparu moins d'un siècle plus tard.",
+      "type": "txt",
+      "accepted": [
+        "dodo",
+        "dronte",
+        "dronte de maurice"
+      ],
+      "rejected": [
+        "kiwi",
+        "moa",
+        "pingouin"
+      ],
+      "display": "Le dodo"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quelle est la plus grande espèce de manchot ?",
+      "explanation": "Jusqu'à 1,20 m ; c'est le mâle qui couve l'œuf sur ses pattes pendant l'hiver antarctique.",
+      "type": "qcm",
+      "options": [
+        "Le manchot empereur",
+        "Le manchot royal",
+        "Le manchot Adélie",
+        "Le gorfou"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "À quelle vitesse peut voler un martinet noir en vol horizontal, en km/h, environ ?",
+      "explanation": "Il peut aussi rester en l'air dix mois d'affilée, sans jamais se poser.",
+      "type": "num",
+      "answer": 110,
+      "fullRange": [
+        100,
+        125
+      ],
+      "halfRange": [
+        70,
+        160
+      ],
+      "unit": "km/h"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quel oiseau est réputé pour imiter la voix humaine ?",
+      "explanation": "Le célèbre perroquet Alex connaissait une centaine de mots.",
+      "type": "qcm",
+      "options": [
+        "Le perroquet gris du Gabon",
+        "Le pigeon",
+        "Le héron",
+        "La mouette"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Pourquoi les flamants roses sont-ils roses ?",
+      "explanation": "Les crevettes et les algues qu'ils mangent contiennent des pigments, les caroténoïdes.",
+      "type": "qcm",
+      "options": [
+        "À cause de leur alimentation",
+        "À cause du soleil",
+        "Par leurs gènes uniquement",
+        "À cause du sel"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel est le plus gros poisson du monde ?",
+      "explanation": "Il peut approcher les 20 m, mais il se nourrit de plancton.",
+      "type": "qcm",
+      "options": [
+        "Le requin-baleine",
+        "Le grand requin blanc",
+        "La raie manta",
+        "Le thon rouge"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Combien de bras possède une étoile de mer commune ?",
+      "explanation": "Certaines espèces en ont plus d'une vingtaine, et un bras perdu repousse.",
+      "type": "num",
+      "answer": 5,
+      "fullRange": [
+        5,
+        5
+      ],
+      "halfRange": [
+        4,
+        6
+      ],
+      "unit": "bras"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Quel animal marin peut rajeunir et serait immortel en théorie ?",
+      "explanation": "Stressée, Turritopsis dohrnii peut revenir à son stade de polype.",
+      "type": "qcm",
+      "options": [
+        "La méduse Turritopsis",
+        "La pieuvre",
+        "Le homard",
+        "L'oursin"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Combien de temps un cachalot peut-il rester en plongée, en minutes, environ ?",
+      "explanation": "Il descend à plus de 1 000 m pour chasser le calmar géant.",
+      "type": "num",
+      "answer": 90,
+      "fullRange": [
+        60,
+        120
+      ],
+      "halfRange": [
+        30,
+        150
+      ],
+      "unit": "min"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel est le plus grand récif corallien du monde ?",
+      "explanation": "Plus de 2 300 km au large de l'Australie, visible depuis l'espace.",
+      "type": "qcm",
+      "options": [
+        "La Grande Barrière de corail",
+        "Le récif du Belize",
+        "Le récif de Nouvelle-Calédonie",
+        "Le récif de la mer Rouge"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Quel mammifère marin est surnommé la « licorne des mers » ?",
+      "explanation": "Sa « corne » est une dent qui peut dépasser 2,5 m.",
+      "type": "txt",
+      "accepted": [
+        "narval"
+      ],
+      "rejected": [
+        "beluga",
+        "dugong",
+        "espadon"
+      ],
+      "display": "Le narval"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Quel poisson peut « marcher » hors de l'eau et respirer de l'air ?",
+      "explanation": "Il vit dans les mangroves et se déplace sur la vase à l'aide de ses nageoires.",
+      "type": "qcm",
+      "options": [
+        "Le périophtalme",
+        "Le poisson-clown",
+        "Le mérou",
+        "Le saumon"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Chez quel animal marin est-ce le mâle qui porte les œufs jusqu'à l'éclosion ?",
+      "explanation": "La femelle dépose ses œufs dans la poche ventrale du mâle.",
+      "type": "qcm",
+      "options": [
+        "L'hippocampe",
+        "Le poisson-clown",
+        "La raie",
+        "Le saumon"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "À quelle profondeur la lumière du soleil disparaît-elle complètement dans l'océan, en mètres, environ ?",
+      "explanation": "Au-delà commence la zone aphotique, où certaines espèces produisent leur propre lumière.",
+      "type": "num",
+      "answer": 1000,
+      "fullRange": [
+        800,
+        1200
+      ],
+      "halfRange": [
+        500,
+        2000
+      ],
+      "unit": "m"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel requin est responsable du plus grand nombre d'attaques recensées contre l'humain ?",
+      "explanation": "Les attaques restent très rares : moins d'une dizaine de morts par an dans le monde.",
+      "type": "qcm",
+      "options": [
+        "Le grand requin blanc",
+        "Le requin-marteau",
+        "Le requin-baleine",
+        "Le requin pèlerin"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Combien de pattes a une araignée ?",
+      "explanation": "Ce n'est pas un insecte mais un arachnide, comme le scorpion.",
+      "type": "qcm",
+      "options": [
+        "8",
+        "6",
+        "10",
+        "12"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Comment s'appelle la transformation de la chenille en papillon ?",
+      "explanation": "Dans la chrysalide, le corps de la chenille se liquéfie en partie avant de devenir papillon.",
+      "type": "txt",
+      "accepted": [
+        "metamorphose"
+      ],
+      "rejected": [
+        "mue",
+        "chrysalide",
+        "mitose",
+        "nymphose"
+      ],
+      "display": "La métamorphose"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Combien de fois son propre poids une fourmi peut-elle porter, environ ?",
+      "explanation": "Sa petite taille rend ses muscles proportionnellement très puissants.",
+      "type": "num",
+      "answer": 50,
+      "fullRange": [
+        20,
+        60
+      ],
+      "halfRange": [
+        5,
+        100
+      ],
+      "unit": "fois"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Pourquoi seules les femelles moustiques piquent-elles ?",
+      "explanation": "Les mâles se nourrissent seulement de nectar.",
+      "type": "qcm",
+      "options": [
+        "Le sang leur sert à produire leurs œufs",
+        "Pour se nourrir chaque jour",
+        "Pour marquer leur territoire",
+        "Pour se défendre"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel animal tue le plus d'humains chaque année ?",
+      "explanation": "Par les maladies qu'il transmet, comme le paludisme : plusieurs centaines de milliers de morts par an.",
+      "type": "qcm",
+      "options": [
+        "Le moustique",
+        "Le serpent",
+        "Le requin",
+        "Le crocodile"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Quel animal microscopique peut survivre au vide spatial et à des températures extrêmes ?",
+      "explanation": "Surnommé « ourson d'eau », il se met en cryptobiose en se déshydratant.",
+      "type": "txt",
+      "accepted": [
+        "tardigrade",
+        "ourson d eau"
+      ],
+      "rejected": [
+        "amibe",
+        "bacterie",
+        "acarien"
+      ],
+      "display": "Le tardigrade"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Combien de pattes possède un insecte ?",
+      "explanation": "Et trois parties au corps : la tête, le thorax et l'abdomen.",
+      "type": "num",
+      "answer": 6,
+      "fullRange": [
+        6,
+        6
+      ],
+      "halfRange": [
+        5,
+        7
+      ],
+      "unit": "pattes"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel insecte indique aux autres la position des fleurs en dansant ?",
+      "explanation": "Sa « danse frétillante » indique la direction et la distance de la nourriture.",
+      "type": "qcm",
+      "options": [
+        "L'abeille",
+        "La fourmi",
+        "Le papillon",
+        "La guêpe"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Combien de temps vit une abeille ouvrière en été, environ ?",
+      "explanation": "Celles nées à l'automne vivent plusieurs mois pour passer l'hiver ; la reine peut vivre plusieurs années.",
+      "type": "qcm",
+      "options": [
+        "Environ 6 semaines",
+        "Environ 1 an",
+        "Environ 3 jours",
+        "Environ 5 ans"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel insecte produit de la lumière la nuit ?",
+      "explanation": "Cette lumière vient d'une réaction chimique, la bioluminescence, qui ne chauffe presque pas.",
+      "type": "txt",
+      "accepted": [
+        "luciole",
+        "ver luisant",
+        "lampyre",
+        "lucioles"
+      ],
+      "rejected": [
+        "papillon de nuit",
+        "phalene"
+      ],
+      "display": "La luciole (ver luisant)"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel animal peut tourner la tête à près de 270 degrés ?",
+      "explanation": "Des vaisseaux sanguins adaptés évitent de couper la circulation vers le cerveau.",
+      "type": "qcm",
+      "options": [
+        "La chouette",
+        "Le chat",
+        "Le caméléon",
+        "Le lézard"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "En quelle année serait née Jonathan, la tortue géante de Sainte-Hélène, plus vieil animal terrestre connu ?",
+      "explanation": "Une tortue géante des Seychelles arrivée sur l'île en 1882, déjà adulte.",
+      "type": "num",
+      "answer": 1832,
+      "fullRange": [
+        1825,
+        1840
+      ],
+      "halfRange": [
+        1800,
+        1860
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quelle partie du corps est unique à chaque chien, comme nos empreintes digitales ?",
+      "explanation": "Les motifs de la truffe permettent d'identifier un chien.",
+      "type": "qcm",
+      "options": [
+        "La truffe",
+        "Les coussinets",
+        "Les oreilles",
+        "La langue"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quelle méduse australienne est considérée comme l'animal le plus venimeux du monde ?",
+      "explanation": "Une cuboméduse dont le venin peut tuer un humain en quelques minutes.",
+      "type": "txt",
+      "accepted": [
+        "guepe de mer",
+        "cubomeduse",
+        "chironex",
+        "box jellyfish"
+      ],
+      "rejected": [
+        "meduse",
+        "physalie",
+        "galere portugaise"
+      ],
+      "display": "La guêpe de mer (Chironex fleckeri)"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Combien de temps un paresseux met-il à digérer un repas ?",
+      "explanation": "Jusqu'à un mois : il ne descend de son arbre qu'environ une fois par semaine pour faire ses besoins.",
+      "type": "qcm",
+      "options": [
+        "Plusieurs semaines",
+        "Quelques heures",
+        "Une journée",
+        "Une heure"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Combien de dents un escargot de jardin peut-il avoir, environ ?",
+      "explanation": "De minuscules dents alignées sur une langue râpeuse, la radula.",
+      "type": "num",
+      "answer": 14000,
+      "fullRange": [
+        10000,
+        25000
+      ],
+      "halfRange": [
+        1000,
+        50000
+      ],
+      "unit": "dents"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel animal peut dormir debout ?",
+      "explanation": "Un mécanisme de blocage des pattes lui permet de somnoler debout ; pour le sommeil profond, il se couche.",
+      "type": "qcm",
+      "options": [
+        "Le cheval",
+        "Le chat",
+        "Le lapin",
+        "Le cochon"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quel animal possède les plus grands yeux du règne animal ?",
+      "explanation": "Jusqu'à 27 cm de diamètre, la taille d'un ballon de foot, pour capter la moindre lueur dans les profondeurs.",
+      "type": "qcm",
+      "options": [
+        "Le calmar géant",
+        "La baleine bleue",
+        "L'éléphant",
+        "L'autruche"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "De quelle couleur est la langue d'une girafe ?",
+      "explanation": "Cette couleur sombre la protégerait des coups de soleil, car elle passe des heures à brouter.",
+      "type": "txt",
+      "accepted": [
+        "bleu",
+        "bleue",
+        "violet",
+        "violette",
+        "noire",
+        "noir",
+        "bleu noir",
+        "violacee",
+        "bleu fonce"
+      ],
+      "rejected": [
+        "rose",
+        "rouge"
+      ],
+      "display": "Bleu-violet foncé"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Combien de litres d'eau un chameau assoiffé peut-il boire d'un coup, environ ?",
+      "explanation": "Plus de 100 litres en une dizaine de minutes ; sa bosse, elle, stocke de la graisse, pas de l'eau.",
+      "type": "num",
+      "answer": 120,
+      "fullRange": [
+        100,
+        200
+      ],
+      "halfRange": [
+        50,
+        250
+      ],
+      "unit": "L"
+    }
+  ]
+}

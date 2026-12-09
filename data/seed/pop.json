@@ -1,0 +1,809 @@
+{
+  "id": "pop",
+  "name": "Pop culture",
+  "description": "Cinéma, séries, musique, jeux vidéo, manga et BD.",
+  "categories": [
+    "Cinéma",
+    "Séries",
+    "Musique",
+    "Jeux vidéo",
+    "Manga et BD"
+  ],
+  "position": 0,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel film a remporté l'Oscar du meilleur film en 2020, une première pour un film non anglophone ?",
+      "explanation": "Le film de Bong Joon-ho avait aussi décroché la Palme d'or à Cannes en 2019.",
+      "type": "qcm",
+      "options": [
+        "Parasite",
+        "1917",
+        "Joker",
+        "Once Upon a Time… in Hollywood"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel réalisateur a signé « Inception », « Interstellar » et « Oppenheimer » ?",
+      "explanation": "« Oppenheimer » lui a valu en 2024 ses premiers Oscars, dont celui du meilleur réalisateur.",
+      "type": "txt",
+      "accepted": [
+        "christopher nolan",
+        "nolan"
+      ],
+      "rejected": [
+        "denis villeneuve",
+        "villeneuve",
+        "steven spielberg",
+        "spielberg",
+        "ridley scott"
+      ],
+      "display": "Christopher Nolan"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "En quelle année est sorti au cinéma le premier film « Harry Potter » ?",
+      "explanation": "« Harry Potter à l'école des sorciers » sort en novembre 2001.",
+      "type": "num",
+      "answer": 2001,
+      "fullRange": [
+        2001,
+        2001
+      ],
+      "halfRange": [
+        1999,
+        2003
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel est le premier long métrage entièrement réalisé en images de synthèse ?",
+      "explanation": "Pixar le sort en 1995 ; Fourmiz arrive en 1998 et Shrek en 2001.",
+      "type": "qcm",
+      "options": [
+        "Toy Story",
+        "Shrek",
+        "Fourmiz",
+        "Le Monde de Nemo"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Dans « Le Parrain » (1972), quel acteur joue Vito Corleone ?",
+      "explanation": "Il a refusé l'Oscar reçu pour ce rôle. Robert De Niro joue Vito jeune dans la suite, en 1974.",
+      "type": "txt",
+      "accepted": [
+        "marlon brando",
+        "brando"
+      ],
+      "rejected": [
+        "al pacino",
+        "pacino",
+        "robert de niro",
+        "de niro",
+        "james caan"
+      ],
+      "display": "Marlon Brando"
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien d'Oscars a remporté « Le Seigneur des anneaux : le Retour du roi » ?",
+      "explanation": "Un record, à égalité avec « Ben-Hur » et « Titanic ».",
+      "type": "num",
+      "answer": 11,
+      "fullRange": [
+        11,
+        11
+      ],
+      "halfRange": [
+        9,
+        13
+      ],
+      "unit": "Oscars"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle actrice française a reçu l'Oscar de la meilleure actrice pour « La Môme » ?",
+      "explanation": "En 2008, pour son rôle d'Édith Piaf. Juliette Binoche, elle, a eu l'Oscar du second rôle.",
+      "type": "qcm",
+      "options": [
+        "Marion Cotillard",
+        "Juliette Binoche",
+        "Audrey Tautou",
+        "Léa Seydoux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Dans « Retour vers le futur », quel est le prénom du héros joué par Michael J. Fox ?",
+      "explanation": "Il voyage dans le temps à bord d'une DeLorean qui doit atteindre 88 miles à l'heure.",
+      "type": "txt",
+      "accepted": [
+        "marty",
+        "marty mcfly",
+        "mcfly"
+      ],
+      "rejected": [
+        "doc",
+        "emmett",
+        "biff",
+        "george"
+      ],
+      "display": "Marty McFly"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel film reste le plus gros succès du box-office mondial, hors inflation ?",
+      "explanation": "Avec ses ressorties, le film de James Cameron dépasse 2,9 milliards de dollars de recettes.",
+      "type": "qcm",
+      "options": [
+        "Avatar (2009)",
+        "Avengers : Endgame",
+        "Titanic",
+        "Star Wars : le Réveil de la Force"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Combien de minutes dure environ « Titanic » (1997) ?",
+      "explanation": "3 h 14, soit 194 minutes.",
+      "type": "num",
+      "answer": 194,
+      "fullRange": [
+        185,
+        200
+      ],
+      "halfRange": [
+        165,
+        220
+      ],
+      "unit": "min",
+      "display": "Environ 194 min (3 h 14)",
+      "hoursMinutes": true
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Dans « Friends », comment s'appelle le café où se retrouve la bande ?",
+      "explanation": "MacLaren's est le bar de « How I Met Your Mother », Monk's le café de « Seinfeld ».",
+      "type": "qcm",
+      "options": [
+        "Central Perk",
+        "MacLaren's",
+        "Monk's Café",
+        "Luke's"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Dans « Breaking Bad », quel pseudonyme prend Walter White ?",
+      "explanation": "Un clin d'œil au physicien allemand et à son principe d'incertitude.",
+      "type": "txt",
+      "accepted": [
+        "heisenberg"
+      ],
+      "rejected": [
+        "jesse",
+        "pinkman",
+        "saul",
+        "gus"
+      ],
+      "display": "Heisenberg"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Combien de saisons compte « Game of Thrones » ?",
+      "explanation": "Huit saisons, de 2011 à 2019, pour 73 épisodes.",
+      "type": "num",
+      "answer": 8,
+      "fullRange": [
+        8,
+        8
+      ],
+      "halfRange": [
+        7,
+        9
+      ],
+      "unit": "saisons"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Quelle série espagnole met en scène des braqueurs aux noms de villes (Tokyo, Berlin, Rio…) ?",
+      "explanation": "Diffusée sur Netflix à partir de 2017, elle est devenue l'une des séries non anglophones les plus vues.",
+      "type": "qcm",
+      "options": [
+        "La casa de papel",
+        "Élite",
+        "Narcos",
+        "Vis a vis"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Dans « The Office » (version américaine), pour quelle entreprise de papier travaille Michael Scott ?",
+      "explanation": "La filiale de Scranton, en Pennsylvanie. La série adapte la version britannique de Ricky Gervais.",
+      "type": "txt",
+      "accepted": [
+        "dunder mifflin"
+      ],
+      "rejected": [
+        "staples",
+        "sabre",
+        "michael scott paper company"
+      ],
+      "display": "Dunder Mifflin"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "De quel pays vient la série « Squid Game » ?",
+      "explanation": "Sortie en 2021, elle est l'un des plus gros succès de l'histoire de Netflix.",
+      "type": "qcm",
+      "options": [
+        "La Corée du Sud",
+        "Le Japon",
+        "La Chine",
+        "La Thaïlande"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "En quelle année a été diffusé le premier épisode de la série « Les Simpson » ?",
+      "explanation": "Le 17 décembre 1989 aux États-Unis. Les personnages existaient depuis 1987 sous forme de courtes séquences.",
+      "type": "num",
+      "answer": 1989,
+      "fullRange": [
+        1989,
+        1989
+      ],
+      "halfRange": [
+        1986,
+        1992
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Dans « Stranger Things », comment s'appelle la dimension parallèle ?",
+      "explanation": "« Upside Down » en version originale. La série se déroule dans la petite ville d'Hawkins, dans l'Indiana.",
+      "type": "qcm",
+      "options": [
+        "Le Monde à l'envers",
+        "La Zone fantôme",
+        "Le Néant",
+        "L'Autre Côté"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quel acteur britannique incarne le docteur Gregory House ?",
+      "explanation": "Il cachait si bien son accent que beaucoup de spectateurs le croyaient américain.",
+      "type": "txt",
+      "accepted": [
+        "hugh laurie",
+        "laurie"
+      ],
+      "rejected": [
+        "hugh grant",
+        "benedict cumberbatch"
+      ],
+      "display": "Hugh Laurie"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Quelle série française de Canal+ suit des agents de la DGSE ?",
+      "explanation": "Créée par Éric Rochant, avec Mathieu Kassovitz dans le rôle de Malotru.",
+      "type": "qcm",
+      "options": [
+        "Le Bureau des légendes",
+        "Engrenages",
+        "Baron noir",
+        "Hippocrate"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quel duo français a sorti l'album « Random Access Memories » en 2013 ?",
+      "explanation": "Avec le tube « Get Lucky ». L'album a remporté le Grammy de l'album de l'année.",
+      "type": "qcm",
+      "options": [
+        "Daft Punk",
+        "Justice",
+        "Air",
+        "Cassius"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel est le vrai prénom de Stromae ?",
+      "explanation": "Son nom de scène est le verlan de « maestro ».",
+      "type": "txt",
+      "accepted": [
+        "paul",
+        "paul van haver"
+      ],
+      "rejected": [
+        "stromae",
+        "maestro"
+      ],
+      "display": "Paul (Paul Van Haver)"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "En quelle année est sorti l'album « Thriller » de Michael Jackson ?",
+      "explanation": "Il est encore cité comme l'album le plus vendu de l'histoire.",
+      "type": "num",
+      "answer": 1982,
+      "fullRange": [
+        1982,
+        1982
+      ],
+      "halfRange": [
+        1979,
+        1985
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Quelle chanteuse a sorti l'album « 21 », avec « Rolling in the Deep » ?",
+      "explanation": "Sorti en 2011, il doit son titre à l'âge qu'avait Adele pendant son écriture.",
+      "type": "qcm",
+      "options": [
+        "Adele",
+        "Amy Winehouse",
+        "Duffy",
+        "Florence Welch"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel groupe britannique réunit Chris Martin, Jonny Buckland, Guy Berryman et Will Champion ?",
+      "explanation": "Le groupe s'est formé à Londres entre étudiants de l'University College.",
+      "type": "txt",
+      "accepted": [
+        "coldplay"
+      ],
+      "rejected": [
+        "muse",
+        "radiohead",
+        "keane",
+        "oasis"
+      ],
+      "display": "Coldplay"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "De quel pays vient le groupe ABBA ?",
+      "explanation": "Révélé par sa victoire à l'Eurovision 1974 avec « Waterloo ».",
+      "type": "qcm",
+      "options": [
+        "La Suède",
+        "La Norvège",
+        "Le Danemark",
+        "La Finlande"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Combien de touches compte un piano standard ?",
+      "explanation": "52 blanches et 36 noires, sur un peu plus de sept octaves.",
+      "type": "num",
+      "answer": 88,
+      "fullRange": [
+        88,
+        88
+      ],
+      "halfRange": [
+        80,
+        96
+      ],
+      "unit": "touches"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel rappeur a sorti l'album « Civilisation » en 2021 ?",
+      "explanation": "Le Caennais y retrouve son complice Skread à la production.",
+      "type": "qcm",
+      "options": [
+        "Orelsan",
+        "Nekfeu",
+        "Damso",
+        "PNL"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Quel compositeur a écrit les musiques de « Star Wars », « Jurassic Park » et « Harry Potter » ?",
+      "explanation": "Il compte plus de cinquante nominations aux Oscars, un record pour une personne vivante.",
+      "type": "txt",
+      "accepted": [
+        "john williams",
+        "williams"
+      ],
+      "rejected": [
+        "hans zimmer",
+        "zimmer",
+        "howard shore",
+        "danny elfman",
+        "ennio morricone"
+      ],
+      "display": "John Williams"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Quelle artiste détient le record du plus grand nombre de Grammy Awards ?",
+      "explanation": "Elle a dépassé en 2023 le record du chef d'orchestre Georg Solti, et l'a encore augmenté depuis.",
+      "type": "qcm",
+      "options": [
+        "Beyoncé",
+        "Taylor Swift",
+        "Adele",
+        "Alicia Keys"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Dans « The Legend of Zelda », comment s'appelle le héros que l'on dirige ?",
+      "explanation": "Zelda est la princesse. Le héros, lui, s'appelle Link.",
+      "type": "qcm",
+      "options": [
+        "Link",
+        "Zelda",
+        "Ganon",
+        "Navi"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel jeu de construction en blocs, créé par Markus « Notch » Persson, est le jeu vidéo le plus vendu de l'histoire ?",
+      "explanation": "Plus de 300 millions d'exemplaires vendus. Microsoft a racheté son studio, Mojang, en 2014.",
+      "type": "txt",
+      "accepted": [
+        "minecraft"
+      ],
+      "rejected": [
+        "roblox",
+        "terraria",
+        "fortnite"
+      ],
+      "display": "Minecraft"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "En quelle année est sortie la première PlayStation au Japon ?",
+      "explanation": "Le 3 décembre 1994 ; elle arrive en Europe en septembre 1995.",
+      "type": "num",
+      "answer": 1994,
+      "fullRange": [
+        1994,
+        1994
+      ],
+      "halfRange": [
+        1992,
+        1996
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Quel éditeur français a créé les séries « Assassin's Creed » et « Rayman » ?",
+      "explanation": "Fondé en 1986 par les cinq frères Guillemot, en Bretagne.",
+      "type": "qcm",
+      "options": [
+        "Ubisoft",
+        "Quantic Dream",
+        "Arkane",
+        "Dontnod"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel Pokémon porte le numéro 1 du Pokédex national ?",
+      "explanation": "Pikachu, la mascotte, ne porte que le numéro 25.",
+      "type": "txt",
+      "accepted": [
+        "bulbizarre",
+        "bulbasaur"
+      ],
+      "rejected": [
+        "pikachu",
+        "salameche",
+        "carapuce",
+        "mew",
+        "arceus",
+        "herbizarre"
+      ],
+      "display": "Bulbizarre"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Dans « Tetris », de combien de carrés est formée chaque pièce ?",
+      "explanation": "Ce sont des tétrominos. Le jeu a été créé en 1984 par le Soviétique Alexeï Pajitnov.",
+      "type": "qcm",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "En quelle année est sorti « Pong » d'Atari ?",
+      "explanation": "Il a lancé le succès commercial des jeux d'arcade.",
+      "type": "num",
+      "answer": 1972,
+      "fullRange": [
+        1972,
+        1972
+      ],
+      "halfRange": [
+        1969,
+        1975
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel studio a développé « The Witcher 3 » ?",
+      "explanation": "Studio polonais, également à l'origine de « Cyberpunk 2077 ».",
+      "type": "qcm",
+      "options": [
+        "CD Projekt Red",
+        "BioWare",
+        "Bethesda",
+        "FromSoftware"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Dans « Pac-Man », comment s'appelle le fantôme rouge ?",
+      "explanation": "Les quatre fantômes sont Blinky (rouge), Pinky (rose), Inky (cyan) et Clyde (orange).",
+      "type": "txt",
+      "accepted": [
+        "blinky"
+      ],
+      "rejected": [
+        "pinky",
+        "inky",
+        "clyde"
+      ],
+      "display": "Blinky"
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Quel jeu, sorti en accès anticipé en mars 2017, a lancé la vague des battle royale juste avant Fortnite ?",
+      "explanation": "PlayerUnknown's Battlegrounds, du pseudo de son créateur, Brendan Greene.",
+      "type": "qcm",
+      "options": [
+        "PUBG",
+        "Apex Legends",
+        "Warzone",
+        "Fall Guys"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Comment s'appelle le chien de Tintin ?",
+      "explanation": "Idéfix est le chien d'Obélix, Rantanplan celui de Lucky Luke, Bill celui de Boule.",
+      "type": "qcm",
+      "options": [
+        "Milou",
+        "Idéfix",
+        "Rantanplan",
+        "Bill"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel est le grand rêve de Luffy dans « One Piece » ?",
+      "explanation": "Devenir le plus grand sabreur, c'est le rêve de Zoro ; devenir Hokage, celui de Naruto.",
+      "type": "qcm",
+      "options": [
+        "Devenir le roi des pirates",
+        "Devenir Hokage",
+        "Devenir le plus grand sabreur du monde",
+        "Retrouver son père"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "En quelle année est paru le premier album d'Astérix, « Astérix le Gaulois » ?",
+      "explanation": "La série paraissait depuis 1959 dans le journal Pilote, avant ce premier album.",
+      "type": "num",
+      "answer": 1961,
+      "fullRange": [
+        1961,
+        1961
+      ],
+      "halfRange": [
+        1957,
+        1965
+      ],
+      "unit": "",
+      "year": true
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Quel mangaka a créé « Dragon Ball » ?",
+      "explanation": "Il a aussi créé « Dr Slump » et dessiné les personnages de « Dragon Quest ». Il est mort en 2024.",
+      "type": "txt",
+      "accepted": [
+        "akira toriyama",
+        "toriyama"
+      ],
+      "rejected": [
+        "eiichiro oda",
+        "oda",
+        "masashi kishimoto",
+        "kishimoto",
+        "tezuka"
+      ],
+      "display": "Akira Toriyama"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Dans « Naruto », quel démon renard est scellé dans le corps du héros ?",
+      "explanation": "Le démon à neuf queues. Shukaku, celui à une queue, est scellé en Gaara.",
+      "type": "qcm",
+      "options": [
+        "Kyûbi (Kurama)",
+        "Shukaku",
+        "Matatabi",
+        "Son Gokû"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Dans « L'Attaque des Titans », comment s'appellent les trois murs qui protègent l'humanité ?",
+      "explanation": "Shiganshina, Trost et Stohess sont des districts accolés aux murs.",
+      "type": "qcm",
+      "options": [
+        "Maria, Rose et Sina",
+        "Shiganshina, Trost et Stohess",
+        "Alpha, Bêta et Gamma",
+        "Eren, Mikasa et Armin"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Quel dessinateur a créé Gaston Lagaffe ?",
+      "explanation": "Gaston apparaît en 1957 dans le journal Spirou. Franquin a aussi créé le Marsupilami.",
+      "type": "txt",
+      "accepted": [
+        "franquin",
+        "andre franquin"
+      ],
+      "rejected": [
+        "herge",
+        "goscinny",
+        "uderzo",
+        "peyo",
+        "morris"
+      ],
+      "display": "André Franquin"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Quel manga suit Light Yagami, qui trouve un carnet permettant de tuer quiconque y est inscrit ?",
+      "explanation": "Écrit par Tsugumi Ōba et dessiné par Takeshi Obata.",
+      "type": "qcm",
+      "options": [
+        "Death Note",
+        "Bleach",
+        "Tokyo Ghoul",
+        "Monster"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Combien de Dragon Balls faut-il réunir pour invoquer le dragon Shenron ?",
+      "explanation": "Sept boules, chacune marquée de une à sept étoiles.",
+      "type": "num",
+      "answer": 7,
+      "fullRange": [
+        7,
+        7
+      ],
+      "halfRange": [
+        6,
+        8
+      ],
+      "unit": ""
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Dans quelle ville se tient habituellement, en janvier, le grand festival international de la bande dessinée ?",
+      "explanation": "Créé en 1974, il décerne le Grand Prix et les Fauves d'Angoulême.",
+      "type": "qcm",
+      "options": [
+        "Angoulême",
+        "Lyon",
+        "Saint-Malo",
+        "Blois"
+      ],
+      "answerIndex": 0
+    }
+  ]
+}

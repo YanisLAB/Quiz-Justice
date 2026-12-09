@@ -1,0 +1,616 @@
+{
+  "id": "vf",
+  "name": "Vrai ou faux",
+  "description": "Idées reçues, légendes urbaines et faits historiques qui ont l'air faux.",
+  "categories": [
+    "Idées reçues",
+    "Légendes urbaines",
+    "Corps humain",
+    "Animaux",
+    "Faits marquants"
+  ],
+  "position": 8,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "La Grande Muraille de Chine est visible à l'œil nu depuis la Lune.",
+      "explanation": "Elle est bien trop étroite ; même depuis l'orbite basse, on la distingue à peine.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "On n'utilise que 10 % de son cerveau.",
+      "explanation": "L'imagerie montre que toutes les zones servent, à des moments différents.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Le sang est bleu dans les veines tant qu'il n'a pas rencontré d'oxygène.",
+      "explanation": "Il est toujours rouge, plus foncé dans les veines : c'est la peau qui fait paraître les veines bleues.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "La foudre ne frappe jamais deux fois au même endroit.",
+      "explanation": "L'Empire State Building est frappé une vingtaine de fois par an.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Au sens botanique, la tomate est un fruit.",
+      "explanation": "Comme l'avocat, l'aubergine ou le concombre : elle contient les graines de la plante.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Le sucre rend les enfants hyperactifs.",
+      "explanation": "Les études en double aveugle ne trouvent pas d'effet : ce sont surtout les attentes des parents.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "L'eau d'un lavabo s'écoule dans un sens différent selon l'hémisphère.",
+      "explanation": "L'effet Coriolis est bien trop faible à cette échelle : c'est la forme du bac qui décide.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Napoléon était particulièrement petit pour son époque.",
+      "explanation": "Environ 1,69 m, dans la moyenne. La confusion vient du pouce français, plus long que le pouce anglais.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Les chauves-souris sont aveugles.",
+      "explanation": "Elles voient, et certaines très bien ; l'écholocation complète leur vue.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Il faut attendre deux heures après un repas avant de se baigner.",
+      "explanation": "Aucune étude ne relie digestion et noyade ; ce sont l'alcool et l'eau froide qu'il faut surveiller.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Les Vikings portaient des casques à cornes au combat.",
+      "explanation": "Aucun n'a été retrouvé ; l'image vient des costumes d'un opéra de Wagner, au XIXe siècle.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Walt Disney a été cryogénisé.",
+      "explanation": "Il a été incinéré en 1966 ; ses cendres reposent près de Los Angeles.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Une colonie d'alligators vit dans les égouts de New York.",
+      "explanation": "Quelques individus y ont été trouvés au fil des ans, mais aucune colonie n'a jamais existé.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Les fortune cookies, ces biscuits à message, viennent de Chine.",
+      "explanation": "Ils ont été popularisés aux États-Unis, sans doute d'après une recette japonaise ; on n'en trouve presque pas en Chine.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Marie-Antoinette a dit : « Qu'ils mangent de la brioche ».",
+      "explanation": "Rousseau rapporte la phrase dans ses « Confessions », écrites quand Marie-Antoinette était encore une enfant.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Le cri du canard ne fait pas d'écho.",
+      "explanation": "Il en fait comme n'importe quel son ; il est simplement difficile à entendre.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Albert Einstein était mauvais en mathématiques à l'école.",
+      "explanation": "Il excellait en maths ; à 16 ans, il a échoué en partie à un examen d'entrée à Zurich, mais pas en mathématiques.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "En 1938, « La Guerre des mondes » d'Orson Welles à la radio a déclenché une panique massive aux États-Unis.",
+      "explanation": "La panique a été largement exagérée par la presse de l'époque ; peu d'auditeurs y ont cru.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Un chewing-gum avalé reste sept ans dans l'estomac.",
+      "explanation": "Il n'est pas digéré, mais il est évacué en quelques jours comme le reste.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Le Pentagone compte deux fois plus de toilettes que nécessaire, à cause de la ségrégation.",
+      "explanation": "Les lois de Virginie imposaient des toilettes séparées pour Noirs et Blancs ; Roosevelt a refusé qu'on affiche les panneaux.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Les ongles et les cheveux continuent de pousser après la mort.",
+      "explanation": "C'est la peau qui se rétracte en se déshydratant, ce qui donne cette impression.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Le cœur humain bat environ 100 000 fois par jour.",
+      "explanation": "Environ 70 battements par minute, soit plus de 2,5 milliards dans une vie.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "L'être humain n'a que cinq sens.",
+      "explanation": "On compte aussi l'équilibre, la proprioception (la position du corps), la douleur, la température…",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "On peut éternuer les yeux ouverts.",
+      "explanation": "C'est difficile car le réflexe ferme les paupières, mais c'est possible, et sans danger.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "La langue a des zones : le sucré au bout, l'amer au fond…",
+      "explanation": "Toutes les saveurs sont perçues partout ; cette carte vient d'une mauvaise lecture d'une étude allemande de 1901.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "L'acide de l'estomac est assez fort pour attaquer certains métaux.",
+      "explanation": "L'acide chlorhydrique y descend à un pH de 1 à 2 ; une couche de mucus protège la paroi.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Le masséter, muscle de la mâchoire, est souvent cité comme le muscle le plus puissant du corps par rapport à sa taille.",
+      "explanation": "Il permet une force de morsure de plusieurs dizaines de kilos sur les molaires.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Se faire craquer les doigts donne de l'arthrose.",
+      "explanation": "Le bruit vient de bulles de gaz dans l'articulation ; un médecin l'a fait d'une seule main pendant 60 ans, sans différence.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "On perd la majeure partie de sa chaleur par la tête.",
+      "explanation": "La tête perd sa chaleur comme le reste du corps ; l'idée vient d'une étude militaire mal interprétée.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Le corps humain contient assez de fer pour fabriquer un petit clou.",
+      "explanation": "Environ 3 à 4 grammes, surtout dans l'hémoglobine du sang.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Les poissons rouges ont une mémoire de trois secondes.",
+      "explanation": "Ils retiennent des informations pendant des mois et peuvent apprendre des tâches.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "L'autruche enfouit sa tête dans le sable quand elle a peur.",
+      "explanation": "Elle se couche et baisse la tête au ras du sol pour se cacher : de loin, la tête semble enterrée.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Sous ses poils, le zèbre a la peau noire.",
+      "explanation": "Les poils blancs poussent là où la pigmentation est bloquée.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Un escargot peut rester endormi pendant des années.",
+      "explanation": "En cas de sécheresse, certaines espèces s'enferment dans leur coquille et restent en dormance très longtemps.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Un éléphant adulte est incapable de sauter.",
+      "explanation": "Son poids et la forme de ses pattes l'en empêchent : il garde toujours un pied au sol.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "La couleur rouge rend les taureaux furieux.",
+      "explanation": "Ils distinguent mal le rouge : c'est le mouvement de la cape qui les excite.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Les dauphins dorment avec une moitié du cerveau éveillée.",
+      "explanation": "Ce sommeil « unihémisphérique » leur permet de continuer à respirer et à surveiller.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Les lemmings se suicident en masse en se jetant des falaises.",
+      "explanation": "Le mythe vient d'un documentaire Disney de 1958, où les animaux étaient poussés hors champ.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Les pieuvres changent de couleur alors qu'elles ne voient pas les couleurs.",
+      "explanation": "Elles n'ont qu'un type de photorécepteur ; leur peau pourrait détecter elle-même la lumière.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Une coccinelle a autant de points que d'années.",
+      "explanation": "Le nombre de points dépend de l'espèce, pas de l'âge : la plus connue en a sept.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Cléopâtre a vécu plus près de la sortie de l'iPhone que de la construction de la pyramide de Khéops.",
+      "explanation": "Morte en 30 av. J.-C., environ 2 500 ans après la pyramide, et à peine plus de 2 000 ans avant l'iPhone (2007).",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "L'université d'Oxford est plus ancienne que l'Empire aztèque.",
+      "explanation": "On y enseignait dès 1096 ; Tenochtitlan, la capitale aztèque, est fondée en 1325.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Les pyramides d'Égypte ont été construites par des esclaves.",
+      "explanation": "Les fouilles montrent des ouvriers payés et nourris, enterrés avec les honneurs près des pyramides.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "La tour Eiffel devait être démontée au bout de vingt ans.",
+      "explanation": "Son utilité pour la radio et la télégraphie l'a sauvée.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Le premier vol des frères Wright, en 1903, a duré 12 secondes.",
+      "explanation": "Sur 37 mètres : moins que l'envergure d'un Boeing 747.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "La guerre la plus courte de l'histoire a duré moins d'une heure.",
+      "explanation": "La guerre anglo-zanzibarite de 1896 a duré entre 38 et 45 minutes.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Sous la Restauration, le drapeau de la France était entièrement blanc.",
+      "explanation": "De 1815 à 1830, avec le retour des Bourbons ; le tricolore revient avec la révolution de Juillet.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Le Titanic a été le premier navire à lancer un SOS.",
+      "explanation": "Le signal existait déjà depuis quelques années ; le Titanic a d'abord émis CQD, l'ancien appel de détresse.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Des mammouths vivaient encore quand les pyramides de Gizeh ont été construites.",
+      "explanation": "Les derniers vivaient sur l'île Wrangel, en Sibérie, jusque vers 2000 av. J.-C.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "On a proposé à Albert Einstein de devenir président d'Israël.",
+      "explanation": "En 1952 ; il a décliné, en se disant peu fait pour les fonctions officielles.",
+      "type": "qcm",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answerIndex": 0
+    }
+  ]
+}

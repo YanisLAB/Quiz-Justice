@@ -1,4 +1,5 @@
-import type { Level, QuestionType } from './types';
+import { CALCULATION_THEME_IDS, TRUE_FALSE_THEME_ID } from './constants';
+import type { Level, QuestionSlot, QuestionType } from './types';
 
 export interface PromptTheme {
   /** A base theme's id (« vf », « math »…) or a custom theme's id. */
@@ -10,12 +11,6 @@ export interface PromptTheme {
   custom: boolean;
 }
 
-/** One question to write. */
-export interface QuestionSlot {
-  level: Level;
-  type: QuestionType;
-}
-
 export interface CategoryNeed {
   category: number;
   slots: readonly QuestionSlot[];
@@ -24,8 +19,6 @@ export interface CategoryNeed {
 /** Copy-paste prompts ask for a code block; API prompts do not. */
 export type PromptTarget = 'paste' | 'api';
 
-const TRUE_FALSE_THEME = 'vf';
-const CALCULATION_THEMES = ['math', 'logic'];
 const AVOID_PER_CATEGORY = 30;
 const AVOID_TEXT_LENGTH = 160;
 
@@ -66,11 +59,11 @@ function header(theme: PromptTheme): string {
  * to the breakdown written above them in the prompt.
  */
 function rules(theme: PromptTheme, breakdown: 'usual' | 'exact'): string {
-  const trueFalse = theme.id === TRUE_FALSE_THEME;
+  const trueFalse = theme.id === TRUE_FALSE_THEME_ID;
   const lines = [
     "Règles :\n- Uniquement des faits sûrs, vérifiables et sans ambiguïté, une seule bonne réponse possible, rien sur l'actualité de moins d'un an.",
   ];
-  if (CALCULATION_THEMES.includes(theme.id)) {
+  if (CALCULATION_THEME_IDS.includes(theme.id)) {
     lines.push("- Vérifie chaque calcul et chaque solution avant de l'écrire.");
   }
   if (breakdown === 'usual') {
@@ -96,7 +89,7 @@ const joinFrench = (parts: readonly string[]) =>
     : parts.join('');
 
 function needLine(theme: PromptTheme, need: CategoryNeed): string {
-  const withTypes = theme.id !== TRUE_FALSE_THEME;
+  const withTypes = theme.id !== TRUE_FALSE_THEME_ID;
   const groups = new Map<string, { slot: QuestionSlot; count: number }>();
   const sorted = [...need.slots].sort(
     (a, b) => a.level - b.level || TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type),
@@ -141,7 +134,7 @@ export function reservePrompt(
   const count = requested.reduce((sum, need) => sum + need.slots.length, 0);
   const what = plural(count, 'question NOUVELLE', 'questions NOUVELLES');
   const by =
-    theme.id === TRUE_FALSE_THEME ? 'par catégorie et niveau' : 'par catégorie, niveau et type';
+    theme.id === TRUE_FALSE_THEME_ID ? 'par catégorie et niveau' : 'par catégorie, niveau et type';
   const objects = plural(count, 'objet', 'objets');
   const codeBlock = target === 'paste' ? ', dans un seul bloc de code' : '';
   return `${header(theme)}

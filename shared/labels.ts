@@ -19,3 +19,5 @@ export const TOLERANCE = {
   sentence: (full: string, half: string, pileBonus: boolean) =>
     `Tolérance : ${full}${half}.${pileBonus ? ' Valeur exacte : bonus « Pile ».' : ''}`,
 } as const;
+
+export const MIX_THEME_NAME = 'Mix de tous les thèmes';

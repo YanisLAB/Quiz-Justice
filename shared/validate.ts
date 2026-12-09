@@ -1,3 +1,4 @@
+import { CATEGORY_COUNT } from './constants';
 import { normalize } from './grading/normalize';
 import {
   LEVELS,
@@ -7,9 +8,6 @@ import {
   type QuestionType,
   type Range,
 } from './types';
-
-/** Categories per theme. */
-export const CATEGORY_COUNT = 5;
 
 const MAX_CATEGORY_INDEX = 63;
 const MAX_LENGTH = {

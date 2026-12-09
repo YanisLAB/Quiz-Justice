@@ -1,0 +1,838 @@
+{
+  "id": "logic",
+  "name": "Logique",
+  "description": "Suites, énigmes, pièges, déduction et casse-têtes.",
+  "categories": [
+    "Suites",
+    "Énigmes",
+    "Pièges",
+    "Déduction",
+    "Casse-têtes"
+  ],
+  "position": 3,
+  "createdAt": 1796774400000,
+  "questions": [
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel nombre vient ensuite : 2, 4, 8, 16, … ?",
+      "explanation": "Chaque terme double.",
+      "type": "num",
+      "answer": 32,
+      "fullRange": [
+        32,
+        32
+      ],
+      "halfRange": [
+        32,
+        32
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel nombre vient ensuite : 1, 1, 2, 3, 5, 8, … ?",
+      "explanation": "La suite de Fibonacci : chaque terme est la somme des deux précédents.",
+      "type": "num",
+      "answer": 13,
+      "fullRange": [
+        13,
+        13
+      ],
+      "halfRange": [
+        13,
+        13
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 1,
+      "text": "Quel nombre vient ensuite : 1, 4, 9, 16, 25, … ?",
+      "explanation": "Les carrés : 6² = 36.",
+      "type": "num",
+      "answer": 36,
+      "fullRange": [
+        36,
+        36
+      ],
+      "halfRange": [
+        36,
+        36
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel nombre vient ensuite : 2, 3, 5, 7, 11, … ?",
+      "explanation": "Les nombres premiers.",
+      "type": "num",
+      "answer": 13,
+      "fullRange": [
+        13,
+        13
+      ],
+      "halfRange": [
+        13,
+        13
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Quel nombre vient ensuite : 1, 11, 21, 1211, 111221, … ?",
+      "explanation": "Chaque terme décrit le précédent : « trois 1, deux 2, un 1 » donne 312211.",
+      "type": "num",
+      "answer": 312211,
+      "fullRange": [
+        312211,
+        312211
+      ],
+      "halfRange": [
+        312211,
+        312211
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quelle lettre vient ensuite : L, M, M, J, V, … ?",
+      "explanation": "Lundi, mardi, mercredi, jeudi, vendredi… samedi.",
+      "type": "txt",
+      "accepted": [
+        "s",
+        "samedi"
+      ],
+      "rejected": [
+        "d",
+        "dimanche"
+      ],
+      "display": "S"
+    },
+    {
+      "category": 0,
+      "level": 3,
+      "text": "Quelle lettre vient ensuite : O, T, T, F, F, S, S, … ?",
+      "explanation": "Les initiales des nombres en anglais : one, two, three… seven, eight.",
+      "type": "txt",
+      "accepted": [
+        "e",
+        "eight",
+        "huit"
+      ],
+      "rejected": [
+        "n",
+        "nine"
+      ],
+      "display": "E"
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel nombre vient ensuite : 3, 6, 11, 18, 27, … ?",
+      "explanation": "Les écarts augmentent de 2 : +3, +5, +7, +9, puis +11.",
+      "type": "num",
+      "answer": 38,
+      "fullRange": [
+        38,
+        38
+      ],
+      "halfRange": [
+        38,
+        38
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel nombre vient ensuite : 1, 2, 6, 24, 120, … ?",
+      "explanation": "Les factorielles : on multiplie par 2, 3, 4, 5, puis 6.",
+      "type": "num",
+      "answer": 720,
+      "fullRange": [
+        720,
+        720
+      ],
+      "halfRange": [
+        720,
+        720
+      ],
+      "unit": ""
+    },
+    {
+      "category": 0,
+      "level": 2,
+      "text": "Quel nombre vient ensuite : 2, 6, 12, 20, 30, … ?",
+      "explanation": "n × (n + 1) : 1 × 2, 2 × 3… jusqu'à 6 × 7 = 42.",
+      "type": "num",
+      "answer": 42,
+      "fullRange": [
+        42,
+        42
+      ],
+      "halfRange": [
+        42,
+        42
+      ],
+      "unit": ""
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Plus j'ai de gardiens, moins je suis gardé. Qui suis-je ?",
+      "explanation": "Plus on est nombreux à le connaître, moins il est bien gardé.",
+      "type": "txt",
+      "accepted": [
+        "secret",
+        "un secret"
+      ],
+      "rejected": [],
+      "display": "Un secret"
+    },
+    {
+      "category": 1,
+      "level": 1,
+      "text": "Le père de Marie a cinq filles : Nana, Néné, Nini, Nono… Comment s'appelle la cinquième ?",
+      "explanation": "Tout est dans la question.",
+      "type": "txt",
+      "accepted": [
+        "marie"
+      ],
+      "rejected": [
+        "nunu",
+        "nunu nunu"
+      ],
+      "display": "Marie"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Si 5 machines fabriquent 5 objets en 5 minutes, combien de minutes faut-il à 100 machines pour fabriquer 100 objets ?",
+      "explanation": "Chaque machine fait un objet en 5 minutes, quel que soit leur nombre.",
+      "type": "num",
+      "answer": 5,
+      "fullRange": [
+        5,
+        5
+      ],
+      "halfRange": [
+        5,
+        5
+      ],
+      "unit": "min"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Une batte et une balle coûtent 1,10 € en tout. La batte coûte 1 € de plus que la balle. Combien coûte la balle, en centimes ?",
+      "explanation": "Balle à 0,05 €, batte à 1,05 € : la réponse intuitive, 10 centimes, est fausse.",
+      "type": "num",
+      "answer": 5,
+      "fullRange": [
+        5,
+        5
+      ],
+      "halfRange": [
+        5,
+        5
+      ],
+      "unit": "centimes"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Un nénuphar double de surface chaque jour et couvre tout le lac en 48 jours. En combien de jours couvre-t-il la moitié du lac ?",
+      "explanation": "La veille du dernier jour, puisqu'il double en une journée.",
+      "type": "num",
+      "answer": 47,
+      "fullRange": [
+        47,
+        47
+      ],
+      "halfRange": [
+        47,
+        47
+      ],
+      "unit": "jours"
+    },
+    {
+      "category": 1,
+      "level": 2,
+      "text": "Combien de mois de l'année comptent 28 jours ?",
+      "explanation": "Tous les mois ont au moins 28 jours.",
+      "type": "num",
+      "answer": 12,
+      "fullRange": [
+        12,
+        12
+      ],
+      "halfRange": [
+        12,
+        12
+      ],
+      "unit": "mois"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Je commence la nuit et je termine le matin. Qui suis-je ?",
+      "explanation": "Nuit commence par N, matin finit par N.",
+      "type": "txt",
+      "accepted": [
+        "n",
+        "la lettre n",
+        "lettre n"
+      ],
+      "rejected": [
+        "m",
+        "la lettre m",
+        "minuit",
+        "aube"
+      ],
+      "display": "La lettre N"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Un escargot grimpe un mur de 10 m : il monte de 3 m le jour et redescend de 2 m la nuit. Au bout de combien de jours atteint-il le sommet ?",
+      "explanation": "Il gagne 1 m par jour complet : au matin du 8e jour il est à 7 m, et il monte ses 3 derniers mètres.",
+      "type": "num",
+      "answer": 8,
+      "fullRange": [
+        8,
+        8
+      ],
+      "halfRange": [
+        8,
+        8
+      ],
+      "unit": "jours"
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Un homme montre un portrait : « Je n'ai ni frère ni sœur, mais le père de cet homme est le fils de mon père. » Qui est sur le portrait ?",
+      "explanation": "« Le fils de mon père », sans frère, c'est lui-même : il est le père de l'homme du portrait.",
+      "type": "qcm",
+      "options": [
+        "Son fils",
+        "Lui-même",
+        "Son père",
+        "Son neveu"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 1,
+      "level": 3,
+      "text": "Combien de fois les deux aiguilles d'une horloge se superposent-elles en 24 heures ?",
+      "explanation": "Une fois toutes les 12/11 heures environ, soit 11 fois par tour de 12 heures.",
+      "type": "num",
+      "answer": 22,
+      "fullRange": [
+        22,
+        22
+      ],
+      "halfRange": [
+        21,
+        24
+      ],
+      "unit": "fois"
+    },
+    {
+      "category": 2,
+      "level": 1,
+      "text": "Combien font 2 + 2 × 2 ?",
+      "explanation": "La multiplication passe avant l'addition.",
+      "type": "num",
+      "answer": 6,
+      "fullRange": [
+        6,
+        6
+      ],
+      "halfRange": [
+        6,
+        6
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Divisez 30 par un demi, puis ajoutez 10. Quel résultat obtenez-vous ?",
+      "explanation": "Diviser par 1/2 revient à multiplier par 2 : 60 + 10 = 70.",
+      "type": "num",
+      "answer": 70,
+      "fullRange": [
+        70,
+        70
+      ],
+      "halfRange": [
+        70,
+        70
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Un pull à 100 € augmente de 10 %, puis baisse de 10 %. Quel est son prix final ?",
+      "explanation": "110 €, puis 110 − 11 = 99 €.",
+      "type": "num",
+      "answer": 99,
+      "fullRange": [
+        99,
+        99
+      ],
+      "halfRange": [
+        99,
+        99
+      ],
+      "unit": "€"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "En numérotant les pages d'un livre de 1 à 100, combien de fois écrit-on le chiffre 9 ?",
+      "explanation": "Dix fois en chiffre des unités (9, 19… 99) et dix fois en chiffre des dizaines (90 à 99).",
+      "type": "num",
+      "answer": 20,
+      "fullRange": [
+        20,
+        20
+      ],
+      "halfRange": [
+        20,
+        20
+      ],
+      "unit": "fois"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Un train part à 14 h 50 et arrive à 17 h 15. Combien de minutes dure le trajet ?",
+      "explanation": "2 h 25, soit 145 minutes.",
+      "type": "num",
+      "answer": 145,
+      "fullRange": [
+        145,
+        145
+      ],
+      "halfRange": [
+        145,
+        145
+      ],
+      "unit": "min",
+      "hoursMinutes": true
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Dans une course, vous doublez le deuxième. À quelle place êtes-vous ?",
+      "explanation": "Vous prenez sa place : deuxième, pas premier.",
+      "type": "num",
+      "answer": 2,
+      "fullRange": [
+        2,
+        2
+      ],
+      "halfRange": [
+        2,
+        2
+      ],
+      "unit": "e"
+    },
+    {
+      "category": 2,
+      "level": 2,
+      "text": "Combien d'animaux de chaque espèce Moïse a-t-il fait monter dans l'arche ?",
+      "explanation": "Dans la Bible, c'est Noé qui construit l'arche, pas Moïse.",
+      "type": "qcm",
+      "options": [
+        "Aucun, c'était Noé",
+        "2",
+        "1",
+        "7"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Calculez de tête : 1 000 + 40 + 1 000 + 30 + 1 000 + 20 + 1 000 + 10.",
+      "explanation": "On répond souvent 5 000 ; le bon total est 4 100.",
+      "type": "num",
+      "answer": 4100,
+      "fullRange": [
+        4100,
+        4100
+      ],
+      "halfRange": [
+        4100,
+        4100
+      ],
+      "unit": ""
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "En écrivant tous les nombres de 1 à 1 000, combien de fois écrit-on le chiffre 0 ?",
+      "explanation": "9 fois de 1 à 99, 180 fois de 100 à 999, et 3 fois dans 1 000.",
+      "type": "num",
+      "answer": 192,
+      "fullRange": [
+        192,
+        192
+      ],
+      "halfRange": [
+        192,
+        192
+      ],
+      "unit": "fois"
+    },
+    {
+      "category": 2,
+      "level": 3,
+      "text": "Une brique pèse 1 kg plus la moitié de son propre poids. Combien pèse-t-elle ?",
+      "explanation": "Si sa moitié pèse 1 kg, la brique entière pèse 2 kg.",
+      "type": "num",
+      "answer": 2,
+      "fullRange": [
+        2,
+        2
+      ],
+      "halfRange": [
+        2,
+        2
+      ],
+      "unit": "kg"
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Tous les chats sont des mammifères. Félix est un chat. Que peut-on conclure ?",
+      "explanation": "C'est un syllogisme classique.",
+      "type": "qcm",
+      "options": [
+        "Félix est un mammifère",
+        "Tous les mammifères sont des chats",
+        "Félix n'est pas un mammifère",
+        "Rien du tout"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Certains A sont des B, et tous les B sont des C. Que peut-on conclure ?",
+      "explanation": "Les A qui sont des B sont forcément des C.",
+      "type": "qcm",
+      "options": [
+        "Certains A sont des C",
+        "Tous les A sont des C",
+        "Aucun A n'est un C",
+        "On ne peut rien conclure"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 1,
+      "text": "Paul est plus grand que Léa, et Léa est plus grande que Tom. Qui est le plus petit ?",
+      "explanation": "Paul > Léa > Tom.",
+      "type": "qcm",
+      "options": [
+        "Tom",
+        "Léa",
+        "Paul",
+        "Impossible à dire"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Trois boîtes sont étiquetées « Pommes », « Oranges » et « Mélange », mais toutes les étiquettes sont fausses. Dans quelle boîte faut-il piocher un seul fruit pour tout réétiqueter ?",
+      "explanation": "Elle ne contient qu'une sorte de fruit : le fruit tiré donne son vrai contenu, et le reste s'en déduit.",
+      "type": "qcm",
+      "options": [
+        "Celle marquée « Mélange »",
+        "Celle marquée « Pommes »",
+        "Celle marquée « Oranges »",
+        "Un seul fruit ne suffit pas"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Dix personnes se serrent toutes la main une fois. Combien de poignées de main en tout ?",
+      "explanation": "10 × 9 / 2 = 45.",
+      "type": "num",
+      "answer": 45,
+      "fullRange": [
+        45,
+        45
+      ],
+      "halfRange": [
+        45,
+        45
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Ana dit la vérité le lundi, le mardi et le mercredi, et ment les autres jours. Elle dit : « Hier, je mentais. » Quel jour peut-on être ?",
+      "explanation": "Lundi elle dit vrai (dimanche elle mentait) ; jeudi elle ment (mercredi elle disait vrai).",
+      "type": "qcm",
+      "options": [
+        "Lundi ou jeudi",
+        "Mardi",
+        "Dimanche",
+        "Mercredi ou samedi"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Dans le noir, combien de chaussettes faut-il tirer au minimum d'un tiroir de chaussettes noires et blanches pour être sûr d'avoir une paire de la même couleur ?",
+      "explanation": "Avec trois chaussettes et deux couleurs, deux sont forcément pareilles.",
+      "type": "num",
+      "answer": 3,
+      "fullRange": [
+        3,
+        3
+      ],
+      "halfRange": [
+        3,
+        3
+      ],
+      "unit": ""
+    },
+    {
+      "category": 3,
+      "level": 2,
+      "text": "Deux pères et deux fils pêchent chacun un poisson, mais il n'y a que trois poissons. Comment est-ce possible ?",
+      "explanation": "Le père est à la fois père et fils.",
+      "type": "qcm",
+      "options": [
+        "Ils ne sont que trois : grand-père, père et fils",
+        "Un poisson s'est échappé",
+        "L'un d'eux a triché",
+        "Deux pêcheurs ont partagé un poisson"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "Combien de carrés de toutes tailles compte un échiquier de 8 × 8 cases ?",
+      "explanation": "64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204.",
+      "type": "num",
+      "answer": 204,
+      "fullRange": [
+        204,
+        204
+      ],
+      "halfRange": [
+        150,
+        250
+      ],
+      "unit": "carrés"
+    },
+    {
+      "category": 3,
+      "level": 3,
+      "text": "On a 8 billes identiques, sauf une un peu plus lourde, et une balance à deux plateaux. Combien de pesées faut-il au minimum pour la trouver à coup sûr ?",
+      "explanation": "On pèse 3 contre 3 : la bille est dans l'un des groupes de 3 ou parmi les 2 restantes, et une seconde pesée suffit.",
+      "type": "num",
+      "answer": 2,
+      "fullRange": [
+        2,
+        2
+      ],
+      "halfRange": [
+        2,
+        2
+      ],
+      "unit": "pesées"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Combien d'allumettes faut-il au minimum pour former 4 triangles équilatéraux identiques, sans les casser ?",
+      "explanation": "En passant en 3D : un tétraèdre a 6 arêtes et 4 faces triangulaires.",
+      "type": "num",
+      "answer": 6,
+      "fullRange": [
+        6,
+        6
+      ],
+      "halfRange": [
+        6,
+        6
+      ],
+      "unit": "allumettes"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "Avec des pièces de 1, 2 et 5 €, combien de pièces faut-il au minimum pour payer exactement 13 € ?",
+      "explanation": "5 + 5 + 2 + 1.",
+      "type": "num",
+      "answer": 4,
+      "fullRange": [
+        4,
+        4
+      ],
+      "halfRange": [
+        4,
+        4
+      ],
+      "unit": "pièces"
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Une horloge met 5 secondes pour sonner 6 coups. Combien de secondes lui faut-il pour en sonner 12 ?",
+      "explanation": "6 coups font 5 intervalles d'une seconde ; 12 coups font 11 intervalles.",
+      "type": "num",
+      "answer": 11,
+      "fullRange": [
+        11,
+        11
+      ],
+      "halfRange": [
+        11,
+        11
+      ],
+      "unit": "s"
+    },
+    {
+      "category": 4,
+      "level": 1,
+      "text": "On plie une feuille en deux, trois fois de suite. Combien de couches de papier obtient-on ?",
+      "explanation": "2 × 2 × 2 = 8.",
+      "type": "num",
+      "answer": 8,
+      "fullRange": [
+        8,
+        8
+      ],
+      "halfRange": [
+        8,
+        8
+      ],
+      "unit": "couches"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Un passeur doit faire traverser un loup, une chèvre et un chou, un seul à la fois dans sa barque. Combien de traversées au minimum ?",
+      "explanation": "Chèvre, retour, loup, retour avec la chèvre, chou, retour, chèvre.",
+      "type": "num",
+      "answer": 7,
+      "fullRange": [
+        7,
+        7
+      ],
+      "halfRange": [
+        7,
+        7
+      ],
+      "unit": "traversées"
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Combien de déplacements faut-il au minimum pour résoudre les tours de Hanoï avec 4 disques ?",
+      "explanation": "2⁴ − 1 = 15.",
+      "type": "num",
+      "answer": 15,
+      "fullRange": [
+        15,
+        15
+      ],
+      "halfRange": [
+        15,
+        15
+      ],
+      "unit": ""
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Dans un carré magique 3 × 3 rempli avec les nombres de 1 à 9, quelle est la somme de chaque ligne ?",
+      "explanation": "La somme totale, 45, répartie sur 3 lignes.",
+      "type": "num",
+      "answer": 15,
+      "fullRange": [
+        15,
+        15
+      ],
+      "halfRange": [
+        15,
+        15
+      ],
+      "unit": ""
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Combien de rectangles de toutes tailles compte une grille de 2 × 2 cases ?",
+      "explanation": "4 petits carrés, 4 rectangles de deux cases et le grand carré. Un carré est aussi un rectangle.",
+      "type": "num",
+      "answer": 9,
+      "fullRange": [
+        9,
+        9
+      ],
+      "halfRange": [
+        9,
+        9
+      ],
+      "unit": ""
+    },
+    {
+      "category": 4,
+      "level": 2,
+      "text": "Un cube de 3 × 3 × 3 est peint en rouge puis découpé en 27 petits cubes. Combien n'ont aucune face peinte ?",
+      "explanation": "Seul le cube du centre reste caché.",
+      "type": "num",
+      "answer": 1,
+      "fullRange": [
+        1,
+        1
+      ],
+      "halfRange": [
+        1,
+        1
+      ],
+      "unit": ""
+    },
+    {
+      "category": 4,
+      "level": 3,
+      "text": "Avec ce même cube peint et découpé en 27, combien de petits cubes ont exactement deux faces peintes ?",
+      "explanation": "Un au milieu de chacune des 12 arêtes.",
+      "type": "num",
+      "answer": 12,
+      "fullRange": [
+        12,
+        12
+      ],
+      "halfRange": [
+        12,
+        12
+      ],
+      "unit": ""
+    }
+  ]
+}

@@ -1,10 +1,16 @@
 import { spawn } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+
+const dataDir = mkdtempSync(join(tmpdir(), 'quiz-server-'));
+afterAll(() => rmSync(dataDir, { recursive: true, force: true }));
 
 describe('server process', () => {
-  it('prints the ready line, serves the API and stops cleanly', async () => {
+  it('prints the ready line, seeds the database, backs it up and stops cleanly', async () => {
     const child = spawn(process.execPath, ['--import', 'tsx', 'server/index.ts'], {
-      env: { ...process.env, SERVER_PORT: '', PORT: '0' },
+      env: { ...process.env, SERVER_PORT: '', PORT: '0', DB_PATH: join(dataDir, 'quiz.db') },
       stdio: ['ignore', 'pipe', 'inherit'],
     });
 
@@ -18,8 +24,12 @@ describe('server process', () => {
       });
     });
 
-    const res = await fetch(`http://127.0.0.1:${port}/api/config`);
-    expect(res.status).toBe(200);
+    const res = await fetch(`http://127.0.0.1:${port}/api/themes`);
+    const { themes } = (await res.json()) as { themes: { ready: boolean }[] };
+    expect(themes).toHaveLength(10);
+    expect(themes.every((theme) => theme.ready)).toBe(true);
+    expect(existsSync(join(dataDir, 'quiz.db'))).toBe(true);
+    expect(readdirSync(join(dataDir, 'backups'))).toHaveLength(1);
 
     const exitCode = await new Promise<number | null>((resolve) => {
       child.removeAllListeners('exit');

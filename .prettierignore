@@ -3,3 +3,4 @@ dist/
 data/*.db*
 package-lock.json
 PROMPT.md
+data/seed/

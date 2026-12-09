@@ -68,3 +68,50 @@ export interface GradeResult {
   why: string;
   pile?: boolean;
 }
+
+/** One question to write: its level and type. */
+export interface QuestionSlot {
+  level: Level;
+  type: QuestionType;
+}
+
+/** A theme card in the lobby. */
+export interface ThemeSummary {
+  id: string;
+  name: string;
+  description: string;
+  categories: string[];
+  base: boolean;
+  /** False while a category has fewer than 10 questions: the theme is « en préparation ». */
+  ready: boolean;
+  /** Never-played questions in the reserve, 10 per category at most. */
+  fresh: number;
+  /** Never-played questions still missing to reach 10 per category. */
+  missing: number;
+  lastPlayedAt: number | null;
+}
+
+export interface ReserveCategory {
+  name: string;
+  total: number;
+  fresh: number;
+  missing: number;
+  /** Level and type of each missing question. */
+  slots: QuestionSlot[];
+}
+
+export interface ThemeReserve {
+  themeId: string;
+  ready: boolean;
+  categories: ReserveCategory[];
+}
+
+export interface ImportReport {
+  themes: number;
+  questions: number;
+  /** Questions already there that are now marked as played. */
+  played: number;
+  games: number;
+  /** Invalid or duplicate entries. */
+  ignored: number;
+}
