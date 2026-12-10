@@ -1,0 +1,105 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { categoryColor } from '../../../../shared/palette';
+import type { Level } from '../../../../shared/types';
+import { HARD_BONUS, LEVELS, stars } from '../../labels';
+
+const props = defineProps<{
+  position: number;
+  category: number;
+  subcategory: string;
+  level: Level;
+  categories: string[];
+}>();
+
+const name = computed(() => props.categories[props.category] ?? '');
+</script>
+
+<template>
+  <div class="side">
+    <div class="big" :style="{ '--c': categoryColor(category) }">
+      <span class="n">{{ position + 1 }}</span>
+      <span class="st" :aria-label="LEVELS[level]">{{ stars(level) }}</span>
+      <span class="nm">{{ name }}</span>
+    </div>
+    <p class="meta">
+      {{ name }}<template v-if="subcategory">, {{ subcategory }}</template
+      ><br />
+      {{ LEVELS[level] }}<template v-if="level === 3">{{ HARD_BONUS }}</template>
+    </p>
+  </div>
+</template>
+
+<style scoped>
+.side {
+  display: grid;
+  gap: 10px;
+}
+
+.big {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1.12;
+  border-radius: var(--radius);
+  background: var(--c);
+  color: #fff;
+}
+
+.n {
+  position: absolute;
+  top: 9px;
+  left: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.st {
+  font-size: 24px;
+  letter-spacing: 2px;
+}
+
+.nm {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .side {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .big {
+    width: 76px;
+    flex: none;
+  }
+
+  .st {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .nm,
+  .n {
+    display: none;
+  }
+}
+</style>

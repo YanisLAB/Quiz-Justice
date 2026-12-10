@@ -1,0 +1,110 @@
+<script setup lang="ts">
+import { nextTick, onBeforeUnmount, onMounted, ref, useId } from 'vue';
+import { MODAL } from '../../labels';
+
+defineProps<{ title: string; wide?: boolean }>();
+const emit = defineEmits<{ close: [] }>();
+
+const titleId = useId();
+const dialog = ref<HTMLElement | null>(null);
+const opener = document.activeElement as HTMLElement | null;
+
+function onKey(event: KeyboardEvent) {
+  if (event.key === 'Escape') emit('close');
+}
+
+onMounted(async () => {
+  document.addEventListener('keydown', onKey);
+  await nextTick();
+  const field = dialog.value?.querySelector<HTMLElement>('input, textarea, .btn');
+  (field ?? dialog.value)?.focus({ preventScroll: true });
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKey);
+  opener?.focus({ preventScroll: true });
+});
+</script>
+
+<template>
+  <Teleport to="body">
+    <div class="overlay" @click.self="emit('close')">
+      <div
+        ref="dialog"
+        class="dialog"
+        :class="{ wide }"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="titleId"
+        tabindex="-1"
+      >
+        <button type="button" class="close" :aria-label="MODAL.close" @click="emit('close')">
+          ×
+        </button>
+        <h2 :id="titleId">{{ title }}</h2>
+        <slot />
+      </div>
+    </div>
+  </Teleport>
+</template>
+
+<style scoped>
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(27 30 36 / 42%);
+  animation: fade var(--speed) ease-out;
+}
+
+.dialog {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: calc(100svh - 32px);
+  overflow: auto;
+  padding: clamp(20px, 4vw, 30px);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  outline: 0;
+}
+
+.dialog.wide {
+  max-width: 660px;
+}
+
+h2 {
+  font-size: clamp(22px, 3vw, 27px);
+  line-height: 1.15;
+  margin: 0 48px 12px 0;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  border-color: var(--accent);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+</style>

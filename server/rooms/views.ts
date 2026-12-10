@@ -43,14 +43,14 @@ function questionView(game: Game, position: number, idOf: IdOf): QuestionView {
   const { question } = card;
   const answers = game.answers[position] ?? {};
   const isNumber = question.type === 'num';
-  const decimal =
-    isNumber && question.answer >= 0 && !question.hoursMinutes && !question.minutesSeconds;
+  // The keyboard depends on the format only: the sign of the answer must not show.
+  const clock = isNumber && (question.hoursMinutes || question.minutesSeconds);
   return {
     position,
     ...cardFields(card),
     options: question.type === 'qcm' ? card.order.map((i) => question.options[i]) : [],
     unit: isNumber ? question.unit : '',
-    inputMode: decimal ? 'decimal' : 'text',
+    inputMode: isNumber && !clock ? 'decimal' : 'text',
     endsAt: game.endsAt,
     answered: game.players
       .filter((player) => Object.hasOwn(answers, player.pid))

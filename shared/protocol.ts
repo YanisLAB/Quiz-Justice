@@ -61,6 +61,7 @@ export interface QuestionView {
   /** A choice question's options, in the order shown for this game. */
   options: string[];
   unit: string;
+  /** The numeric keypad for any number, the full keyboard for a duration or words. */
   inputMode: 'decimal' | 'text';
   /** Server time when the time is up, or null without limit. */
   endsAt: number | null;

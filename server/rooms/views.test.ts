@@ -133,6 +133,21 @@ describe('the view during a question', () => {
     expect(view(state, asAlice).game?.question).toMatchObject({ unit: 'm', inputMode: 'decimal' });
   });
 
+  it('gives the same keyboard whatever the sign of the answer', () => {
+    const negative = { ...number, answer: -40, fullRange: [-41, -39] as [number, number] };
+    const duration = { ...number, hoursMinutes: true };
+    const state = lobbyRoom();
+    startGame(state, setupWith([number, negative, duration]), online(HOST), 0, seededRandom(1));
+    const modes = [0, 1, 2].map((position) => {
+      play(state, position, {});
+      const mode = view(state, asHost).game?.question?.inputMode;
+      revealAnswers(state);
+      reviewStep(state, 1);
+      return mode;
+    });
+    expect(modes).toEqual(['decimal', 'decimal', 'text']);
+  });
+
   it('tells a late arrival they watch', () => {
     const state = started();
     expect(view(state, asSpectator).you.playing).toBe(false);

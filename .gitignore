@@ -3,3 +3,6 @@ node_modules/
 dist/
 data/*.db*
 data/backups/
+screenshots/
+test-results/
+playwright-report/
