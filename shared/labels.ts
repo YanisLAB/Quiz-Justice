@@ -21,3 +21,4 @@ export const TOLERANCE = {
 } as const;
 
 export const MIX_THEME_NAME = 'Mix de tous les thèmes';
+export const MIX_THEME_DESCRIPTION = 'Des questions tirées au hasard dans tous les thèmes.';

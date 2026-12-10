@@ -1,5 +1,10 @@
 export interface PublicConfig {
+  /** A Gemini key is set on the server. */
   gemini: boolean;
+  /**
+   * `HOST_CODE` is set: creating a room asks for it. Without it, export, import and launching a
+   * Gemini generation are disabled, since the export holds every answer and generation uses quota.
+   */
   hostCodeRequired: boolean;
 }
 

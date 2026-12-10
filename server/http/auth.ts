@@ -16,16 +16,23 @@ const digest = (value: string) => createHash('sha256').update(value).digest();
 /** Constant-time comparison, whatever the lengths. */
 export const sameSecret = (a: string, b: string): boolean => timingSafeEqual(digest(a), digest(b));
 
-/**
- * Organizer-only route: the room code and host token must match, and, when `HOST_CODE` is set
- * and the action needs it, the host code too.
- */
-export function requireHost(hostAuth: HostAuth, hostCode: string, needsHostCode: boolean) {
+/** Organizer-only route: the room code and host token must match. */
+export function requireHost(hostAuth: HostAuth) {
   return async (request: FastifyRequest, reply: FastifyReply) => {
     if (!hostAuth.isHost(header(request, 'x-room-code'), header(request, 'x-host-token'))) {
       return reply.code(401).send({ error: 'not_host' });
     }
-    if (needsHostCode && hostCode && !sameSecret(header(request, 'x-host-code'), hostCode)) {
+  };
+}
+
+/**
+ * Export, import and generation also need `HOST_CODE`, and are disabled when it is not set:
+ * the export holds every answer, and generation uses the quota.
+ */
+export function requireHostCode(hostCode: string) {
+  return async (request: FastifyRequest, reply: FastifyReply) => {
+    if (!hostCode) return reply.code(403).send({ error: 'host_code_unset' });
+    if (!sameSecret(header(request, 'x-host-code'), hostCode)) {
       return reply.code(403).send({ error: 'host_code' });
     }
   };

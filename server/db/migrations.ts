@@ -43,6 +43,11 @@ export const MIGRATIONS: readonly string[] = [
      source TEXT NOT NULL DEFAULT 'live' CHECK (source IN ('live', 'legacy'))
    );
    CREATE INDEX games_by_theme ON games (theme_id, started_at);`,
+  `CREATE TABLE rooms (
+     code TEXT PRIMARY KEY,
+     state TEXT NOT NULL,
+     updated_at INTEGER NOT NULL
+   );`,
 ];
 
 export function schemaVersion(db: DatabaseSync): number {

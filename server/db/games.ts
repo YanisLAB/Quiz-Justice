@@ -21,12 +21,29 @@ export function createGameRepository(db: DatabaseSync) {
   const lastByTheme = db.prepare(
     'SELECT theme_id, MAX(started_at) AS last FROM games GROUP BY theme_id',
   );
-  const insert = db.prepare(
-    `INSERT INTO games (id, room_code, theme_id, theme_name, mystery, started_at, ended_at,
-                        players, question_ids, source)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT (id) DO NOTHING`,
+  const columns = `INSERT INTO games (id, room_code, theme_id, theme_name, mystery, started_at,
+                                       ended_at, players, question_ids, source)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+  const insert = db.prepare(`${columns} ON CONFLICT (id) DO NOTHING`);
+  const upsert = db.prepare(
+    `${columns} ON CONFLICT (id) DO UPDATE SET
+       theme_id = excluded.theme_id, theme_name = excluded.theme_name,
+       ended_at = excluded.ended_at, players = excluded.players,
+       question_ids = excluded.question_ids`,
   );
+  const values = (game: GameRecord) =>
+    [
+      game.id,
+      game.roomCode,
+      game.themeId,
+      game.themeName,
+      game.mystery ? 1 : 0,
+      game.startedAt,
+      game.endedAt,
+      JSON.stringify(game.players),
+      JSON.stringify(game.questionIds),
+      game.source,
+    ] as const;
 
   return {
     listAll: (): GameRecord[] => listAll.all().map(toGame),
@@ -38,19 +55,12 @@ export function createGameRepository(db: DatabaseSync) {
 
     /** Records a game, unless one with the same id exists: returns whether it was added. */
     insert(game: GameRecord): boolean {
-      const { changes } = insert.run(
-        game.id,
-        game.roomCode,
-        game.themeId,
-        game.themeName,
-        game.mystery ? 1 : 0,
-        game.startedAt,
-        game.endedAt,
-        JSON.stringify(game.players),
-        JSON.stringify(game.questionIds),
-        game.source,
-      );
-      return Number(changes) > 0;
+      return Number(insert.run(...values(game)).changes) > 0;
+    },
+
+    /** Records a game being played, or updates it: scores change until the ranking. */
+    save(game: GameRecord): void {
+      upsert.run(...values(game));
     },
   };
 }

@@ -7,13 +7,15 @@ import { registerConfigRoute } from './http/config';
 import { registerThemeRoutes } from './http/themes';
 import { registerTransferRoutes } from './http/transfer';
 import { createReserve } from './reserve/service';
+import { attachRooms } from './rooms/socket';
 
 export const BODY_LIMIT = 1024 * 1024;
 
 export interface AppDeps {
   repos: Repositories;
-  hostAuth: HostAuth;
   now?: () => number;
+  /** Who organizes a room; the rooms themselves unless a test says otherwise. */
+  hostAuth?: HostAuth;
 }
 
 export async function buildApp(config: Config, deps: AppDeps): Promise<FastifyInstance> {
@@ -29,8 +31,16 @@ export async function buildApp(config: Config, deps: AppDeps): Promise<FastifyIn
     return reply.code(500).send({ error: 'server_error' });
   });
   registerConfigRoute(app, config);
-  registerThemeRoutes(app, createReserve(deps.repos));
-  registerTransferRoutes(app, { ...deps, hostCode: config.hostCode });
+  const { repos, now } = deps;
+  const reserve = createReserve(repos);
+  const rooms = attachRooms(app, { repos, reserve, hostCode: config.hostCode, now });
+  registerThemeRoutes(app, reserve);
+  registerTransferRoutes(app, {
+    repos,
+    hostAuth: deps.hostAuth ?? rooms,
+    hostCode: config.hostCode,
+    now,
+  });
   await registerClient(app, config.clientDir);
   return app;
 }
