@@ -2,8 +2,7 @@
  * Captures every screen in desktop and phone sizes, into screenshots/ (kept out of Git).
  * Starts the built server on a temporary database: run `npm run screenshots`.
  */
-import { spawn, type ChildProcess } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
@@ -13,6 +12,7 @@ import {
   wellBehaved,
   type FakeGemini,
 } from '../server/generation/fake-gemini';
+import { startBuiltServer, stopServer } from '../tests/support/built-server';
 
 const PORT = Number(process.env.SCREENSHOT_PORT) || 3190;
 const BASE = `http://localhost:${PORT}`;
@@ -22,32 +22,6 @@ const DESKTOP = { width: 1280, height: 800 };
 const PHONE = { width: 390, height: 844 };
 const PLAYERS = ['Alice', 'Bob', 'Chloé'];
 const taken: string[] = [];
-
-async function startServer(dir: string, gemini: string): Promise<ChildProcess> {
-  if (!existsSync('dist/server/index.js')) throw new Error("Lance d'abord npm run build.");
-  const port = String(PORT);
-  const server = spawn(process.execPath, ['dist/server/index.js'], {
-    env: {
-      ...process.env,
-      NODE_ENV: 'production',
-      PORT: port,
-      SERVER_PORT: port,
-      DB_PATH: join(dir, 'quiz.db'),
-      HOST_CODE,
-      // A local fake Gemini: nothing reaches Google, and the end-of-game fill completes.
-      GEMINI_API_KEY: 'captures',
-      GEMINI_BASE_URL: gemini,
-    },
-    stdio: ['ignore', 'pipe', 'inherit'],
-  });
-  await new Promise<void>((resolve, reject) => {
-    server.stdout?.on('data', (chunk: Buffer) => {
-      if (String(chunk).includes('Quiz prêt')) resolve();
-    });
-    server.once('exit', (code) => reject(new Error(`Le serveur s'est arrêté (code ${code}).`)));
-  });
-  return server;
-}
 
 async function newPage(browser: Browser, viewport: typeof DESKTOP): Promise<Page> {
   const context = await browser.newContext({ viewport, locale: 'fr-FR' });
@@ -283,7 +257,12 @@ const dir = mkdtempSync(join(tmpdir(), 'quiz-captures-'));
 mkdirSync(OUT, { recursive: true });
 // Answers nothing at first: the fill after the game fails, as when Gemini is saturated.
 const gemini = await startFakeGemini(() => reply.text('[]'));
-const server = await startServer(dir, gemini.url);
+const server = await startBuiltServer({
+  port: PORT,
+  dir,
+  hostCode: HOST_CODE,
+  geminiUrl: gemini.url,
+});
 const browser = await chromium.launch();
 const host = await newPage(browser, DESKTOP);
 const players = await Promise.all(PLAYERS.map(() => newPage(browser, PHONE)));
@@ -302,7 +281,7 @@ try {
   throw error;
 } finally {
   await browser.close();
-  server.kill('SIGTERM');
+  await stopServer(server);
   await gemini.close();
   rmSync(dir, { recursive: true, force: true });
 }

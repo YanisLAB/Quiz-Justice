@@ -32,7 +32,7 @@ onMounted(() => {
       :aria-pressed="selected === index"
       @click="selected = index"
     >
-      <span class="k">{{ LETTERS[index] }}</span><span>{{ option }}</span>
+      <span class="k" aria-hidden="true">{{ LETTERS[index] }}</span><span>{{ option }}</span>
     </button>
   </div>
   <template v-else>

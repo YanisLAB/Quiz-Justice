@@ -133,4 +133,15 @@ async function remove() {
   color: var(--half);
   font-weight: 600;
 }
+
+/* On a phone, every count goes under its category, aligned with the name. */
+@media (max-width: 520px) {
+  .reserve li {
+    flex-direction: column;
+  }
+
+  .reserve li span:last-child {
+    margin-left: 19px;
+  }
+}
 </style>

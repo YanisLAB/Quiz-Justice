@@ -7,6 +7,7 @@ export default defineConfig({
       'server/**/*.test.ts',
       'scripts/**/*.test.ts',
       'client/src/utils/**/*.test.ts',
+      'tests/unit/**/*.test.ts',
     ],
     environment: 'node',
   },

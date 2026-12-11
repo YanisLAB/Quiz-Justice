@@ -195,6 +195,7 @@ export const REVEAL = {
     0: "Refusé par l'organisateur",
   },
   changeVerdict: 'Changer le verdict',
+  verdictOf: (verdict: string, name: string) => `${verdict} : changer le verdict de ${name}`,
   solo: 'Seul à trouver +1',
   pile: 'Pile +1',
   hard: 'Difficile +1',

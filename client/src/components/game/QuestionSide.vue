@@ -19,7 +19,7 @@ const name = computed(() => props.categories[props.category] ?? '');
   <div class="side">
     <div class="big" :style="{ '--c': categoryColor(category) }">
       <span class="n">{{ position + 1 }}</span>
-      <span class="st" :aria-label="LEVELS[level]">{{ stars(level) }}</span>
+      <span class="st" role="img" :aria-label="LEVELS[level]">{{ stars(level) }}</span>
       <span class="nm">{{ name }}</span>
     </div>
     <p class="meta">

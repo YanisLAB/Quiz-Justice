@@ -9,8 +9,34 @@ const titleId = useId();
 const dialog = ref<HTMLElement | null>(null);
 const opener = document.activeElement as HTMLElement | null;
 
+const FOCUSABLE =
+  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary';
+
+/** Tab and Shift+Tab go round the window, never to the page behind it. */
+function keepFocusInside(event: KeyboardEvent) {
+  const box = dialog.value;
+  if (!box) return;
+  // checkVisibility also hides what a closed <details> holds; older browsers only have the boxes.
+  const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+    (item) => item.checkVisibility?.() ?? item.getClientRects().length > 0,
+  );
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  const outside = !box.contains(active);
+  if (!first || !last) return;
+  if (event.shiftKey && (active === first || outside)) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (active === last || outside)) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 function onKey(event: KeyboardEvent) {
   if (event.key === 'Escape') emit('close');
+  else if (event.key === 'Tab') keepFocusInside(event);
 }
 
 onMounted(async () => {

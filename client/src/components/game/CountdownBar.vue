@@ -53,6 +53,12 @@ i {
   transition: width 250ms linear;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  i {
+    transition: none;
+  }
+}
+
 span {
   min-width: 3.2ch;
   text-align: right;

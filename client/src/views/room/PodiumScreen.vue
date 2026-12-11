@@ -42,7 +42,7 @@ watch(shown, (now, before) => {
         :key="index"
         class="rk"
         :class="[
-          { shut: !row.player, win: index === 0 && row.player, pop: index === popped },
+          { shut: !row.player, win: row.player && row.position === 1, pop: index === popped },
           row.player && row.position <= 3 ? `place${row.position}` : '',
         ]"
       >
@@ -179,6 +179,11 @@ watch(shown, (now, before) => {
 
 .win + .rk {
   border-top-color: transparent;
+}
+
+/* Tied winners: one frame each. */
+.win + .win {
+  margin-top: 8px;
 }
 
 .qm {

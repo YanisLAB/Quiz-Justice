@@ -21,7 +21,7 @@ export interface CategoryCount {
   fresh: number;
 }
 
-function toStored(row: Row): StoredQuestion {
+export function toStored(row: Row): StoredQuestion {
   const data = JSON.parse(String(row.data)) as object;
   const question = {
     ...data,

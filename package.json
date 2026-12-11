@@ -13,9 +13,11 @@
     "start": "node start.js",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p client",
     "test": "vitest run",
+    "test:e2e": "npm run build && playwright test",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "seed:extract": "tsx scripts/extract-seed.ts",
+    "review:generated": "tsx scripts/review-generated.ts",
     "screenshots": "npm run build && tsx scripts/screenshots.ts"
   },
   "dependencies": {
@@ -24,6 +26,7 @@
     "socket.io": "^4.8.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@fontsource-variable/archivo": "^5.3.1",
     "@playwright/test": "^1.65.2",

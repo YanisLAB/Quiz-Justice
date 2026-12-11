@@ -204,4 +204,16 @@ const message = computed(() => {
     animation: none;
   }
 }
+
+/* On a phone, every status goes under its category, aligned with the name. */
+@media (max-width: 520px) {
+  .gl li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gl li > span:last-child:not(:first-child) {
+    margin-left: 19px;
+  }
+}
 </style>

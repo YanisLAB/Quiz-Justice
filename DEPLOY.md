@@ -12,6 +12,8 @@ Ce guide sera complété à l'étape 8 : Pterodactyl, `.env`, sauvegardes, impor
 
 Pour refaire les captures de tous les écrans (dossier `screenshots/`, hors Git) : `npm run screenshots`. Le script lance son propre serveur sur une base temporaire et simule un organisateur et trois joueurs.
 
+Tests de bout en bout : `npm run test:e2e`. Il construit le site, puis Playwright lance son propre serveur (port 3195, réglable avec `E2E_PORT`) sur une base temporaire, avec un faux Gemini local : ta base et ton quota ne sont jamais touchés. Il joue une partie complète à trois, recharge l'organisateur en pleine partie, crée un thème par copier-coller, vérifie le remplissage de fin de partie et contrôle chaque écran à 390 px de large (débordement, cibles tactiles de 44 px, accessibilité). En cas d'échec, `npx playwright show-report` montre les captures et la trace. La première fois sur une machine : `npx playwright install chromium`.
+
 ## Génération automatique avec Gemini, en local
 
 Le serveur lit le fichier `.env` à la racine (hors Git). Pour activer Gemini, il faut les deux lignes :
@@ -22,6 +24,10 @@ HOST_CODE=un-code-à-toi
 ```
 
 Sans `HOST_CODE`, les boutons Gemini restent désactivés et le remplissage automatique de fin de partie ne se lance pas. Réglages facultatifs : `GEMINI_MODELS` (modèles essayés dans l'ordre, par défaut `gemini-flash-latest,gemini-3.6-flash,gemini-3.5-flash`) et `GEMINI_RPM` (requêtes par minute pour tout le serveur, 5 par défaut). La clé reste sur le serveur : elle n'est jamais envoyée au navigateur ni écrite dans les logs.
+
+## Contrôler les questions écrites par Gemini
+
+`npm run review:generated` affiche en entier les 10 dernières questions générées : thème, catégorie, niveau, type, énoncé, options, bonne réponse, tolérance et explication. Pour en voir plus : `npm run review:generated -- 30`. La base est ouverte en lecture seule, donc tu peux le lancer pendant que le serveur tourne. Il lit la base indiquée par `DB_PATH` dans `.env`, sinon `data/quiz.db`.
 
 ## Pour plus tard : derrière un reverse proxy HTTPS
 

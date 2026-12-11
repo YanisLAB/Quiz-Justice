@@ -38,12 +38,12 @@ const tags = computed(() =>
       <button
         v-if="host"
         type="button"
-        class="pill"
-        :class="tone"
+        class="verdict"
         :title="REVEAL.changeVerdict"
+        :aria-label="REVEAL.verdictOf(verdict, name)"
         @click="emit('verdict')"
       >
-        {{ verdict }}
+        <span class="pill" :class="tone">{{ verdict }}</span>
       </button>
       <span v-else class="pill" :class="tone">{{ verdict }}</span>
       <span v-if="tags.length" class="tags">
@@ -127,12 +127,20 @@ const tags = computed(() =>
   --t: var(--half);
 }
 
-button.pill {
-  min-height: 34px;
+/* The pill keeps its size; the button around it is a full finger high. */
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
   cursor: pointer;
 }
 
-button.pill:hover {
+.verdict:hover .pill {
   border-color: var(--t);
 }
 
