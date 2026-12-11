@@ -24,10 +24,10 @@ defineProps<{ cards: CardView[]; current: number | null }>();
 }
 
 i {
-  --c: var(--muted);
+  --c: var(--line);
   height: 8px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--c) 22%, var(--surface));
+  background: var(--c);
 }
 
 i.hid {
@@ -35,12 +35,15 @@ i.hid {
 }
 
 i.done {
-  background: var(--c);
+  opacity: 0.35;
 }
 
 i.cur {
-  background: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 70%, transparent);
+  opacity: 1;
+  background: var(--gold-metal);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 0 10px rgba(212, 175, 55, 0.55);
 }
 
 @media (max-width: 600px) {

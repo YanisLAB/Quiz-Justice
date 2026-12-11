@@ -56,8 +56,8 @@ function copy() {
 }
 
 .steps li::marker {
-  color: var(--gold-ink);
-  font-weight: 600;
+  color: var(--gold);
+  font-weight: 700;
 }
 
 .lab {

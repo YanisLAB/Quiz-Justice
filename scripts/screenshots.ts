@@ -104,8 +104,9 @@ async function customThemeFile(code: string, token: string): Promise<Buffer> {
 async function questionType(page: Page): Promise<'qcm' | 'num' | 'txt'> {
   await page.locator('h2.q').waitFor();
   if (await page.locator('.opts').count()) return 'qcm';
-  const label = await page.locator('label[for="answer"]').innerText();
-  return label.includes('chiffres') ? 'num' : 'txt';
+  // textContent, not innerText: the label is shown in capitals by CSS.
+  const label = (await page.locator('label[for="answer"]').textContent()) ?? '';
+  return label.toLowerCase().includes('chiffres') ? 'num' : 'txt';
 }
 
 const ANSWERS = { num: ['1500', '-12', '42'], txt: ['Paris', 'Lyon', 'Aucune idée'] };
@@ -195,6 +196,7 @@ async function play(host: Page, players: Page[]) {
       await host.locator('.pickbar').waitFor();
     }
   }
+  if (wanted.size) throw new Error(`Écrans jamais rencontrés : ${[...wanted.values()].join(', ')}`);
 }
 
 async function finish(host: Page, players: Page[]) {

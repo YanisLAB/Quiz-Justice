@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgb(27 30 36 / 42%);
+  background: rgba(0, 0, 0, 0.72);
   animation: fade var(--speed) ease-out;
 }
 
@@ -67,9 +67,12 @@ onBeforeUnmount(() => {
   max-height: calc(100svh - 32px);
   overflow: auto;
   padding: clamp(20px, 4vw, 30px);
+  border: 1px solid var(--line-gold);
   border-radius: calc(var(--radius) + 4px);
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  background: var(--surface-2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    var(--deep);
   outline: 0;
 }
 
@@ -91,7 +94,7 @@ h2 {
   height: 44px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--bg-2);
   color: var(--ink);
   font-size: 24px;
   line-height: 1;
@@ -99,7 +102,8 @@ h2 {
 }
 
 .close:hover {
-  border-color: var(--accent);
+  border-color: var(--line-gold);
+  color: var(--gold);
 }
 
 @keyframes fade {

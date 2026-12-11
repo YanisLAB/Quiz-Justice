@@ -40,7 +40,8 @@ code {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--bg-2);
+  color: var(--gold-light);
   font-size: 14px;
   overflow-wrap: anywhere;
 }

@@ -41,9 +41,13 @@ const name = computed(() => props.categories[props.category] ?? '');
   display: grid;
   place-items: center;
   aspect-ratio: 1 / 1.12;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius);
-  background: var(--c);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.12)), var(--c);
   color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
 .n {
@@ -51,8 +55,8 @@ const name = computed(() => props.categories[props.category] ?? '');
   top: 9px;
   left: 11px;
   font-size: 14px;
-  font-weight: 600;
-  opacity: 0.85;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .st {
@@ -66,8 +70,10 @@ const name = computed(() => props.categories[props.category] ?? '');
   right: 8px;
   bottom: 10px;
   text-align: center;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

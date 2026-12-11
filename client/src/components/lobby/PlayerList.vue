@@ -23,9 +23,7 @@ const { players, colorOf } = usePlayers();
 <style scoped>
 .count {
   color: var(--muted);
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .plist {
@@ -44,9 +42,10 @@ const { players, colorOf } = usePlayers();
   border-radius: 999px;
   background: var(--surface);
   font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .pl.off {
-  opacity: 0.55;
+  opacity: 0.5;
 }
 </style>

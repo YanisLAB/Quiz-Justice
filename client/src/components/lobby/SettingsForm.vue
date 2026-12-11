@@ -57,9 +57,16 @@ const numberOf = (event: Event) => Number((event.target as HTMLSelectElement).va
 
 .opts label {
   display: grid;
-  gap: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
+  gap: 6px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.opts select {
+  letter-spacing: normal;
+  text-transform: none;
 }
 </style>

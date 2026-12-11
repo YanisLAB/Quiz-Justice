@@ -127,12 +127,14 @@ async function submit(skip = false, auto = false) {
   border-left: 3px solid var(--ok);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--relief);
 }
 
 .sentbox .big {
   margin: 0;
-  font-family: var(--serif);
   font-size: 22px;
+  font-weight: 800;
+  font-stretch: var(--wide);
 }
 
 .sentbox .hint {

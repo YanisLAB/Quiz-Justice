@@ -17,7 +17,7 @@ import { RULES } from '../../labels';
 }
 
 li {
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 li::marker {
@@ -25,6 +25,6 @@ li::marker {
 }
 
 b {
-  font-weight: 600;
+  font-weight: 700;
 }
 </style>

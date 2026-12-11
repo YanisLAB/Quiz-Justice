@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORY_COLORS, PLAYER_COLORS, categoryColor, playerColor } from './palette';
 
-const BACKGROUND = '#f6f4ef';
-const SURFACE = '#ffffff';
+const BACKGROUND = '#0b0b0d';
+const SURFACE = '#17171b';
+const WHITE = '#ffffff';
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -24,10 +25,11 @@ describe('palette', () => {
   });
 
   it.each(CATEGORY_COLORS)(
-    'category %s passes AA with white text and as text on the page',
+    'category %s passes AA with white text and shows as a band on the dark page',
     (color) => {
-      expect(contrast(color, SURFACE)).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(color, BACKGROUND)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(color, WHITE)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(color, SURFACE)).toBeGreaterThanOrEqual(3);
+      expect(contrast(color, BACKGROUND)).toBeGreaterThanOrEqual(3);
     },
   );
 

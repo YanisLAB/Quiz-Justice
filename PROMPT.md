@@ -175,29 +175,70 @@ Vérifie chaque point dans le legacy et reproduis-le, textes compris.
 6. L'organisateur peut recharger sa page à tout moment sans perdre la room. L'écran « Récupération de la room » et son bouton disparaissent.
 7. Rework graphique (section suivante).
 
-## Rework graphique
+## Rework graphique (version 2)
 
-Objectif : plus sobre, plus léger, plus « noble ». Même disposition générale et même logique d'écrans, mais tout s'allège.
+Direction : garder l'identité du legacy (tableau périodique de cartes, bande d'en-tête, police Archivo, cartes franches) en plus sobre et plus élégant. Fond sombre noir à gris anthracite, l'or comme seule couleur d'accent. Effet recherché : salon de jeu haut de gamme. Pas de néon, pas de style « gaming », pas de flou ni de glassmorphism.
 
-- **Fond et surfaces** : ivoire et blanc, filets fins, beaucoup d'air. La grosse bande jaune disparaît : l'en-tête devient une barre fine (titre à gauche, code de room et joueurs à droite), sans couleur de fond forte.
-- **Tokens** dans `styles/tokens.css`, à respecter partout :
+### Tokens (styles/tokens.css)
 
-  ```css
-  --bg: #f6f4ef;        /* ivoire */
-  --surface: #ffffff;
-  --ink: #1b1e24;       /* texte */
-  --muted: #6b6f78;
-  --line: #e4e0d8;
-  --accent: #1f2f4d;    /* bleu nuit : boutons principaux, liens, focus */
-  --gold: #a88a5a;      /* laiton : avec parcimonie (code de room, podium, détails) */
-  --ok: #2f6b4f;  --half: #a2742c;  --ko: #9b2c2c;
-  --radius: 10px;
-  ```
-- **Couleurs des catégories** (`shared/palette.ts`), tons pierres précieuses désaturés, texte blanc lisible dessus :
-  bordeaux `#8e2f3c`, saphir `#2c4f7c`, sapin `#2e5e4e`, améthyste `#5d4b8a`, bronze `#9a6a2f`, pétrole `#1f6b75`, ardoise `#4b5563`, prune `#7b3f6b`, olive `#66733a`, terracotta `#a9553a`, sarcelle `#2b7a72`, encre `#34405a`. Les couleurs des joueurs forment une seconde palette de 12, un peu plus claire, qui s'accorde avec la première. Vérifie le contraste AA de chaque couleur avec son texte et ajuste légèrement si besoin.
-- **Typographie** : titres en serif (Fraunces), texte en Inter, toutes deux auto-hébergées via `@fontsource-variable/*` (pas de Google Fonts). Chiffres tabulaires pour les scores et le minuteur.
-- **Composants** : bouton principal plein bleu nuit, bouton secondaire en contour fin, petites ombres seulement sur les modales. Cartes de la grille plus fines : couleur de catégorie en aplat doux ou en liseré, numéro discret. Animations courtes (150 à 200 ms), désactivées si `prefers-reduced-motion`.
-- **Accessibilité** : focus visible, cibles tactiles d'au moins 44 px, labels sur tous les champs, `aria-live` pour les changements d'état (question suivante, révélation).
+```css
+--bg: #0b0b0d;        /* fond */
+--bg-2: #121215;      /* bandes, champs */
+--surface: #17171b;   /* cartes, panneaux */
+--surface-2: #1f1f24; /* survol, modales */
+--line: #2a2a31;      /* filets neutres */
+--line-gold: rgba(212,175,55,.35);
+--ink: #ece7dc;       /* texte principal, blanc chaud */
+--muted: #9b968b;     /* texte secondaire */
+--gold: #d4af37;  --gold-light: #f3dc85;  --gold-deep: #9c7a26;
+--gold-metal: linear-gradient(135deg,#f6e48a 0%,#d4af37 38%,#a8832a 62%,#f0d57a 100%);
+--on-gold: #15130e;   /* texte sur or */
+--ok: #4cb886;  --half: #e3a63b;  --ko: #e0646a;
+--radius: 10px;
+```
+
+### Fond, texture et reflets
+- Fond : --bg avec un léger dégradé radial plus clair en haut (#1a1a1f vers --bg), et un grain très fin par-dessus (SVG feTurbulence en data URI, opacité 3 à 4 %, fixe).
+- Cartes et panneaux : liseré intérieur clair en haut (inset 0 1px 0 rgba(255,255,255,.05)) et ombre portée douce, pour donner du relief.
+- Éléments en or (bouton principal, titre, code de room, liseré d'en-tête, podium) : dégradé --gold-metal. Au survol du bouton principal, un reflet clair traverse une seule fois (600 ms), désactivé si prefers-reduced-motion.
+
+### En-tête
+Retour de la bande du legacy, en sombre : fond --bg-2 et liseré bas de 2 px en --gold-metal. Titre « Quiz entre potes » en or métallique (background-clip: text). Code de room et pastilles des joueurs à droite, comme aujourd'hui.
+
+### Grille (tableau périodique)
+- Reprends la structure et les proportions des cartes du legacy (façon élément chimique : numéro en coin, contenu central, nom de catégorie). Elles sont plus grandes et plus franches que les cartes fines actuelles.
+- Carte face cachée : fond --surface, bord 1 px --line, bande de 4 px en haut dans la couleur de la catégorie, numéro en or. En mode couleurs cachées, pas de bande : tout est neutre.
+- Carte qu'on peut choisir : liseré or au survol et léger soulèvement.
+- Carte jouée : atténuée (opacité autour de 35 %).
+- Carte en cours : liseré or et halo or doux.
+
+### Couleurs des catégories, sur fond sombre
+Pierres précieuses lumineuses, bien distinctes de l'or : rubis #b33a4c, saphir #3a6fc0, émeraude #2f9268, améthyste #7d5cc4, pétrole #23909b, cuivre #c06a3a, ardoise #6b7586, prune #9c4485, olive #7f8f3a, corail #cf6a55, sarcelle #2e9e8e, indigo #4a58b8.
+Elles servent pour les bandes, les pastilles et la grande carte de la question, jamais pour du texte courant. Quand du texte blanc est posé dessus, vérifie le contraste AA et ajuste la luminosité si besoin. Les couleurs des joueurs forment une seconde palette accordée, un peu plus claire.
+
+### Typographie
+- Archivo partout, comme le legacy, via @fontsource-variable/archivo. Plus de serif : retire Fraunces.
+- Titres en 700-800, légèrement élargis (axe wdth autour de 112).
+- Petits libellés en capitales espacées, en or.
+- Texte courant en 400-500.
+- Chiffres tabulaires pour les scores, le minuteur et les numéros.
+
+### Composants
+- Bouton principal : fond --gold-metal, texte --on-gold, graisse 600.
+- Bouton secondaire : transparent, bord 1 px --line-gold, texte --gold ; au survol, fond rgba(212,175,55,.08).
+- Champs : fond --bg-2, bord --line ; au focus, bord --gold et halo or.
+- Options de QCM : fond --surface, bord --line ; option choisie : bord or et fond rgba(212,175,55,.10).
+- Minuteur : barre en --gold-metal, qui passe en --ko pendant les 5 dernières secondes.
+- Verdicts : pastilles sur fond teinté sombre (vert, ambre, rouge).
+- Classement : 1re place en or, 2e en argent (#c3c7cf), 3e en bronze (#b0794a), sur le rang et le liseré ; le reste en neutre.
+- Code de room : grandes lettres en or métallique.
+- Modales : fond --surface-2, fin liseré or, ombre profonde, fond derrière assombri.
+
+### Accessibilité
+- Contraste AA partout : texte --ink et --muted sur --bg et --surface.
+- Focus visible en or.
+- Cibles tactiles d'au moins 44 px.
+- Animations coupées si prefers-reduced-motion.
 
 ## Code attendu
 

@@ -8,7 +8,13 @@ export interface TableCard {
   done: boolean;
 }
 
-defineProps<{ cards: TableCard[]; kind: 'mini' | 'pick'; canPick?: boolean }>();
+defineProps<{
+  cards: TableCard[];
+  kind: 'mini' | 'pick';
+  canPick?: boolean;
+  /** Category names, written at the bottom of each card like an element's name. */
+  names?: string[];
+}>();
 const emit = defineEmits<{ pick: [position: number] }>();
 
 const color = (card: TableCard) =>
@@ -17,27 +23,21 @@ const color = (card: TableCard) =>
 
 <template>
   <div class="table" :class="kind" :aria-hidden="kind === 'mini' || undefined">
-    <template v-for="(card, position) in cards" :key="position">
-      <button
-        v-if="canPick && !card.done"
-        type="button"
-        class="el"
-        :class="{ hid: card.category === null }"
-        :style="{ '--c': color(card) }"
-        :aria-label="PICK.card(position + 1)"
-        @click="emit('pick', position)"
-      >
-        <span class="n">{{ position + 1 }}</span><span class="s">?</span>
-      </button>
-      <div
-        v-else
-        class="el"
-        :class="{ done: card.done, hid: card.category === null }"
-        :style="{ '--c': color(card) }"
-      >
-        <span class="n">{{ position + 1 }}</span><span class="s">{{ card.done ? '✓' : '?' }}</span>
-      </div>
-    </template>
+    <component
+      :is="canPick && !card.done ? 'button' : 'div'"
+      v-for="(card, position) in cards"
+      :key="position"
+      :type="canPick && !card.done ? 'button' : undefined"
+      class="el"
+      :class="{ done: card.done, hid: card.category === null }"
+      :style="{ '--c': color(card) }"
+      :aria-label="canPick && !card.done ? PICK.card(position + 1) : undefined"
+      @click="canPick && !card.done && emit('pick', position)"
+    >
+      <span class="n tnum">{{ position + 1 }}</span>
+      <span class="s">{{ card.done ? '✓' : '?' }}</span>
+      <span v-if="names && card.category !== null" class="nm">{{ names[card.category] }}</span>
+    </component>
   </div>
 </template>
 
@@ -45,55 +45,71 @@ const color = (card: TableCard) =>
 .table {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 6px;
+  gap: 7px;
 }
 
 .el {
-  --c: var(--muted);
+  --c: transparent;
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 6 / 5;
   padding: 0;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
-  border-left: 4px solid var(--c);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--c) 7%, var(--surface));
-  color: var(--c);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
-  font-family: var(--serif);
   line-height: 1;
+  box-shadow:
+    inset 0 4px 0 var(--c),
+    inset 0 5px 0 rgba(255, 255, 255, 0.05),
+    0 4px 12px rgba(0, 0, 0, 0.3);
   transition:
     transform var(--speed),
+    border-color var(--speed),
     box-shadow var(--speed);
 }
 
 .el .n {
   position: absolute;
-  top: 5px;
-  left: 7px;
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.75;
+  top: 9px;
+  left: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
 }
 
 .el .s {
-  font-size: clamp(16px, 2.2vw, 26px);
+  font-size: clamp(16px, 2.3vw, 27px);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.el .nm {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.el.done {
-  background: var(--c);
-  border-color: var(--c);
-  color: #fff;
+.el.hid {
+  --c: transparent;
 }
 
-.el.hid {
-  --c: var(--muted);
-  border: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent);
-  background: var(--surface);
+.el.done {
+  opacity: 0.35;
 }
 
 button.el {
@@ -101,8 +117,12 @@ button.el {
 }
 
 button.el:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(27 30 36 / 12%);
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow:
+    inset 0 4px 0 var(--c),
+    var(--halo),
+    0 10px 22px rgba(0, 0, 0, 0.45);
 }
 
 .mini {
@@ -111,12 +131,14 @@ button.el:hover {
 
 .mini .el {
   aspect-ratio: 3 / 1;
-  border-left-width: 3px;
   border-radius: 4px;
+  box-shadow:
+    inset 0 3px 0 var(--c),
+    0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .mini .el .n {
-  top: 2px;
+  top: 5px;
   left: 5px;
   font-size: 9px;
 }
@@ -149,6 +171,10 @@ button.el:hover {
 
   .pick .el .s {
     font-size: 20px;
+  }
+
+  .pick .el .nm {
+    display: none;
   }
 }
 </style>

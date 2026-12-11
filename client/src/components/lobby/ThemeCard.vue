@@ -66,6 +66,7 @@ const played = computed(() =>
 
 .tcard.waiting {
   background: transparent;
+  box-shadow: none;
 }
 
 b {
@@ -75,24 +76,24 @@ b {
 .own {
   margin-left: 8px;
   padding: 2px 6px;
-  border-radius: 5px;
-  background: var(--soft);
-  color: var(--gold-ink);
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  border: 1px solid var(--line-gold);
+  border-radius: 4px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  vertical-align: 2px;
+  vertical-align: 3px;
 }
 
 .status {
   font-size: 14px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .status.low {
-  color: var(--gold-ink);
+  color: var(--half);
 }
 
 .played {
@@ -109,12 +110,17 @@ b {
   border: 0;
   border-radius: var(--radius);
   background: transparent;
-  color: var(--accent);
+  color: var(--gold);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-color: var(--line-gold);
   text-underline-offset: 3px;
   cursor: pointer;
+}
+
+.manage:hover {
+  text-decoration-color: var(--gold);
 }
 </style>

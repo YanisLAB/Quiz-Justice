@@ -112,8 +112,8 @@ const tags = computed(() =>
   padding: 5px 11px;
   border: 1px solid color-mix(in srgb, var(--t) 40%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--t) 9%, var(--surface));
-  color: color-mix(in srgb, var(--t) 82%, black);
+  background: color-mix(in srgb, var(--t) 14%, var(--bg-2));
+  color: var(--t);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -143,11 +143,11 @@ button.pill:hover {
 }
 
 .tag {
-  padding: 3px 8px;
+  padding: 3px 9px;
+  border: 1px solid var(--line-gold);
   border-radius: 999px;
-  background: var(--soft);
-  color: var(--gold-ink);
-  font-size: 13px;
+  color: var(--gold);
+  font-size: 12.5px;
   font-weight: 600;
 }
 

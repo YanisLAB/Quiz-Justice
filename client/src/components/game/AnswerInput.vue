@@ -91,13 +91,14 @@ onMounted(() => {
   font-weight: 500;
   text-align: left;
   cursor: pointer;
+  box-shadow: var(--relief);
   transition:
     border-color var(--speed),
-    background var(--speed);
+    background-color var(--speed);
 }
 
 .opt:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  border-color: var(--line-gold);
 }
 
 .k {
@@ -106,23 +107,22 @@ onMounted(() => {
   place-items: center;
   width: 30px;
   height: 30px;
+  border: 1px solid var(--line-gold);
   border-radius: 50%;
-  border: 1px solid var(--line);
+  color: var(--gold);
   font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
+  font-weight: 700;
 }
 
 .opt[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
-  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--gold);
+  background: var(--gold-chosen);
 }
 
 .opt[aria-pressed='true'] .k {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  border-color: transparent;
+  background: var(--gold-metal);
+  color: var(--on-gold);
 }
 
 .row {
@@ -148,10 +148,10 @@ onMounted(() => {
 .sign {
   flex: none;
   width: 54px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-gold);
   border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--accent);
+  background: var(--bg-2);
+  color: var(--gold);
   font: inherit;
   font-size: 22px;
   font-weight: 600;
@@ -159,7 +159,7 @@ onMounted(() => {
 }
 
 .sign:hover {
-  border-color: var(--accent);
+  background: var(--gold-wash);
 }
 
 @media (max-width: 600px) {

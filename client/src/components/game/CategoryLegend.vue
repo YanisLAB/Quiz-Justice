@@ -17,7 +17,8 @@ defineProps<{ categories: string[] }>();
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-  margin-top: 12px;
+  margin-top: 14px;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 500;
 }
@@ -29,9 +30,9 @@ defineProps<{ categories: string[] }>();
 }
 
 .legend i {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
   flex: none;
 }
 </style>

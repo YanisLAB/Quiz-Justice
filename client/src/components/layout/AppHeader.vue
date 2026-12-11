@@ -90,29 +90,47 @@ function statusOf(id: string): string {
 
 <style scoped>
 .top {
-  border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(22px, 4vw, 40px);
+  position: relative;
+  margin-bottom: clamp(24px, 4vw, 42px);
+  background: var(--bg-2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* The legacy band, in the dark: its bottom edge in brushed gold. */
+.top::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold-metal);
 }
 
 .bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
+  gap: 12px 24px;
   align-items: center;
   justify-content: space-between;
-  padding-block: 14px;
+  padding-block: clamp(16px, 2.4vw, 24px);
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(22px, 2.6vw, 27px);
-  line-height: 1.1;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.05;
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .sub {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: 14px;
+  font-weight: 500;
 }
 
 .board {
@@ -126,7 +144,7 @@ h1 {
   align-items: center;
   gap: 7px;
   min-height: 32px;
-  padding: 4px 11px;
+  padding: 4px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
@@ -135,30 +153,37 @@ h1 {
 }
 
 .chip.code {
-  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-  color: var(--muted);
+  border-color: var(--line-gold);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .chip.code b {
-  color: var(--gold-ink);
-  font-family: var(--serif);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 800;
+  font-stretch: 125%;
   letter-spacing: 0.08em;
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .chip.me {
-  border-color: var(--accent);
+  border-color: var(--gold);
 }
 
 .chip.off {
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .status {
   font-size: 12px;
-  font-weight: 600;
-  color: var(--gold-ink);
+  font-weight: 700;
+  color: var(--gold);
 }
 
 .status.ok {
@@ -166,15 +191,16 @@ h1 {
 }
 
 .net {
-  margin-block: 0 12px;
+  margin-block: 0 14px;
   padding-block: 10px;
+  border: 1px solid color-mix(in srgb, var(--ko) 45%, transparent);
   border-radius: var(--radius);
-  background: var(--accent);
-  color: #fff;
+  background: color-mix(in srgb, var(--ko) 14%, var(--bg-2));
+  color: var(--ink);
   font-weight: 600;
 }
 
 .strip {
-  padding-bottom: 14px;
+  padding-bottom: 18px;
 }
 </style>

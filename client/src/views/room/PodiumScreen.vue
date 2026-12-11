@@ -41,7 +41,10 @@ watch(shown, (now, before) => {
         v-for="(row, index) in ranking"
         :key="index"
         class="rk"
-        :class="{ shut: !row.player, win: index === 0 && row.player, pop: index === popped }"
+        :class="[
+          { shut: !row.player, win: index === 0 && row.player, pop: index === popped },
+          row.player && row.position <= 3 ? `place${row.position}` : '',
+        ]"
       >
         <span class="pos">{{ ordinal(row.position) }}</span>
         <span class="who">
@@ -90,23 +93,52 @@ watch(shown, (now, before) => {
 
 <style scoped>
 .pod {
-  margin: 12px 0 8px;
+  margin: 14px 0 8px;
 }
 
 .rk {
+  --place: transparent;
   display: grid;
   grid-template-columns: 3.2em minmax(0, 11em) minmax(0, 1fr) auto;
   grid-template-areas: 'pos who badges sc';
   gap: 6px 14px;
   align-items: center;
-  padding: 12px;
+  padding: 12px 14px;
   border-top: 1px solid var(--line);
+  box-shadow: inset 3px 0 0 var(--place);
+}
+
+/* Gold, silver and bronze, on the rank and the edge. */
+.place1 {
+  --place: var(--gold);
+}
+
+.place2 {
+  --place: var(--silver);
+}
+
+.place3 {
+  --place: var(--bronze);
 }
 
 .pos {
   grid-area: pos;
-  font-family: var(--serif);
   font-size: 24px;
+  font-weight: 800;
+  font-stretch: var(--wide);
+  font-variant-numeric: tabular-nums;
+}
+
+.place2 .pos,
+.place3 .pos {
+  color: var(--place);
+}
+
+.place1 .pos {
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .who {
@@ -124,7 +156,7 @@ watch(shown, (now, before) => {
 .sc {
   grid-area: sc;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -133,14 +165,20 @@ watch(shown, (now, before) => {
 }
 
 .shut .pos {
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
 .win {
+  border: 1px solid var(--line-gold);
   border-radius: var(--radius);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.03));
+  box-shadow:
+    inset 3px 0 0 var(--place),
+    var(--relief);
+}
+
+.win + .rk {
   border-top-color: transparent;
-  background: color-mix(in srgb, var(--gold) 14%, var(--surface));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
 .qm {
@@ -162,7 +200,7 @@ watch(shown, (now, before) => {
   background: var(--c);
   color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .pop {

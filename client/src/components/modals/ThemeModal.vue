@@ -126,7 +126,7 @@ async function remove() {
 }
 
 .low {
-  color: var(--gold-ink);
+  color: var(--half);
   font-weight: 600;
 }
 </style>

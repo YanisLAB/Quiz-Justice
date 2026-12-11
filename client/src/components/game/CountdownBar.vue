@@ -5,7 +5,7 @@ import { QUESTION } from '../../labels';
 const props = defineProps<{ endsAt: number; limit: number; now: () => number }>();
 const emit = defineEmits<{ expire: [] }>();
 
-const LOW_MS = 8000;
+const LOW_MS = 5000;
 const left = ref(Math.max(0, props.endsAt - props.now()));
 let expired = false;
 
@@ -48,7 +48,7 @@ const width = computed(() => `${Math.min(100, left.value / (props.limit * 10))}%
 i {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--gold-metal);
   border-radius: 3px;
   transition: width 250ms linear;
 }
@@ -57,7 +57,8 @@ span {
   min-width: 3.2ch;
   text-align: right;
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--gold);
 }
 
 .low i {

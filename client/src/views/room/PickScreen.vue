@@ -56,6 +56,7 @@ async function pick(position?: number) {
       class="grid"
       :cards="game.cards"
       kind="pick"
+      :names="room.view.theme?.categories"
       :can-pick="mine || room.isHost"
       @pick="pick"
     />
@@ -65,16 +66,19 @@ async function pick(position?: number) {
 
 <style scoped>
 .reveal {
-  margin: 0 0 18px;
-  font-family: var(--serif);
+  margin: 0 0 20px;
   font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  font-stretch: var(--wide);
   line-height: 1.2;
 }
 
 .reveal b {
-  font-weight: 600;
-  color: var(--accent);
-  border-bottom: 2px solid var(--gold);
+  font-weight: 800;
+  background: var(--gold-metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .pickbar {
@@ -94,8 +98,9 @@ async function pick(position?: number) {
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-family: var(--serif);
   font-size: clamp(21px, 2.6vw, 27px);
+  font-weight: 800;
+  font-stretch: var(--wide);
   line-height: 1.2;
 }
 
@@ -105,6 +110,6 @@ async function pick(position?: number) {
 }
 
 .grid {
-  margin-top: 20px;
+  margin-top: 22px;
 }
 </style>

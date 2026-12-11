@@ -85,11 +85,11 @@ const next = computed(() => {
 <style scoped>
 .answer {
   margin: 0 0 10px;
-  font-family: var(--serif);
-  font-size: clamp(28px, 4vw, 40px);
-  font-weight: 560;
-  line-height: 1.1;
-  color: var(--accent);
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  line-height: 1.08;
+  color: var(--gold-light);
 }
 
 .ex {
@@ -111,7 +111,7 @@ const next = computed(() => {
 
 .qsum {
   margin: 0 0 4px;
-  font-weight: 600;
   font-size: 17px;
+  font-weight: 700;
 }
 </style>

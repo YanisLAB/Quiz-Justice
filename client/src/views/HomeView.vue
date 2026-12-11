@@ -172,9 +172,10 @@ function enterFromName() {
 }
 
 .code input {
-  font-family: var(--serif);
+  color: var(--gold-light);
   font-size: 28px;
-  font-weight: 560;
+  font-weight: 800;
+  font-stretch: 125%;
   letter-spacing: 0.3em;
   text-transform: uppercase;
 }
