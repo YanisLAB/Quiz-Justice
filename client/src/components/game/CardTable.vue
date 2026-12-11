@@ -130,21 +130,21 @@ button.el:hover {
 }
 
 .mini .el {
-  aspect-ratio: 3 / 1;
-  border-radius: 4px;
+  aspect-ratio: 2 / 1;
+  border-radius: 5px;
   box-shadow:
     inset 0 3px 0 var(--c),
     0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .mini .el .n {
-  top: 5px;
-  left: 5px;
-  font-size: 9px;
+  top: 7px;
+  left: 6px;
+  font-size: 10px;
 }
 
 .mini .el .s {
-  font-size: clamp(11px, 1.3vw, 15px);
+  font-size: clamp(12px, 1.6vw, 19px);
 }
 
 @media (max-width: 600px) {
