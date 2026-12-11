@@ -93,6 +93,8 @@ export interface ThemeSummary {
   fresh: number;
   /** Never-played questions still missing to reach 10 per category. */
   missing: number;
+  /** Questions a generation task is writing or will write. */
+  generating: number;
   lastPlayedAt: number | null;
 }
 

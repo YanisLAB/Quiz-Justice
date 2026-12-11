@@ -36,6 +36,26 @@ describe('loadConfig', () => {
   it('trims the host code and the Gemini key', () => {
     const config = loadConfig({ HOST_CODE: ' secret ', GEMINI_API_KEY: '  ' }, '/srv/quiz');
     expect(config.hostCode).toBe('secret');
-    expect(config.geminiApiKey).toBe('');
+    expect(config.gemini.apiKey).toBe('');
+  });
+
+  it('reads the Gemini models, rate and address, with their defaults', () => {
+    expect(loadConfig({}, '/srv/quiz').gemini).toEqual({
+      apiKey: '',
+      baseUrl: 'https://generativelanguage.googleapis.com',
+      models: ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash'],
+      requestsPerMinute: 5,
+    });
+    const env = {
+      GEMINI_MODELS: ' gemini-a , , gemini-b/x ,gemini-c ',
+      GEMINI_RPM: '2',
+      GEMINI_BASE_URL: 'http://127.0.0.1:9999/',
+    };
+    expect(loadConfig(env, '/srv/quiz').gemini).toMatchObject({
+      baseUrl: 'http://127.0.0.1:9999',
+      models: ['gemini-a', 'gemini-c'],
+      requestsPerMinute: 2,
+    });
+    expect(loadConfig({ GEMINI_RPM: '0' }, '/srv/quiz').gemini.requestsPerMinute).toBe(5);
   });
 });

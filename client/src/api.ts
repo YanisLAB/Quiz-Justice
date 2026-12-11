@@ -1,3 +1,4 @@
+import type { GenerationTask } from '../../shared/generation';
 import type { ImportReport, PublicConfig, ThemeReserve, ThemeSummary } from '../../shared/types';
 
 /** What an organizer-only route checks: the room, its host token, and `HOST_CODE` if needed. */
@@ -11,6 +12,8 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
+    /** The rest of the error body, such as how many questions were valid. */
+    readonly details: Record<string, unknown> = {},
   ) {
     super(code);
   }
@@ -25,8 +28,9 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   const body: unknown = await response.json().catch(() => null);
   if (!response.ok) {
-    const code = (body as { error?: unknown } | null)?.error;
-    throw new ApiError(response.status, typeof code === 'string' ? code : 'error');
+    const details = (typeof body === 'object' && body ? body : {}) as Record<string, unknown>;
+    const code = typeof details.error === 'string' ? details.error : 'error';
+    throw new ApiError(response.status, code, details);
   }
   return body as T;
 }
@@ -76,8 +80,8 @@ export const api = {
       body: text,
     }),
 
-  // The routes below arrive with the question generation.
-  completionPrompt: (id: string) => call<{ prompt: string }>(`${themePath(id)}/prompt`),
+  completionPrompt: (host: HostCredentials, id: string) =>
+    call<{ prompt: string }>(`${themePath(id)}/prompt`, { headers: hostHeaders(host) }),
   addQuestions: (host: HostCredentials, id: string, text: string) =>
     call<{ added: number }>(`${themePath(id)}/questions`, json(host, 'POST', { text })),
   createTheme: (
@@ -86,8 +90,26 @@ export const api = {
   ) => call<{ theme: ThemeSummary }>('/api/themes', json(host, 'POST', theme)),
   deleteTheme: (host: HostCredentials, id: string) =>
     call<object>(themePath(id), { method: 'DELETE', headers: hostHeaders(host) }),
+
+  tasks: (host: HostCredentials) =>
+    call<{ tasks: GenerationTask[] }>('/api/generation', { headers: hostHeaders(host) }).then(
+      (body) => body.tasks,
+    ),
   generate: (
     host: HostCredentials,
     request: { themeId: string } | { name: string; description: string },
-  ) => call<object>('/api/generation', json(host, 'POST', request)),
+  ) =>
+    call<{ task: GenerationTask }>('/api/generation', json(host, 'POST', request)).then(
+      (body) => body.task,
+    ),
+  cancelTask: (host: HostCredentials, id: string) =>
+    call<{ task: GenerationTask }>(`/api/generation/${encodeURIComponent(id)}/cancel`, {
+      method: 'POST',
+      headers: hostHeaders(host),
+    }),
+  retryTask: (host: HostCredentials, id: string) =>
+    call<{ task: GenerationTask }>(`/api/generation/${encodeURIComponent(id)}/retry`, {
+      method: 'POST',
+      headers: hostHeaders(host),
+    }),
 };

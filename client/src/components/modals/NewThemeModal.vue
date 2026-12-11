@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { isActive } from '../../../../shared/generation';
 import { normalize } from '../../../../shared/grading/normalize';
 import { newThemePrompt } from '../../../../shared/prompts';
-import { cleanCategories, parseJsonObject } from '../../../../shared/validate';
-import { CATEGORY_COUNT } from '../../../../shared/constants';
 import { api } from '../../api';
-import { NEW_THEME, PROMPT_STEPS } from '../../labels';
+import { NEW_THEME } from '../../labels';
+import { useGeneration } from '../../stores/generation';
 import { useRoom } from '../../stores/room';
 import { useThemes } from '../../stores/themes';
 import { apiErrorText } from '../../utils/api-errors';
@@ -21,15 +21,28 @@ const PLACEHOLDER_NAME = '(à remplir)';
 
 const room = useRoom();
 const themes = useThemes();
+const generation = useGeneration();
 const name = ref('');
 const description = ref('');
 const paste = ref('');
 const message = ref('');
 const busy = ref(false);
+const taskId = ref<string | null>(null);
 const nameInput = ref<HTMLInputElement | null>(null);
 
+const task = computed(() => generation.byId(taskId.value));
+const generating = computed(() => task.value !== null && isActive(task.value));
 const prompt = computed(() =>
   newThemePrompt(name.value.trim() || PLACEHOLDER_NAME, description.value.trim()),
+);
+
+// The theme is chosen once Gemini has written all its questions.
+watch(
+  () => task.value?.status,
+  (status) => {
+    const id = task.value?.themes[0]?.themeId;
+    if (status === 'done' && id) emit('created', id);
+  },
 );
 
 function checkName(): boolean {
@@ -51,21 +64,13 @@ async function send(action: () => Promise<void>) {
   }
 }
 
+const theme = () => ({ name: name.value.trim(), description: description.value.trim() });
+
 function create() {
   const host = room.host;
   if (!host || busy.value || !checkName()) return;
-  const answer = parseJsonObject(paste.value);
-  if (!answer) {
-    message.value = PROMPT_STEPS.noJson;
-    return;
-  }
-  if (cleanCategories(answer.cats).length < CATEGORY_COUNT) {
-    message.value = NEW_THEME.noCategories;
-    return;
-  }
   void send(async () => {
-    const theme = { name: name.value.trim(), description: description.value.trim() };
-    const created = await api.createTheme(host, { ...theme, text: paste.value });
+    const created = await api.createTheme(host, { ...theme(), text: paste.value });
     await themes.load();
     emit('created', created.theme.id);
   });
@@ -75,8 +80,14 @@ function generate() {
   const host = room.host;
   if (!host || busy.value || !checkName()) return;
   void send(async () => {
-    await api.generate(host, { name: name.value.trim(), description: description.value.trim() });
+    taskId.value = (await generation.start(host, theme())).id;
   });
+}
+
+function follow(action: 'cancel' | 'retry') {
+  const host = room.host;
+  const current = taskId.value;
+  if (host && current) void send(async () => void (await generation[action](host, current)));
 }
 </script>
 
@@ -91,7 +102,7 @@ function generate() {
         :maxlength="NAME_MAX"
         autocomplete="off"
         :placeholder="NEW_THEME.namePlaceholder"
-        :disabled="busy"
+        :disabled="busy || generating"
         @input="message = ''"
       />
     </div>
@@ -102,17 +113,24 @@ function generate() {
       rows="3"
       :maxlength="DESCRIPTION_MAX"
       :placeholder="NEW_THEME.descriptionPlaceholder"
-      :disabled="busy"
+      :disabled="busy || generating"
     />
     <p class="hint">{{ NEW_THEME.hint }}</p>
     <PromptSteps v-model="paste" :prompt="prompt" :can-copy="checkName" />
     <div class="acts tight">
-      <button type="button" class="btn" :disabled="busy" @click="create">
+      <button type="button" class="btn" :disabled="busy || generating" @click="create">
         {{ NEW_THEME.create }}
       </button>
     </div>
-    <GeminiBlock :busy="busy" @generate="generate" />
-    <p class="msg" role="status">{{ message }}</p>
+    <p v-if="message" class="msg" role="status">{{ message }}</p>
+    <GeminiBlock
+      :task="task"
+      :busy="busy"
+      :can-start="true"
+      @generate="generate"
+      @cancel="follow('cancel')"
+      @retry="follow('retry')"
+    />
   </ModalDialog>
 </template>
 

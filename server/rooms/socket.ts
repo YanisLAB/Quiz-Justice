@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { Server } from 'socket.io';
+import type { GenerationTask } from '../../shared/generation';
 import type { ClientToServerEvents, ServerToClientEvents } from '../../shared/protocol';
 import type { Repositories } from '../db/repositories';
 import type { Reserve } from '../reserve/service';
@@ -130,16 +131,32 @@ export interface RoomServerOptions {
   repos: Repositories;
   reserve: Reserve;
   hostCode: string;
+  onGameEnd?: (themeIds: string[]) => void;
   now?: () => number;
 }
 
-/** Socket.IO on the same server and port, at its default path. Returns the rooms. */
-export function attachRooms(app: FastifyInstance, options: RoomServerOptions): RoomRegistry {
+/** What only organizers hear about: changes of the themes and the generation in progress. */
+export interface HostChannel {
+  themes(): void;
+  tasks(tasks: GenerationTask[]): void;
+}
+
+const HOSTS = 'hosts';
+
+/** Socket.IO on the same server and port, at its default path. */
+export function attachRooms(
+  app: FastifyInstance,
+  options: RoomServerOptions,
+): { rooms: RoomRegistry; hosts: HostChannel } {
   const io = new Server<Incoming, ServerToClientEvents>(app.server, { serveClient: false });
   const rooms = createRoomRegistry({
     ...options,
     emit: (socketId, view) => io.to(socketId).emit('room:state', view),
   });
+  const hosts: HostChannel = {
+    themes: () => io.to(HOSTS).emit('themes:changed'),
+    tasks: (tasks) => io.to(HOSTS).emit('generation:progress', tasks),
+  };
   rooms.load();
   const canCreate = createWindowCounter({
     limit: CREATIONS_PER_MINUTE,
@@ -153,6 +170,8 @@ export function attachRooms(app: FastifyInstance, options: RoomServerOptions): R
       socket.on(event as keyof Incoming, (payload: unknown, ack: unknown) => {
         if (typeof ack !== 'function') return;
         ack(respond(() => handle(asFields(payload), socket.id, socket.handshake.address)));
+        if (rooms.roleOf(socket.id) === 'host') void socket.join(HOSTS);
+        else void socket.leave(HOSTS);
       });
     }
     socket.on('disconnect', () => rooms.disconnect(socket.id));
@@ -166,5 +185,5 @@ export function attachRooms(app: FastifyInstance, options: RoomServerOptions): R
     io.disconnectSockets(true);
     io.engine.close();
   });
-  return rooms;
+  return { rooms, hosts };
 }

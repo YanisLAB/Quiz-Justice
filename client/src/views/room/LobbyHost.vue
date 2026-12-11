@@ -10,6 +10,7 @@ import SettingsForm from '../../components/lobby/SettingsForm.vue';
 import ThemeGrid from '../../components/lobby/ThemeGrid.vue';
 import { LOBBY } from '../../labels';
 import { errorText, useRoom } from '../../stores/room';
+import { useGeneration } from '../../stores/generation';
 import { useSession } from '../../stores/session';
 import { useThemes } from '../../stores/themes';
 
@@ -17,12 +18,16 @@ const NAME_DELAY_MS = 500;
 const room = useRoom();
 const session = useSession();
 const themes = useThemes();
+const generation = useGeneration();
 const message = ref('');
 // Kept here while typing: a state from the server would otherwise reset the field.
 const hostName = ref(room.view?.hostName ?? session.name);
 let nameTimer: ReturnType<typeof setTimeout> | undefined;
 
-onMounted(() => themes.load());
+onMounted(() => {
+  void themes.load();
+  if (room.host) void generation.load(room.host);
+});
 onBeforeUnmount(() => clearTimeout(nameTimer));
 
 function setHostPlays(event: Event) {

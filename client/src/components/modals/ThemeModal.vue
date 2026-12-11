@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { categoryColor } from '../../../../shared/palette';
 import type { ThemeReserve, ThemeSummary } from '../../../../shared/types';
 import { api } from '../../api';
@@ -32,9 +32,13 @@ const played = computed(() =>
     : THEMES.neverPlayed,
 );
 
-onMounted(async () => {
+async function loadReserve() {
   if (props.mode !== 'missing') reserve.value = await api.reserve(props.theme.id).catch(() => null);
-});
+}
+
+onMounted(loadReserve);
+// Questions arrive while Gemini writes them.
+watch(() => props.theme.missing, loadReserve);
 
 async function remove() {
   if (!room.host) return;

@@ -45,6 +45,13 @@ function pick(theme: ThemeSummary) {
   else void choose(theme.id);
 }
 
+/** A new theme is chosen if it can be played; otherwise it shows what it still misses. */
+async function created(id: string) {
+  await themes.load();
+  const theme = themes.list.find((candidate) => candidate.id === id);
+  if (theme) pick(theme);
+}
+
 const manage = (theme: ThemeSummary) =>
   (modal.value = { kind: 'theme', id: theme.id, mode: 'manage' });
 const complete = (id: string) => (modal.value = { kind: 'complete', id });
@@ -109,7 +116,7 @@ const complete = (id: string) => (modal.value = { kind: 'complete', id });
     @close="modal = null"
     @play="choose(modalTheme.id)"
   />
-  <NewThemeModal v-else-if="modal?.kind === 'new'" @close="modal = null" @created="choose" />
+  <NewThemeModal v-else-if="modal?.kind === 'new'" @close="modal = null" @created="created" />
 </template>
 
 <style scoped>

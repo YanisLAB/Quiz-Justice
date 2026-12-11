@@ -1,5 +1,5 @@
-import { createHash, randomBytes, randomInt } from 'node:crypto';
-import { CODE_ALPHABET, type Phase, type Role, type RoomView } from '../../shared/protocol';
+import { randomBytes } from 'node:crypto';
+import type { Phase, Role, RoomView } from '../../shared/protocol';
 import type { Repositories } from '../db/repositories';
 import { sameSecret } from '../http/auth';
 import type { Random } from '../random';
@@ -7,9 +7,10 @@ import type { Reserve } from '../reserve/service';
 import { ensure } from './errors';
 import { allAnswered, revealAnswers } from './game';
 import { gameRecord } from './history';
-import { closeRoom, createRoomState, joinLobby, leaveLobby } from './lobby';
+import { clearTheme, closeRoom, createRoomState, joinLobby, leaveLobby } from './lobby';
+import { randomCode, readState, tokenHash } from './stored';
 import { beginGame, chooseTheme } from './theme-choice';
-import { ROOM_STATE_VERSION, type Actor, type RoomAction, type RoomState } from './types';
+import type { Actor, RoomAction, RoomState } from './types';
 import { roomView } from './views';
 
 /** Changes are sent together, and written to the database a little later. */
@@ -26,6 +27,8 @@ export interface RoomRegistryOptions {
   reserve: Reserve;
   hostCode: string;
   emit: (socketId: string, view: RoomView) => void;
+  /** A game is over: the themes it played from. */
+  onGameEnd?: (themeIds: string[]) => void;
   now?: () => number;
   random?: Random;
 }
@@ -46,23 +49,17 @@ interface Connection {
   role: Role;
 }
 
-const tokenHash = (token: string) => createHash('sha256').update(token).digest('hex');
-
-const randomCode = (): string =>
-  Array.from({ length: 4 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
-
-function readState(json: string, code: string): RoomState | null {
-  try {
-    const state = JSON.parse(json) as RoomState;
-    return state.version === ROOM_STATE_VERSION && state.code === code ? state : null;
-  } catch {
-    return null;
-  }
-}
-
 /** Every room of the server: who is connected where, timers, saving and sending the views. */
 export function createRoomRegistry(options: RoomRegistryOptions) {
-  const { repos, reserve, hostCode, emit, now = Date.now, random = Math.random } = options;
+  const {
+    repos,
+    reserve,
+    hostCode,
+    emit,
+    onGameEnd,
+    now = Date.now,
+    random = Math.random,
+  } = options;
   const rooms = new Map<string, LiveRoom>();
   const connections = new Map<string, Connection>();
 
@@ -159,6 +156,7 @@ export function createRoomRegistry(options: RoomRegistryOptions) {
     ) {
       const record = gameRecord(room.state, now());
       if (record) repos.games.save(record);
+      if (record && phase === 'adjust') onGameEnd?.(repos.questions.themeIdsOf(record.questionIds));
     }
     if (phase === 'closed') remove(room);
     else touch(room);
@@ -282,6 +280,18 @@ export function createRoomRegistry(options: RoomRegistryOptions) {
 
     start(socketId: string): void {
       run(socketId, true, (state, context) => beginGame(state, context, { reserve, repos }));
+    },
+
+    roleOf: (socketId: string): Role | null => connections.get(socketId)?.role ?? null,
+
+    /** A deleted theme is no longer chosen in the lobbies that had it. */
+    forgetTheme(themeId: string): void {
+      for (const room of rooms.values()) {
+        const { phase, selection } = room.state;
+        if (phase === 'lobby' && selection?.kind === 'theme' && selection.themeId === themeId) {
+          apply(room, clearTheme);
+        }
+      }
     },
 
     isHost(code: string, token: string): boolean {

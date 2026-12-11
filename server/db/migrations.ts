@@ -48,6 +48,16 @@ export const MIGRATIONS: readonly string[] = [
      state TEXT NOT NULL,
      updated_at INTEGER NOT NULL
    );`,
+  `CREATE TABLE generation_tasks (
+     id TEXT PRIMARY KEY,
+     status TEXT NOT NULL,
+     task TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   );
+   CREATE TABLE app_state (
+     key TEXT PRIMARY KEY,
+     value TEXT NOT NULL
+   );`,
 ];
 
 export function schemaVersion(db: DatabaseSync): number {

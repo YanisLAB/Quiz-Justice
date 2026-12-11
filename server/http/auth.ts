@@ -37,3 +37,12 @@ export function requireHostCode(hostCode: string) {
     }
   };
 }
+
+/** Creating or deleting a theme asks for `HOST_CODE` when it is set, like creating a room. */
+export function requireHostCodeIfSet(hostCode: string) {
+  return async (request: FastifyRequest, reply: FastifyReply) => {
+    if (hostCode && !sameSecret(header(request, 'x-host-code'), hostCode)) {
+      return reply.code(403).send({ error: 'host_code' });
+    }
+  };
+}

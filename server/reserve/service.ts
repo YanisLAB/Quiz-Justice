@@ -45,7 +45,8 @@ export function createReserve(repos: Repositories) {
   return {
     playableThemes,
 
-    summaries(): ThemeSummary[] {
+    /** The theme cards; `generating` gives the questions being written for each theme. */
+    summaries(generating: ReadonlyMap<string, number> = new Map()): ThemeSummary[] {
       const counts = categoryCounts();
       const lastPlayed = repos.games.lastPlayedByTheme();
       return repos.themes.list().map(({ id, name, description, categories, base }) => {
@@ -59,6 +60,7 @@ export function createReserve(repos: Repositories) {
           ready: isReady(counts(id, 'total')),
           fresh: fresh.reduce((sum, n) => sum + Math.min(n, RESERVE_PER_CATEGORY), 0),
           missing: fresh.reduce((sum, n) => sum + Math.max(0, RESERVE_PER_CATEGORY - n), 0),
+          generating: generating.get(id) ?? 0,
           lastPlayedAt: lastPlayed.get(id) ?? null,
         };
       });

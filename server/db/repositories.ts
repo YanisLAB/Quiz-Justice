@@ -1,7 +1,9 @@
 import type { DatabaseSync } from 'node:sqlite';
+import { createAppStateRepository } from './app-state';
 import { createGameRepository } from './games';
 import { createQuestionRepository } from './questions';
 import { createRoomRepository } from './rooms';
+import { createTaskRepository } from './tasks';
 import { createThemeRepository } from './themes';
 
 export function createRepositories(db: DatabaseSync) {
@@ -11,6 +13,8 @@ export function createRepositories(db: DatabaseSync) {
     questions: createQuestionRepository(db),
     games: createGameRepository(db),
     rooms: createRoomRepository(db),
+    tasks: createTaskRepository(db),
+    appState: createAppStateRepository(db),
   };
 }
 

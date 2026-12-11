@@ -12,6 +12,17 @@ Ce guide sera complété à l'étape 8 : Pterodactyl, `.env`, sauvegardes, impor
 
 Pour refaire les captures de tous les écrans (dossier `screenshots/`, hors Git) : `npm run screenshots`. Le script lance son propre serveur sur une base temporaire et simule un organisateur et trois joueurs.
 
+## Génération automatique avec Gemini, en local
+
+Le serveur lit le fichier `.env` à la racine (hors Git). Pour activer Gemini, il faut les deux lignes :
+
+```
+GEMINI_API_KEY=ta-clé
+HOST_CODE=un-code-à-toi
+```
+
+Sans `HOST_CODE`, les boutons Gemini restent désactivés et le remplissage automatique de fin de partie ne se lance pas. Réglages facultatifs : `GEMINI_MODELS` (modèles essayés dans l'ordre, par défaut `gemini-flash-latest,gemini-3.6-flash,gemini-3.5-flash`) et `GEMINI_RPM` (requêtes par minute pour tout le serveur, 5 par défaut). La clé reste sur le serveur : elle n'est jamais envoyée au navigateur ni écrite dans les logs.
+
 ## Pour plus tard : derrière un reverse proxy HTTPS
 
-Le serveur limite certaines actions par adresse IP : la création de rooms (10 par minute) et l'import (5 par minute). Derrière un reverse proxy, toutes les requêtes semblent venir de l'adresse du proxy, et la limite s'appliquerait à tout le monde à la fois. Il faudra alors activer `trustProxy` dans Fastify, et lire l'en-tête `X-Forwarded-For` pour Socket.IO, afin que la limite utilise la vraie adresse de chaque client.
+Le serveur limite certaines actions par adresse IP : la création de rooms (10 par minute), l'import (5 par minute), l'ajout de thèmes ou de questions et le lancement d'une génération (10 par minute). Derrière un reverse proxy, toutes les requêtes semblent venir de l'adresse du proxy, et la limite s'appliquerait à tout le monde à la fois. Il faudra alors activer `trustProxy` dans Fastify, et lire l'en-tête `X-Forwarded-For` pour Socket.IO, afin que la limite utilise la vraie adresse de chaque client.

@@ -14,6 +14,9 @@ const status = computed(() => {
   if (!theme.ready) return THEMES.preparing(theme.missing);
   return THEMES.fresh(theme.fresh, theme.categories.length * RESERVE_PER_CATEGORY);
 });
+const generating = computed(() =>
+  props.theme.generating > 0 ? THEMES.generating(props.theme.generating) : '',
+);
 const played = computed(() =>
   props.theme.lastPlayedAt
     ? THEMES.lastPlayed(dateFr(props.theme.lastPlayedAt))
@@ -42,6 +45,7 @@ const played = computed(() =>
         />
       </span>
       <span class="status" :class="{ low: theme.missing > 0 }">{{ status }}</span>
+      <span v-if="generating" class="generating">{{ generating }}</span>
       <span v-if="theme.ready" class="played">{{ played }}</span>
     </button>
     <button
@@ -99,6 +103,12 @@ b {
 .played {
   color: var(--muted);
   font-size: 13px;
+}
+
+.generating {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .manage {

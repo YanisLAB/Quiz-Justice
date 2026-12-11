@@ -16,7 +16,14 @@ describe('migrations', () => {
       .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
       .all()
       .map((row) => row.name);
-    expect(tables).toEqual(['games', 'questions', 'rooms', 'themes']);
+    expect(tables).toEqual([
+      'app_state',
+      'games',
+      'generation_tasks',
+      'questions',
+      'rooms',
+      'themes',
+    ]);
   });
 
   it('refuse a database written by a newer server', () => {

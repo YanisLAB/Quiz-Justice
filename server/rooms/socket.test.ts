@@ -4,6 +4,7 @@ import { io, type Socket } from 'socket.io-client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { ClientToServerEvents, RoomView, ServerToClientEvents } from '../../shared/protocol';
 import { buildApp } from '../app';
+import { until } from '../generation/test-support';
 import { loadConfig } from '../config';
 import { testRepos } from '../test-support';
 import { ALICE, BOB, HOST } from './test-support';
@@ -151,5 +152,46 @@ describe('rooms over Socket.IO', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(alice.socket.connected).toBe(false);
     app = await buildApp(loadConfig({}, '/nonexistent'), { repos: testRepos() });
+  });
+});
+
+describe('what only organizers hear', () => {
+  const newTheme = JSON.stringify({
+    cats: ['Un', 'Deux', 'Trois', 'Quatre', 'Cinq'],
+    questions: Array.from({ length: 50 }, (_, i) => ({
+      t: 'q',
+      c: i % 5,
+      q: `Question ${i} ?`,
+      o: ['A', 'B'],
+      a: 0,
+    })),
+  });
+
+  it('tells the organizer that the themes changed, even after a reload, and never the players', async () => {
+    const { host, alice, code, hostToken } = await openRoom();
+    host.socket.disconnect();
+    const reloaded = connect();
+    const joined = await reloaded.socket.emitWithAck('room:join', {
+      code,
+      pid: HOST,
+      name: 'Hôte',
+      hostToken,
+    });
+    expect(joined).toEqual({ ok: true, role: 'host' });
+    const heard = { host: 0, alice: 0 };
+    reloaded.socket.on('themes:changed', () => heard.host++);
+    alice.socket.on('themes:changed', () => heard.alice++);
+
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/themes',
+      headers: { 'x-room-code': code, 'x-host-token': hostToken, 'x-host-code': 'secret' },
+      payload: { name: 'Nouveau', description: '', text: newTheme },
+    });
+    expect(res.statusCode).toBe(200);
+    await until(() => heard.host === 1);
+    // An organizer's ping round trip: anything sent to Alice would have arrived by now.
+    await alice.socket.emitWithAck('room:join', { code, pid: ALICE, name: 'Alice' });
+    expect(heard).toEqual({ host: 1, alice: 0 });
   });
 });

@@ -1,3 +1,4 @@
+import type { GenerationTask } from './generation';
 import type { Level, Points, QuestionType } from './types';
 
 export const MAX_PLAYERS = 12;
@@ -220,4 +221,8 @@ export interface ClientToServerEvents {
 
 export interface ServerToClientEvents {
   'room:state': (view: RoomView) => void;
+  /** To organizers: a theme or a reserve changed, the list must be read again. */
+  'themes:changed': () => void;
+  /** To organizers: the generation tasks, newest first. */
+  'generation:progress': (tasks: GenerationTask[]) => void;
 }

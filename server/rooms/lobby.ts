@@ -81,6 +81,11 @@ export function selectTheme(state: RoomState, selection: Selection, theme: Theme
   state.selectedTheme = theme;
 }
 
+export function clearTheme(state: RoomState): void {
+  state.selection = null;
+  state.selectedTheme = null;
+}
+
 /** Choice options are shuffled once per game, except true or false, always in that order. */
 function optionOrder(question: Question, random: Random): number[] {
   if (question.type !== 'qcm') return [];

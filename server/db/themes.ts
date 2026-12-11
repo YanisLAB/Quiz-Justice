@@ -19,6 +19,7 @@ export function createThemeRepository(db: DatabaseSync) {
   const byId = db.prepare('SELECT * FROM themes WHERE id = ?');
   const byNameKey = db.prepare('SELECT * FROM themes WHERE name_key = ?');
   const lastPosition = db.prepare('SELECT MAX(position) AS last FROM themes');
+  const remove = db.prepare('DELETE FROM themes WHERE id = ? AND is_base = 0');
   const insert = db.prepare(
     `INSERT INTO themes (id, name, name_key, description, categories, is_base, position, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -54,6 +55,11 @@ export function createThemeRepository(db: DatabaseSync) {
         theme.position,
         theme.createdAt,
       );
+    },
+
+    /** Deletes a custom theme and, by cascade, its questions. Base themes stay. */
+    remove(id: string): boolean {
+      return remove.run(id).changes > 0;
     },
   };
 }

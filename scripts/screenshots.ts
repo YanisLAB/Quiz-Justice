@@ -7,6 +7,12 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import {
+  reply,
+  startFakeGemini,
+  wellBehaved,
+  type FakeGemini,
+} from '../server/generation/fake-gemini';
 
 const PORT = Number(process.env.SCREENSHOT_PORT) || 3190;
 const BASE = `http://localhost:${PORT}`;
@@ -17,7 +23,7 @@ const PHONE = { width: 390, height: 844 };
 const PLAYERS = ['Alice', 'Bob', 'Chloé'];
 const taken: string[] = [];
 
-async function startServer(dir: string): Promise<ChildProcess> {
+async function startServer(dir: string, gemini: string): Promise<ChildProcess> {
   if (!existsSync('dist/server/index.js')) throw new Error("Lance d'abord npm run build.");
   const port = String(PORT);
   const server = spawn(process.execPath, ['dist/server/index.js'], {
@@ -28,9 +34,9 @@ async function startServer(dir: string): Promise<ChildProcess> {
       SERVER_PORT: port,
       DB_PATH: join(dir, 'quiz.db'),
       HOST_CODE,
-      // Shows the Gemini blocks; nothing can reach Google from here.
+      // A local fake Gemini: nothing reaches Google, and the end-of-game fill completes.
       GEMINI_API_KEY: 'captures',
-      GEMINI_BASE_URL: 'http://127.0.0.1:9',
+      GEMINI_BASE_URL: gemini,
     },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
@@ -251,11 +257,33 @@ async function themeWindows(host: Page) {
   await host.getByText('Ou en automatique, avec Gemini').click();
   await host.getByText('Gratuit, quota limité').scrollIntoViewIfNeeded();
   await capture(host, '21-fenetre-nouveau-theme-gemini', false);
+  await host.keyboard.press('Escape');
+}
+
+/** The end-of-game fill failed (the fake answered nothing): « Compléter », then « Relancer ». */
+async function completeWindows(host: Page, gemini: FakeGemini) {
+  await host.getByRole('button', { name: 'Gérer le thème Pop culture' }).click();
+  await host.getByRole('button', { name: 'Compléter' }).click();
+  await host.getByText('Voir la consigne').click();
+  await host.getByText('Certaines catégories ont échoué').waitFor();
+  await capture(host, '22-fenetre-completer', false);
+
+  gemini.answerWith(async (request) => ({ ...wellBehaved(request), delayMs: 5000 }));
+  await host.getByRole('button', { name: 'Relancer' }).click();
+  await host
+    .getByText(/Gemini écrit/)
+    .first()
+    .waitFor();
+  await host.getByText('Tu peux fermer cette fenêtre').scrollIntoViewIfNeeded();
+  await capture(host, '23-generation-en-cours', false);
+  await host.getByText('Génération terminée').waitFor({ timeout: 30_000 });
 }
 
 const dir = mkdtempSync(join(tmpdir(), 'quiz-captures-'));
 mkdirSync(OUT, { recursive: true });
-const server = await startServer(dir);
+// Answers nothing at first: the fill after the game fails, as when Gemini is saturated.
+const gemini = await startFakeGemini(() => reply.text('[]'));
+const server = await startServer(dir, gemini.url);
 const browser = await chromium.launch();
 const host = await newPage(browser, DESKTOP);
 const players = await Promise.all(PLAYERS.map(() => newPage(browser, PHONE)));
@@ -264,6 +292,7 @@ try {
   await play(host, players);
   await finish(host, players);
   await themeWindows(host);
+  await completeWindows(host, gemini);
   console.log(taken.join('\n'));
 } catch (error) {
   // What each page showed when it went wrong.
@@ -274,5 +303,6 @@ try {
 } finally {
   await browser.close();
   server.kill('SIGTERM');
+  await gemini.close();
   rmSync(dir, { recursive: true, force: true });
 }

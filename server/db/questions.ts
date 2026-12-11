@@ -46,6 +46,9 @@ export function createQuestionRepository(db: DatabaseSync) {
   const listAll = db.prepare('SELECT * FROM questions ORDER BY id');
   const listByTheme = db.prepare('SELECT * FROM questions WHERE theme_id = ? ORDER BY id');
   const byKey = db.prepare('SELECT * FROM questions WHERE theme_id = ? AND norm_key = ?');
+  const themeIds = db.prepare(
+    'SELECT DISTINCT theme_id FROM questions WHERE id IN (SELECT value FROM json_each(?))',
+  );
   const counts = db.prepare(
     `SELECT theme_id, category, COUNT(*) AS total, SUM(play_count = 0) AS fresh
      FROM questions GROUP BY theme_id, category`,
@@ -80,6 +83,10 @@ export function createQuestionRepository(db: DatabaseSync) {
       const row = byKey.get(themeId, normalize(text));
       return row ? toStored(row) : null;
     },
+
+    /** The themes these questions belong to. */
+    themeIdsOf: (ids: readonly number[]): string[] =>
+      themeIds.all(JSON.stringify(ids)).map((row) => String(row.theme_id)),
 
     counts: (): CategoryCount[] =>
       counts.all().map((row) => ({

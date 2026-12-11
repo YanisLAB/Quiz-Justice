@@ -23,11 +23,13 @@ const START = Date.UTC(2026, 11, 10, 20);
 function setup(options: { hostCode?: string; repos?: Repositories } = {}) {
   const repos = options.repos ?? testRepos();
   const sent = new Map<string, RoomView>();
+  const ended: string[][] = [];
   const rooms = createRoomRegistry({
     repos,
     reserve: createReserve(repos),
     hostCode: options.hostCode ?? '',
     emit: (socketId, view) => sent.set(socketId, view),
+    onGameEnd: (themeIds) => ended.push(themeIds),
     random: seededRandom(7),
   });
   /** What a socket last received, once the pending views are sent. */
@@ -37,7 +39,7 @@ function setup(options: { hostCode?: string; repos?: Repositories } = {}) {
     if (!view) throw new Error(`rien reçu par ${socketId}`);
     return view;
   };
-  return { repos, rooms, sent, viewOf };
+  return { repos, rooms, sent, viewOf, ended };
 }
 
 type Setup = ReturnType<typeof setup>;
@@ -272,6 +274,54 @@ describe('what a game leaves behind', () => {
     expect(viewOf('s-host').phase).toBe('podium');
     expect(repos.games.listAll()).toHaveLength(1);
     expect(repos.games.listAll()[0].players[2].score).toBe(before + 1);
+  });
+});
+
+describe('the reserve after a game', () => {
+  it('asks to fill the themes a game played from, once it is over', () => {
+    const context = setup();
+    const { rooms, viewOf, ended } = context;
+    openRoom(context);
+    startGame(context, 'mix');
+    for (const position of [0, 1, 2]) {
+      pick(context, position);
+      rooms.run('s-host', true, revealAnswers);
+      rooms.run('s-host', true, (state) => reviewStep(state, 1));
+    }
+    expect(ended).toEqual([]);
+    rooms.run('s-host', true, endGame);
+    expect(viewOf('s-host').phase).toBe('adjust');
+    expect(ended).toHaveLength(1);
+    expect(ended[0].length).toBeGreaterThan(0);
+    const categories = viewOf('s-host')
+      .game?.cards.slice(0, 3)
+      .map((card) => card.category);
+    expect(ended[0]).toHaveLength(new Set(categories).size);
+  });
+
+  it('takes a deleted theme off the lobbies that had chosen it', () => {
+    const context = setup();
+    const { repos, rooms, viewOf } = context;
+    openRoom(context);
+    rooms.selectTheme('s-host', 'vf');
+    rooms.forgetTheme('pop');
+    expect(viewOf('s-alice').theme?.id).toBe('vf');
+    const categories = ['Un', 'Deux', 'Trois', 'Quatre', 'Cinq'];
+    repos.themes.insert({
+      id: 'perso',
+      name: 'Perso',
+      description: '',
+      categories,
+      base: false,
+      position: 99,
+      createdAt: START,
+    });
+    for (const { question } of repos.questions.listByTheme('vf')) {
+      repos.questions.insert('perso', question, { origin: 'generated', addedAt: START });
+    }
+    rooms.selectTheme('s-host', 'perso');
+    rooms.forgetTheme('perso');
+    expect(viewOf('s-alice')).toMatchObject({ choice: null, theme: null });
   });
 });
 
